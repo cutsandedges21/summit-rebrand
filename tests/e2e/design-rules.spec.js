@@ -11,6 +11,10 @@ const PATHS = [
   '/contact',
   '/privacy-policy',
   '/terms-of-service',
+  // Unlisted, and therefore the page least likely to be looked at again after
+  // it is sent. It runs on its own shell, so nothing the rest of the suite
+  // checks covers it.
+  '/inked-by-her',
   // The 404 is a real page of this site, not a fallback screen, and it is the
   // one most likely to be built once and never looked at again.
   '/no-such-page',

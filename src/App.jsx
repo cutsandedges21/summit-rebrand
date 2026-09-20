@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes as RouterRoutes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import ProposalLayout from './components/ProposalLayout.jsx'
 import Home from './pages/Home.jsx'
+import InkedByHer from './pages/InkedByHer.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import Project from './pages/Project.jsx'
 import Services from './pages/Services.jsx'
@@ -15,6 +17,15 @@ import NotFound from './pages/NotFound.jsx'
 export function Routes() {
   return (
     <RouterRoutes>
+      {/* Unlisted proposals, each written for one reader and reached only by the
+          direct link it was sent in. Deliberately a sibling of Layout rather
+          than a route inside it: the site's nav and sitemap footer would make a
+          private presentation read as another tab of the marketing site. Nothing
+          anywhere links here — see components/ProposalLayout.jsx. */}
+      <Route element={<ProposalLayout />}>
+        <Route path="/inked-by-her" element={<InkedByHer />} />
+      </Route>
+
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/portfolio" element={<Portfolio />} />
