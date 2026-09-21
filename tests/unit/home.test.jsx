@@ -37,7 +37,7 @@ describe('home page', () => {
 
   it('previews pricing without discount language', () => {
     const { container } = renderHome()
-    expect(container.textContent).toMatch(/\$108/)
+    expect(container.textContent).toMatch(/\$129/)
     expect(container.textContent).not.toMatch(/sale|was previously|save \$/i)
   })
 
