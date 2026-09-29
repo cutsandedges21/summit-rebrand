@@ -16,7 +16,7 @@
 
 // Referred to by "the date above reflects the most recent revision" in both
 // documents. Update this whenever the copy materially changes.
-export const EFFECTIVE_DATE = '8 September 2026'
+export const EFFECTIVE_DATE = '28 September 2026'
 
 // Referred to by "contact us using the details below" in the Privacy Policy.
 export const LEGAL_EMAIL = 'mossimo.studios@gmail.com'
@@ -118,7 +118,7 @@ export const TERMS_SECTIONS = [
     h: 'Base Rates & Additional Charges',
     body: [
       'The monthly rate quoted for your plan is a base rate, not a cap. It covers the services listed in that plan and nothing beyond them. Additional charges apply for anything outside the plan, and are quoted to you before they are billed.',
-      'Additional charges include: add-ons taken alongside your plan, such as unlimited edits, Google Business Profile management, analytics reporting, social feeds, and booking or scheduling systems; work beyond the hours your plan includes; extra pages, new features, and project work outside the agreed scope; and third-party costs.',
+      'Additional charges include: add-ons taken alongside your plan, such as unlimited content edits, Google Business Profile management, analytics reporting, social feeds, and booking or scheduling systems; work beyond the hours your plan includes; extra pages, new features, and project work outside the agreed scope; and third-party costs.',
       'Third-party costs are charged by providers other than us. They include domain registration and renewal, business email hosting, premium plugins, themes, fonts, and stock media licences, booking, SMS, and scheduling providers, payment processing fees, and any advertising spend. These prices are set by the provider, are subject to their own terms, and may change without notice to us.',
       'We may, at our discretion, cover a third-party charge on your behalf or carry it within your plan. We are under no obligation to do so, any such arrangement applies only to the specific charge agreed, and it may be withdrawn on notice for future billing periods. Whether a third-party service is purchased at all, and at what tier, remains your decision as the client. If you decline a third-party service, we are not responsible for any resulting loss of functionality.',
     ],
@@ -145,7 +145,18 @@ export const TERMS_SECTIONS = [
   {
     h: 'Hosting & Maintenance',
     body: [
-      'Where included, we set up and manage hosting on your behalf as part of your plan. Maintenance plans cover ongoing edits and updates; one-off changes outside an active plan may be billed at our standard rate.',
+      'Where included, we set up and manage hosting on your behalf as part of your plan. Maintenance plans cover ongoing content edits, up to what your plan includes, and updates; one-off changes outside an active plan may be billed at our standard rate.',
+    ],
+  },
+  // Added deliberately, not ported, and requested like the Base Rates section
+  // above. "Unlimited edits" with nothing narrowing it reads as a promise to do
+  // any amount of any work, immediately. Mirrors CONTENT_EDITS_NOTE in
+  // lib/plans.js — if what counts as a content edit changes, change both.
+  {
+    h: 'Content Edits',
+    body: [
+      'Where a plan or add-on includes edits, those are content edits: changes to content already on your site, such as text, images, links, prices, and hours. New pages, new features, integrations, and redesigns are not content edits. They are project work, quoted separately and agreed with you before any work is done.',
+      'Where a plan or add-on includes unlimited content edits, there is no monthly cap on the number of requests. Requests are worked through in the order received, at the turnaround your plan or add-on states.',
     ],
   },
   {

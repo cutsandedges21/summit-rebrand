@@ -9,7 +9,7 @@ export const FAQS = [
   },
   {
     q: 'What happens if I want changes after launch?',
-    a: 'Launch includes 30 minutes of edits a month, Growth includes an hour, and Everything is unlimited. Send them over and we turn them around. Bigger pieces of work get quoted first, so there is never a surprise invoice.',
+    a: 'Launch includes 30 minutes of edits a month, Growth includes an hour, and Everything includes unlimited content edits: text, images, links, prices and the like. Send them over and we turn them around. New pages, new features and anything bigger get quoted first, so there is never a surprise invoice.',
   },
   {
     q: 'Do I own the site?',

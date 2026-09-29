@@ -46,11 +46,25 @@ describe('process copy', () => {
   })
 })
 
-import { PLANS, ADDON_GROUPS, CARE_PLUS, PRICING_NOTE } from '../../src/lib/plans.js'
+import {
+  PLANS,
+  ADDON_GROUPS,
+  CARE_PLUS,
+  COMPARE,
+  CONTENT_EDITS_NOTE,
+  PRICING_NOTE,
+} from '../../src/lib/plans.js'
 
 describe('pricing copy', () => {
   it('speaks as "we", never as "I"', () => {
-    const blob = JSON.stringify({ PLANS, ADDON_GROUPS, CARE_PLUS, PRICING_NOTE })
+    const blob = JSON.stringify({
+      PLANS,
+      ADDON_GROUPS,
+      CARE_PLUS,
+      COMPARE,
+      CONTENT_EDITS_NOTE,
+      PRICING_NOTE,
+    })
     expect(blob).not.toMatch(SINGULAR)
   })
 })

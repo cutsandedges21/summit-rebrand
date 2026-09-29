@@ -203,7 +203,7 @@ export const PLAN_NOTES = {
   Growth:
     'Five to seven pages is exactly the site described above — homepage, portfolio, styles, about, reviews, booking — with nothing left out. It is also the first plan with local SEO and a Google Business Profile, which is what puts you in front of someone searching for an artist tonight instead of hoping they scroll past you.',
   Everything:
-    'Unlimited pages and edits, ongoing SEO and a monthly report — for when the site changes as often as the flash does.',
+    'No page limit, unlimited content edits, ongoing SEO and a monthly report — for when the site changes as often as the flash does.',
 }
 
 export const BEST_FIT = 'Growth'

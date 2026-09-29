@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Portfolio from '../../src/pages/Portfolio.jsx'
 import Services from '../../src/pages/Services.jsx'
 import Pricing from '../../src/pages/Pricing.jsx'
 import { BUILDS } from '../../src/lib/builds.js'
+import { PLANS, COMPARE, CONTENT_EDITS_NOTE } from '../../src/lib/plans.js'
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
@@ -47,5 +48,38 @@ describe('pricing page', () => {
   it('carries no discount language', () => {
     const { container } = wrap(<Pricing />)
     expect(container.textContent).not.toMatch(/sale|was previously|\/day|save \$/i)
+  })
+
+  it('marks Growth as the recommended plan, and only Growth', () => {
+    wrap(<Pricing />)
+    const featured = screen
+      .getAllByTestId('plan-block')
+      .filter((el) => el.dataset.featured === 'true')
+    expect(featured).toHaveLength(1)
+    expect(featured[0]).toHaveTextContent(/Growth — recommended/)
+  })
+
+  it('says who each plan is for', () => {
+    wrap(<Pricing />)
+    for (const plan of PLANS) {
+      expect(screen.getByText(plan.audience)).toBeInTheDocument()
+    }
+  })
+
+  // Build and Monthly, then one row per COMPARE entry.
+  it('compares the plans side by side, prices included', () => {
+    wrap(<Pricing />)
+    const table = within(screen.getByTestId('plan-compare')).getByRole('table')
+    const rows = within(table).getAllByRole('rowheader')
+    expect(rows).toHaveLength(2 + COMPARE.length)
+    for (const plan of PLANS) {
+      expect(within(table).getByText(plan.price)).toBeInTheDocument()
+      expect(within(table).getByText(plan.setup)).toBeInTheDocument()
+    }
+  })
+
+  it('defines content edits on the page', () => {
+    wrap(<Pricing />)
+    expect(screen.getByTestId('content-edits-note')).toHaveTextContent(CONTENT_EDITS_NOTE)
   })
 })
