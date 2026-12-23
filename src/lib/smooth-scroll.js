@@ -23,11 +23,22 @@ export function scrollToTop() {
   else window.scrollTo(0, 0)
 }
 
-/** Smooth-scroll to an element, routed through Lenis so the two do not fight. */
-export function scrollToElement(node, options = {}) {
+/**
+ * Scroll to an element, routed through Lenis so the two do not fight. Both paths
+ * respect the element's scroll-margin-top. `block` is for the fallback only,
+ * which runs when Lenis is off because the visitor asked for less motion, so it
+ * jumps rather than glides.
+ */
+export function scrollToElement(node, { block = 'center', ...options } = {}) {
   if (!node) return
-  if (instance) instance.scrollTo(node, { offset: 0, duration: 1.1, ...options })
-  else node.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  if (!instance) {
+    node.scrollIntoView({ block })
+    return
+  }
+  // Lenis stops at the page height it last measured. Straight after a route
+  // change that is still the previous page's, and a jump would land short.
+  instance.resize()
+  instance.scrollTo(node, { offset: 0, duration: 1.1, ...options })
 }
 
 export function useSmoothScroll() {

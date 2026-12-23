@@ -28,11 +28,11 @@ describe('the voice guard itself', () => {
 
 describe('process copy', () => {
   it('has four steps', () => {
-    expect(STEPS).toHaveLength(4)
+    expect(STEPS.en).toHaveLength(4)
   })
 
   it('gives every step a number, title and body', () => {
-    for (const step of STEPS) {
+    for (const step of STEPS.en) {
       expect(step.num).toMatch(/^0[1-4]$/)
       expect(step.title.length).toBeGreaterThan(0)
       expect(step.body.length).toBeGreaterThan(0)
@@ -40,32 +40,25 @@ describe('process copy', () => {
   })
 
   it('speaks as "we", never as "I"', () => {
-    for (const step of STEPS) {
+    for (const step of STEPS.en) {
       expect(`${step.title} ${step.body}`).not.toMatch(SINGULAR)
     }
   })
 })
 
-import {
-  PLANS,
-  ADDON_GROUPS,
-  CARE_PLUS,
-  COMPARE,
-  CONTENT_EDITS_NOTE,
-  PRICING_NOTE,
-} from '../../src/lib/plans.js'
+import { ADD_ONS, PLANS, PRICING } from '../../src/lib/plans.js'
+import { COPY } from '../../src/lib/copy.js'
 
 describe('pricing copy', () => {
   it('speaks as "we", never as "I"', () => {
-    const blob = JSON.stringify({
-      PLANS,
-      ADDON_GROUPS,
-      CARE_PLUS,
-      COMPARE,
-      CONTENT_EDITS_NOTE,
-      PRICING_NOTE,
-    })
-    expect(blob).not.toMatch(SINGULAR)
+    expect(JSON.stringify([PLANS.en, ADD_ONS.en, PRICING.en])).not.toMatch(SINGULAR)
+  })
+})
+
+// English only: "me" and "mine" are ordinary French words.
+describe('homepage, nav and footer copy', () => {
+  it('speaks as "we", never as "I"', () => {
+    expect(JSON.stringify(COPY.en)).not.toMatch(SINGULAR)
   })
 })
 

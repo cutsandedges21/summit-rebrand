@@ -1,12 +1,20 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { CATEGORIES, filterBuilds } from '../lib/builds.js'
+import { CATEGORIES, LIVE_SITES, filterBuilds } from '../lib/builds.js'
+import { COPY } from '../lib/copy.js'
 import { useReducedMotion } from '../lib/motion.js'
 import { EASE } from '../lib/textify.jsx'
 import Reveal, { RevealItem } from './Reveal.jsx'
 
-export default function WorkList({ builds, limit, label = 'Selected work' }) {
+export default function WorkList({
+  builds,
+  limit,
+  id,
+  lang = 'en',
+  label = COPY[lang].work.label,
+}) {
+  const t = COPY[lang].work
   const [category, setCategory] = useState('all')
   const [activeSlug, setActiveSlug] = useState(builds[0]?.slug)
   const reduced = useReducedMotion()
@@ -19,7 +27,7 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
   const active = shown.find((b) => b.slug === activeSlug) ?? shown[0]
 
   return (
-    <section className="px-6 py-20 md:px-12">
+    <section id={id} className="scroll-mt-6 px-6 py-20 md:px-12">
       {/* Whole-element reveal rather than a per-word split. Splitting an
           eyebrow this small buys almost nothing visually, and it costs the
           label its single text node — which is how both the tests and a
@@ -59,7 +67,11 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
       <div className="flex flex-col gap-10 md:flex-row md:gap-16">
         <Reveal as="ul" variant="fade" stagger={0.07} amount={0.15} className="flex-1">
           {shown.map((build) => (
-            <RevealItem as="li" key={build.slug}>
+            <RevealItem
+              as="li"
+              key={build.slug}
+              className="md:flex md:items-center md:justify-between md:gap-8"
+            >
               {/* A link now that per-build case studies exist. Hover and focus
                   still drive the preview beside the list; clicking navigates. */}
               <Link
@@ -67,7 +79,7 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
                 data-testid="work-row"
                 onMouseEnter={() => setActiveSlug(build.slug)}
                 onFocus={() => setActiveSlug(build.slug)}
-                className="group relative flex w-full items-center gap-4 py-1 text-left font-display leading-[1.18] tracking-tight md:block"
+                className="group relative flex w-full items-center gap-4 py-1 text-left font-display leading-[1.18] tracking-tight md:block md:min-w-0 md:flex-1"
                 style={{ fontSize: 'var(--text-sub)' }}
               >
                 <span
@@ -95,7 +107,7 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
                     {build.name}
                   </span>
                   <span className="relative font-sans text-[11px] text-ink-muted md:ml-3">
-                    {build.category}
+                    {t.categories?.[build.category] ?? build.category}
                   </span>
                   {/* Reads as the row pointing at the preview it just changed. */}
                   <span
@@ -106,6 +118,25 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
                   </span>
                 </span>
               </Link>
+              {/* Beside the row link, not inside it: a link cannot contain
+                  another link. On a phone it lines up under the name. */}
+              {LIVE_SITES.includes(build.slug) && (
+                <a
+                  href={build.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid="live-link"
+                  onMouseEnter={() => setActiveSlug(build.slug)}
+                  onFocus={() => setActiveSlug(build.slug)}
+                  className="mb-1 ml-20 inline-flex min-h-11 items-center gap-1 font-sans text-[13px] font-medium underline underline-offset-4 md:mb-0 md:ml-0 md:shrink-0"
+                >
+                  {t.live}
+                  <span className="sr-only">
+                    , {build.name}, {t.newTab}
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </RevealItem>
           ))}
         </Reveal>
@@ -120,7 +151,7 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
             data-slug={active?.slug}
             className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-paper-clay"
             role="img"
-            aria-label={active ? `${active.name} — preview` : 'Project preview'}
+            aria-label={active ? `${active.name} — ${t.preview}` : t.preview}
           >
             {/* Each screenshot wipes in over the last one from the side the list
                 is on, so hovering a row reads as pushing that project into the
@@ -155,7 +186,7 @@ export default function WorkList({ builds, limit, label = 'Selected work' }) {
                 animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE.power2 } }}
                 exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, transition: { duration: 0.2 } }}
               >
-                {active?.blurb}
+                {t.blurbs?.[active?.slug] ?? active?.blurb}
               </motion.p>
             </AnimatePresence>
           </div>

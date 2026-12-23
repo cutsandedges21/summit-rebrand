@@ -1,0 +1,499 @@
+/* Structure only. Every physical value arrives as a custom property from
+   template.mjs, which reads them from formats.mjs and tokens.mjs — so this file
+   never names a colour, a size or a page dimension.
+
+   Units are physical throughout: `in` and `pt`, never `px`. Chromium maps CSS
+   inches to real inches when page.pdf() is given a page size in inches, so a
+   0.5pt rule here is a 0.5pt rule on paper. A single px anywhere in this file
+   would be the one element that silently rescales between formats. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* Kerning and ligatures are off by default in print contexts in Chromium for
+     some families; the display face's italic in particular needs them. */
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── the sheet ──────────────────────────────────────────────────────────── */
+
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow: hidden;
+  background: var(--paper);
+  /* Every sheet is its own PDF page. Without this the second page of a card
+     lands on the first and the back is never printed. */
+  break-after: page;
+  page-break-after: always;
+}
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+
+/* The paper texture, lifted from the site (src/index.css body::before) so print
+   and screen share one grain rather than two that nearly match.
+
+   Two changes for paper. The tile is sized in inches, not px, so it is the same
+   physical texture on a business card and on an A3 sheet — left in px it would
+   be six times coarser on the card. And it is pulled from the site's 0.30 down
+   to ~0.18 net, because ink on uncoated stock adds its own tooth: at screen
+   strength the poster reads as dirty rather than textured. Verified against a
+   rendered preview, not assumed.
+
+   The z-index is the same call src/index.css makes and for the same reason:
+   the grain sits ABOVE the content, not behind it. Below the content, every
+   opaque thing on the sheet — a screenshot, the logo, the QR's paper backing —
+   prints as a clean patch floating on textured paper, and the QR in particular
+   read as a sticker someone had stuck on. Above everything, paper and artwork
+   are grained alike and the sheet reads as one piece of stock.
+
+   At 0.18 net over a 1.5in symbol this costs nothing in scanning: the noise
+   tile is a tenth the size of a module and never approaches the contrast a
+   decoder thresholds on. Verified with --check-qr, which decodes the rendered
+   pixels with the grain already on them. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='4'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='180'%20height='180'%20filter='url(%23n)'%20opacity='0.30'/%3E%3C/svg%3E");
+  background-size: 0.6in 0.6in;
+}
+
+/* Crop marks, drawn at the trim corners and running out into the bleed. The
+   guillotine cuts where they point. They sit in the bleed, which is cut away,
+   so they never appear on the finished piece. */
+.crops { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.crops i { position: absolute; background: var(--ink); }
+.crops .h { width: var(--bleed); height: 0.25pt; }
+.crops .v { width: 0.25pt; height: var(--bleed); }
+
+/* Content frame: inset from the PAGE by bleed + pad, i.e. inset from the TRIM
+   by pad. Nothing readable may leave this box. */
+.frame {
+  position: absolute;
+  z-index: 3;
+  inset: calc(var(--bleed) + var(--pad));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── type ───────────────────────────────────────────────────────────────── */
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.head {
+  font-family: var(--font-display);
+  font-size: var(--t-head);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  /* Serif display at poster size sets too loose by default; the site's
+     headlines carry the same negative tracking. */
+}
+.head em { font-style: italic; }
+
+.sub {
+  font-family: var(--font-sans);
+  font-size: var(--t-sub);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  max-width: 34em;
+}
+
+.foot-text {
+  font-family: var(--font-sans);
+  font-size: var(--t-foot);
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.rule { height: 0.5pt; background: var(--ink); width: 100%; }
+.hair { height: 0.5pt; background: var(--rule); width: 100%; }
+
+/* ─── the accent ─────────────────────────────────────────────────────────── */
+
+/* The accent is a SHAPE, never a letter. #f9ea55 on paper measures 1.1:1, so
+   accent type is not quiet — it is absent. The site pins this in
+   tests/unit/accent-rule.test.js; on paper the same rule holds and the stakes
+   are higher, because nobody can fix a printed sheet.
+
+   The asymmetric radii echo the hand-drawn blob behind the wordmark rather than
+   dropping a geometric circle next to a marker-script logo. */
+.blob {
+  background: var(--accent);
+  border-radius: 62% 38% 54% 46% / 52% 58% 42% 48%;
+}
+.chip {
+  background: var(--accent);
+  color: var(--ink);
+  display: inline-block;
+  padding: 0.04in 0.1in;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ─── brand marks ────────────────────────────────────────────────────────── */
+
+/* Vector on a transparent ground, so it needs no blend mode. See marks.mjs. */
+.mark { display: block; }
+
+/* ─── QR ─────────────────────────────────────────────────────────────────── */
+
+/* An opaque paper plate under the symbol, so the quiet zone is guaranteed clean
+   stock whatever the layout puts behind it. It does NOT try to sit above the
+   grain — see the note there; the grain runs over the whole sheet, QR included,
+   and the plate is invisible because of it rather than in spite of it. */
+.qr {
+  position: relative;
+  width: var(--qr);
+  height: var(--qr);
+  background: var(--paper);
+  flex: none;
+}
+.qr svg { display: block; width: 100%; height: 100%; }
+
+.scanline {
+  font-family: var(--font-sans);
+  font-size: var(--t-foot);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+/* ─── poster layout (tabloid, a3, tearoff) ───────────────────────────────── */
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.3in; }
+.top .mark { width: var(--mark-w); }
+
+.head-block { margin-top: var(--gap-lg); }
+.sub { margin-top: var(--gap-md); }
+
+.visual { flex: 1 1 auto; display: flex; align-items: center; margin: var(--gap-lg) 0; min-height: 0; }
+
+/* The screenshot grid is the only visual that should EAT the leftover page
+   rather than sit centred in it — it is evidence, and evidence wants size. The
+   others (a lockup, two statistics, three prices) are compositions that read
+   better with air around them, so they stay centred. */
+.visual.fill { align-items: stretch; }
+.visual.fill > * { height: 100%; }
+
+/* The info sheet is a table, not a hero image. It gets the tighter margin so
+   the rows have room, and min-height:0 so that if a format ever asks it to
+   carry more than fits, the grid shrinks rather than painting through the
+   footer — which is exactly what the tear-off did before density became a
+   property of the format. */
+.visual.tight { margin: var(--gap-md) 0; min-height: 0; overflow: hidden; }
+.visual.tight > * { min-height: 0; }
+
+.foot { margin-top: auto; }
+.foot .rule { margin-bottom: var(--gap-md); }
+.foot-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap-md); }
+.foot-left { display: flex; gap: var(--gap-md); align-items: flex-end; }
+.foot-url {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--t-url);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ─── hook visuals ───────────────────────────────────────────────────────── */
+
+/* work: a grid of real builds. object-fit cover with a fixed ratio so mixed
+   source crops (the catalogue has both 16:10 heroes and portrait stream cards)
+   cannot make the grid ragged. */
+/* Tiles hold 16:10 — the ratio the screenshots were captured at — and the grid
+   centres whatever height that comes to. Two earlier versions were wrong in
+   opposite directions: rows at 1fr stretched the tiles to portrait and
+   object-fit cropped the sides off every layout, which on a poster whose entire
+   argument is "look at these layouts" is self-defeating; and sizing rows from
+   the page height overflowed the frame on the tearoff. Honest ratio, centred,
+   is the version that survives all five formats.
+
+   cover rather than contain because the catalogue mixes 16:10 heroes with a few
+   portrait crops. At the true ratio it is a no-op for the heroes and a centre
+   crop for the rest, instead of letterboxing paper-coloured bars into the grid. */
+.shots { display: grid; gap: var(--gap-sm); width: 100%; align-content: center; }
+.shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.shots-9 { grid-template-columns: repeat(3, 1fr); }
+.shots-6 { grid-template-columns: repeat(3, 1fr); }
+.shots-3 { grid-template-columns: repeat(3, 1fr); }
+.shots-2 { grid-template-columns: repeat(2, 1fr); }
+.shots-1 { grid-template-columns: 1fr; }
+
+/* price: the three plans, borrowing the site's pricing anatomy — hairline over
+   each column, display numeral, small caption. Same instrument, on paper. */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-md); width: 100%; }
+.plan { border-top: 0.75pt solid var(--ink); padding-top: var(--gap-sm); }
+.plan-name { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-label); display: inline-block; padding-block: 0.03in; }
+.plan-name.is-featured { background: var(--accent); padding-inline: 0.08in; margin-left: -0.08in; }
+/* In the first column that would hang the tag over the print-safe margin. */
+.plan:first-child .plan-name { margin-left: 0; }
+.plan-price { font-family: var(--font-display); font-size: var(--t-stat); line-height: 1; margin-top: var(--gap-sm); }
+.plan-price small { font-family: var(--font-sans); font-size: var(--t-foot); color: var(--ink-muted); margin-left: 0.04in; }
+.plan-note { font-family: var(--font-sans); font-size: var(--t-foot); color: var(--ink-muted); margin-top: 0.06in; }
+
+/* proof: the track record, set as the page's largest type. */
+.stats { width: 100%; }
+.stat { border-top: 0.75pt solid var(--ink); padding-top: var(--gap-sm); }
+.stat-v { font-family: var(--font-display); font-size: var(--t-stat); line-height: 0.95; }
+.stat-k { font-family: var(--font-sans); font-size: var(--t-foot); color: var(--ink-muted); margin-top: var(--gap-sm); max-width: 12em; }
+
+/* audit: the offer, with the accent doing the shouting as a shape. */
+.audit { display: flex; align-items: center; gap: var(--gap-lg); width: 100%; }
+.audit-blob {
+  flex: none;
+  width: var(--blob);
+  height: var(--blob);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.audit-blob span {
+  font-family: var(--font-display);
+  font-size: var(--t-stat);
+  line-height: 0.9;
+  font-style: italic;
+}
+.audit-points { list-style: none; flex: 1 1 auto; }
+.audit-points li {
+  font-family: var(--font-sans);
+  font-size: var(--t-sub);
+  padding: var(--gap-sm) 0;
+  border-bottom: 0.5pt solid var(--rule);
+}
+.audit-points li:first-child { border-top: 0.5pt solid var(--rule); }
+
+/* statement: the logo, given room. */
+.lockup { display: flex; align-items: center; justify-content: center; width: 100%; }
+.lockup img { width: var(--lockup-w); max-width: 100%; }
+
+/* ─── tear-off tabs ──────────────────────────────────────────────────────── */
+
+/* Ten tabs along the foot, separated by dashed cut guides. Each tab is rotated
+   a quarter turn so the address reads down the strip — the only way 20-odd
+   characters fit in a 0.85in width at a size worth reading. */
+.tabs {
+  position: absolute;
+  left: var(--bleed);
+  right: var(--bleed);
+  bottom: var(--bleed);
+  height: var(--tab-h);
+  z-index: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: 0.5pt dashed var(--ink);
+}
+.tab {
+  border-left: 0.5pt dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tab:first-child { border-left: none; }
+.tab-inner {
+  transform: rotate(-90deg);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+}
+.tab-qr { width: var(--tab-qr); height: var(--tab-qr); transform: rotate(90deg); flex: none; background: var(--paper); }
+.tab-qr svg { display: block; width: 100%; height: 100%; }
+.tab-url { font-family: var(--font-sans); font-weight: 600; font-size: 8.5pt; letter-spacing: -0.01em; }
+.tab-what { font-family: var(--font-sans); font-size: 7pt; color: var(--ink-muted); }
+
+/* ─── info sheet ─────────────────────────────────────────────────────────── */
+
+/* The reference sheet. Unlike the other five hooks this is not an advert with
+   one idea — it is a table someone stands and reads, so it takes the whole
+   remaining page rather than sitting centred in it, and its columns borrow the
+   pricing grid's anatomy (hairline over each, small caps heading, quiet caption)
+   so the density reads as a document rather than as clutter.
+
+   Widths are uneven on purpose: services carry a sentence each, plans carry two
+   numbers and a phrase, facts carry two words. Equal columns left the third one
+   half empty and forced the first to wrap every line. */
+.info { display: grid; gap: var(--gap-md); width: 100%; height: 100%; }
+.info-full { grid-template-columns: 1.1fr 1fr 0.9fr; }
+/* Two columns, not four stacked rows. On the card back the four service names
+   in a single column, plus the label, the entry price and the QR row, measured
+   2.0in of content into a 1.64in frame — the contact row and its QR fell 0.23in
+   past the safe area and 0.05in past the TRIM, so it would have been guillotined
+   off. Two-by-two halves the height of that block and the card fits. */
+.info-stack { grid-template-columns: 1fr; }
+.info-stack .info-items { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap-md); }
+.info-stack .info-item { padding: calc(var(--gap-sm) * 0.4) 0; }
+
+.info-col { display: flex; flex-direction: column; min-width: 0; }
+.info .info-col { height: 100%; }
+
+/* The rows spread down the column rather than stacking at the top. Without
+   this the whole sheet clustered into its top third and left a third of a
+   tabloid blank under it — four services, three plans and six facts are not
+   the same number of rows, so only distributing them makes three columns of
+   different lengths read as one table.
+
+   Each row takes an equal SHARE of the column rather than the column merely
+   space-between-ing them. With space-between, a row's bottom rule hugged its
+   own text instead of falling on the division between rows, so the three-row
+   plans column and the six-row facts column had rules at unrelated heights and
+   stopped scanning as one table. Equal shares put every rule where the eye
+   expects it. */
+.info-items { flex: 1 1 auto; display: flex; flex-direction: column; }
+.info .info-items > .info-item { flex: 1 1 0; }
+.info-h {
+  border-top: 0.75pt solid var(--ink);
+  padding-top: var(--gap-sm);
+  margin-bottom: var(--gap-sm);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.info-item { padding: calc(var(--gap-sm) * 0.7) 0; border-bottom: 0.5pt solid var(--rule); }
+
+/* The dense sheet shares a letter page with a 2.2in tab strip, so its rows get
+   roughly half the vertical padding. Measured, not guessed: at full padding the
+   last service and the last plan overran the footer rule by about 0.2in. */
+.info-dense .info-item { padding: calc(var(--gap-sm) * 0.3) 0; }
+.info-item:last-child { border-bottom: none; }
+.info-t { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-info); line-height: 1.25; }
+.info-b { font-family: var(--font-sans); font-size: var(--t-foot); line-height: 1.45; color: var(--ink-muted); margin-top: 0.03in; }
+
+/* A plan row: name and monthly on one line, build fee and tagline under it.
+   The monthly is set in the display face so it reads as the number on the row,
+   the way it does on the pricing page. */
+.info-plan { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap-sm); }
+.info-plan-name { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-info); }
+/* The chip is pulled left by its own padding so its TEXT aligns with the plan
+   names above and below it, rather than the yellow box aligning and the text
+   sitting indented. That hang needs 0.07in of room to its left, which the info
+   sheet has — plans are its middle column.
+   The masthead puts plans flush against the frame, so there the hang lands
+   outside the safe area: measured at 7px past the frame edge on all four
+   masthead sheets. Still inside the trim, so it would have printed, but it put
+   the one yellow object on the page out of line with its own column. On that
+   sheet the box aligns and the half-character text indent is accepted. */
+.info-plan-name.is-featured { background: var(--accent); padding: 0.02in 0.07in; margin-left: -0.07in; }
+.mast-lower .info-plan-name.is-featured { margin-left: 0; }
+.info-plan-price { font-family: var(--font-display); font-size: var(--t-info-price); line-height: 1; white-space: nowrap; }
+.info-plan-price small { font-family: var(--font-sans); font-size: var(--t-foot); color: var(--ink-muted); margin-left: 0.03in; }
+
+/* The facts table: label left, value right, on one baseline. */
+.info-fact { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap-sm); }
+.info-fact dt { font-family: var(--font-sans); font-size: var(--t-foot); color: var(--ink-muted); }
+/* NOT nowrap. It was, to stop "Within 24 hours" breaking over two lines in the
+   narrow third column — but French runs longer ("Moins de 24 heures",
+   "Partout au Canada") and nowrap pushed those 9px outside the safe area on the
+   tear-off. A value that wraps is untidy; a value that prints into the trim
+   margin is a defect. Wrapping wins. */
+.info-fact dd { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-foot); text-align: right; }
+
+/* ─── masthead sheet ─────────────────────────────────────────────────────── */
+
+/* Lockup-led. Reading order down the page is: who this is, what they do, what
+   it costs, who they are, how to reach them — so the mark and the services get
+   the top two thirds and the tables sit under them.
+
+   Nothing here is smaller than the same element on the `info` sheet. The extra
+   room comes from dropping that sheet's big serif headline, not from shrinking
+   the body — the brief was a bigger logo without paying for it in legibility. */
+.masthead { text-align: left; }
+
+.mast { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mast-logo { width: var(--mast-logo-w); max-width: 100%; }
+.mast-line {
+  font-family: var(--font-display);
+  font-size: var(--t-mast-line);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-top: calc(var(--gap-sm) * 0.6);
+  max-width: 24em;
+}
+.mast-line em { font-style: italic; }
+.mast-sub {
+  font-family: var(--font-sans);
+  font-size: var(--t-sub);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  margin-top: calc(var(--gap-sm) * 0.5);
+  max-width: 40em;
+}
+
+/* The services, set large. This is the block the brief asked to stand out, so
+   the titles take the display face at poster scale rather than the sans they
+   get on the `info` sheet, and every one keeps its full sentence. */
+.svc-wrap { margin-top: calc(var(--gap-md) * 0.7); }
+.svc-grid { display: grid; gap: var(--gap-md); margin-top: calc(var(--gap-sm) * 0.6); }
+.svc-4 { grid-template-columns: repeat(4, 1fr); }
+.svc-2 { grid-template-columns: repeat(2, 1fr); }
+.svc { border-top: 0.75pt solid var(--ink); padding-top: calc(var(--gap-sm) * 0.6); min-width: 0; }
+.svc-t {
+  font-family: var(--font-display);
+  font-size: var(--t-svc);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  /* Two lines reserved for every title so all four blurbs start on the same
+     baseline. "Care and growth" and "Entretien et croissance" wrap where the
+     others do not, and without this the row read as four unaligned cards. Costs
+     no height: the grid row is already as tall as its tallest title. */
+  min-height: calc(var(--t-svc) * 2.04);
+}
+.svc-b {
+  font-family: var(--font-sans);
+  font-size: var(--t-svc-body);
+  line-height: 1.4;
+  color: var(--ink-muted);
+  margin-top: calc(var(--gap-sm) * 0.55);
+}
+
+/* Plans and facts share the lower band, side by side. They reuse .info-col and
+   .info-item wholesale, so the two sheets cannot drift apart typographically. */
+/* Half the row padding the `info` sheet uses. There, rows stretch to fill the
+   column so the padding is free; here the column is content-height and nine
+   one-line rows at full padding cost 2.4in of page — which is what pushed the
+   footer and its QR clean off the bottom of the first version. The TYPE is
+   untouched; only the air around it. */
+.mast-lower .info-item { padding: calc(var(--gap-sm) * 0.35) 0; }
+.masthead .info-h { margin-bottom: calc(var(--gap-sm) * 0.5); padding-top: calc(var(--gap-sm) * 0.6); }
+
+.mast-lower { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap-lg); margin-top: calc(var(--gap-md) * 0.7); }
+
+/* ─── card ───────────────────────────────────────────────────────────────── */
+
+.card-face { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.card-front { align-items: center; justify-content: center; text-align: center; gap: var(--gap-sm); }
+.card-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap-sm); }
+.card-points { list-style: none; }
+.card-points li {
+  font-family: var(--font-sans);
+  font-size: var(--t-foot);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.card-points li::before { content: '— '; color: var(--ink-faint); }

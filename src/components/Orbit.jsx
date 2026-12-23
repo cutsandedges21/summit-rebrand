@@ -122,7 +122,11 @@ const FADE_BOTTOM = 90
 // squarely in the middle of the type — it reads as a grey slab behind the
 // paragraph rather than as part of a ring. Narrow screens lift the centre so
 // the apex clears the label instead.
-const CENTRE_Y = 0.9
+//
+// On a wide screen it is measured on the window: 0.90 of a hero 92vh tall. The
+// hero itself now stops higher, to let the trust strip onto the first screen, and
+// a centre that followed it up would carry the cards across the nav links.
+const CENTRE_WINDOW = 0.9 * 0.92
 const CENTRE_Y_NARROW = 0.58
 const NARROW = 768
 
@@ -204,8 +208,9 @@ export default function Orbit({ images }) {
       const r = hero.getBoundingClientRect()
       host.style.height = `${Math.max(0, Math.min(window.innerHeight, r.bottom))}px`
       ring.style.left = `${r.left + r.width / 2}px`
-      const centre = r.width < NARROW ? CENTRE_Y_NARROW : CENTRE_Y
-      ring.style.top = `${r.top + r.height * centre}px`
+      const centre =
+        r.width < NARROW ? r.height * CENTRE_Y_NARROW : window.innerHeight * CENTRE_WINDOW
+      ring.style.top = `${r.top + centre}px`
     }
 
     // Reduced motion: no loop to hang the placement off, so it rides scroll and
@@ -325,13 +330,15 @@ export default function Orbit({ images }) {
           of its longest line. The old ellipse held solid paper across most of
           the frame and bleached those two cards to ghosts.
 
+          In vh rather than % so it stays on the type whatever the hero height.
+
           No border-radius: a rounded box here would register as a rounded
           container in the e2e design sweep, and the gradient shapes it anyway. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(ellipse 64% 27% at 50% 43%, ${paper} 0%, ${paper} 20%, transparent 100%)`,
+          background: `radial-gradient(ellipse 64% 25vh at 50% 39.5vh, ${paper} 0%, ${paper} 20%, transparent 100%)`,
         }}
       />
     </>

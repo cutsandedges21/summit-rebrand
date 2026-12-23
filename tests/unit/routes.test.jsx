@@ -14,6 +14,7 @@ function renderAt(path) {
 describe('routing', () => {
   const pages = [
     ['/', 'home-page'],
+    ['/fr', 'home-page'],
     ['/portfolio', 'portfolio-page'],
     ['/portfolio/halcyon', 'project-page'],
     ['/services', 'services-page'],
@@ -23,9 +24,6 @@ describe('routing', () => {
     ['/contact', 'contact-page'],
     ['/privacy-policy', 'privacy-page'],
     ['/terms-of-service', 'terms-page'],
-    // Unlisted, and on its own layout rather than under Layout — so it is the
-    // one route that would break silently if the shells were ever reshuffled.
-    ['/inked-by-her', 'inked-by-her-page'],
   ]
 
   for (const [path, testId] of pages) {

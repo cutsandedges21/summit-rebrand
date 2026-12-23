@@ -1,8 +1,12 @@
-// Track-record figures, owner-supplied rather than derived from this repo.
-// They live here instead of inline in a page because two surfaces quote them —
-// the home page strip and the About facts table — and a number that disagrees
-// with itself across two pages costs more trust than it buys.
-export const STUDIO_STATS = [
-  { v: '6+', k: 'Years building websites' },
-  { v: '70+', k: 'Businesses launched and supported' },
-]
+/**
+ * The studio's track record, owner-supplied rather than derived from this repo.
+ * It lives here because the homepage, the About page and the posters all quote
+ * it. The figure and the words are split only so they can be set differently;
+ * `experience(lang)` is the whole line.
+ */
+export const EXPERIENCE = {
+  en: { v: '7 years', k: 'of web design experience' },
+  fr: { v: '7 ans', k: "d'expérience en conception web" },
+}
+
+export const experience = (lang) => `${EXPERIENCE[lang].v} ${EXPERIENCE[lang].k}`

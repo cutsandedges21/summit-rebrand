@@ -5,7 +5,7 @@ import { useReducedMotion } from '../lib/motion.js'
 import { EASE } from '../lib/textify.jsx'
 
 /**
- * Centred stack: the number, then the wordmark under it, then a way out.
+ * Centred stack: the number, then the logo under it, then a way out.
  *
  * The number is sized in vw with a floor and a ceiling rather than a fixed
  * size, because it IS the page — it has to carry a phone and a wide desktop
@@ -58,11 +58,11 @@ export default function NotFound() {
       </motion.h1>
 
       <motion.img
-        src="/brand/logo-wordmark.png"
+        src="/brand/logo.svg"
         alt=""
         aria-hidden="true"
-        width={2069}
-        height={760}
+        width={1070}
+        height={397}
         className="mt-6 h-auto"
         style={{ width: 'min(340px, 58vw)' }}
         initial={reduced ? false : { opacity: 0, y: 14 }}

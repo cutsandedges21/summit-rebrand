@@ -4,9 +4,10 @@
    Tailwind inlines its own @import in place, which pushes any later @import
    past ~19kB of rules into an illegal position, and Lightning CSS drops it. */
 
-/* Paper, ink and accent are sampled directly from the logo
-   (public/brand/logo-wordmark.png), not chosen independently. The remaining
-   tokens are tints derived to sit in the same warmth. */
+/* Paper, ink and accent were sampled from the studio's first logo, not chosen
+   independently. The remaining tokens are tints derived to sit in the same
+   warmth. The current logo (public/brand/logo.svg) keeps its own yellow and ink,
+   which are a shade off these. */
 @theme {
   --color-paper: #f9f7ef;
   --color-paper-clay: #ebe5d8;
@@ -59,6 +60,10 @@
   }
 
   #root { position: relative; z-index: 1; }
+
+  /* A section takes focus when a link leads to it (components/Layout.jsx), so
+     the keyboard carries on from there. It is not a control, so no ring. */
+  section[tabindex='-1']:focus { outline: none; }
 }
 
 /* Lenis (lib/smooth-scroll.js) runs in window mode, so all it needs is for the

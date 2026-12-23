@@ -54,7 +54,7 @@ export default function Services() {
 
       <div ref={grid} className="mt-28 grid gap-y-10 md:grid-cols-12">
         <Reveal as="p" variant="up" duration={0.7} className="label md:col-span-3">
-          Included in every plan
+          What it covers
         </Reveal>
 
         <Reveal
@@ -99,7 +99,7 @@ export default function Services() {
           amount={0.2}
           className="grid gap-x-8 gap-y-12 md:col-span-9 md:grid-cols-4"
         >
-          {STEPS.map((step) => (
+          {STEPS.en.map((step) => (
             <RevealItem key={step.num}>
               <p className="font-sans text-[15px] font-semibold">{step.num}</p>
               <p className="mt-3 font-display text-[16px] leading-[1.55] italic text-ink-muted">

@@ -1,17 +1,17 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
+import { BRAND, EMAIL } from '../lib/brand.js'
+import { COPY } from '../lib/copy.js'
+import { HEAD } from '../lib/head.js'
+import { langOf, pathIn } from '../lib/lang.js'
 import { useIsMobile, useReducedMotion } from '../lib/motion.js'
 import { EASE } from '../lib/textify.jsx'
 import { BACKDROP_EASE, THEMES, useBackdropTheme } from './Backdrop.jsx'
 
-const LINKS = [
-  { to: '/portfolio', label: 'Portfolio' },
-  { to: '/services', label: 'Services' },
-  { to: '/pricing', label: 'Pricing' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
-]
+// NavLink compares paths and ignores the hash, so on /fr, where every link is a
+// section of the same page, it would mark all five as the current one.
+const isCurrent = (isActive, to) => isActive && !to.includes('#')
 
 /**
  * Burger, built to the mechanics of memoiredencrier.com's.
@@ -51,6 +51,61 @@ function Burger({ open, reduced }) {
   )
 }
 
+const LANGUAGES = [
+  { code: 'en', short: 'EN', name: 'English version' },
+  { code: 'fr', short: 'FR', name: 'version française' },
+]
+
+/**
+ * EN / FR. The language you are reading is plain text and the other is a link,
+ * so there is never a control that does nothing. Both take the same box, which
+ * keeps them from shifting under the thumb when the page changes.
+ */
+function LanguageToggle({ lang, pathname }) {
+  return (
+    <div
+      role="group"
+      aria-label={COPY[lang].nav.language}
+      data-testid="language-toggle"
+      className="flex items-center font-sans text-[13px]"
+    >
+      {LANGUAGES.map(({ code, short, name }, i) => (
+        <Fragment key={code}>
+          {i > 0 && (
+            <span aria-hidden="true" className="text-ink-muted">
+              /
+            </span>
+          )}
+          {code === lang ? (
+            <span
+              aria-current="true"
+              className="flex min-h-11 min-w-11 items-center justify-center font-semibold md:min-w-9"
+            >
+              {short}
+            </span>
+          ) : (
+            <Link
+              to={pathIn(code, pathname)}
+              hrefLang={HEAD[code].htmlLang}
+              lang={HEAD[code].htmlLang}
+              className="group flex min-h-11 min-w-11 items-center justify-center text-ink-muted transition-colors duration-300 hover:text-ink md:min-w-9"
+            >
+              <span className="relative">
+                {short}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                />
+              </span>
+              <span className="sr-only">, {name}</span>
+            </Link>
+          )}
+        </Fragment>
+      ))}
+    </div>
+  )
+}
+
 /** One masked line: the parent clips, the child travels. */
 function Rise({ children, delay, reduced }) {
   if (reduced) return children
@@ -80,7 +135,9 @@ export default function Nav() {
   const [landed, setLanded] = useState(false)
   const [open, setOpen] = useState(false)
   const theme = useBackdropTheme()
-  const { pathname } = useLocation()
+  const { pathname, key } = useLocation()
+  const lang = langOf(pathname)
+  const t = COPY[lang]
 
   // Where the bar stops floating and takes a background. Off the top of the
   // page that is 40px, but on a route with a hero it is the whole hero: the
@@ -114,8 +171,10 @@ export default function Nav() {
     setHidden(y > 140 && y > previous)
   })
 
-  // Tapping a link navigates without unmounting the panel on its own.
-  useEffect(() => setOpen(false), [pathname])
+  // Tapping a link navigates without unmounting the panel on its own. The key is
+  // new on every navigation, including one to a section of the page you are
+  // already on, where the path does not change.
+  useEffect(() => setOpen(false), [key])
 
   // The panel covers the page, so the document behind it must not scroll with
   // it. Lenis drives the real window scroll, and it respects overflow:hidden on
@@ -150,21 +209,16 @@ export default function Nav() {
       }}
     >
       <Link
-        to="/"
-        aria-label="mossimo Studios, home"
+        to={lang === 'fr' ? '/fr' : '/'}
+        aria-label={t.nav.home}
         className="group -my-2 flex min-h-11 items-center py-2"
       >
         <img
-          src="/brand/logo-wordmark.png"
-          alt="mossimo Studios"
-          width={2069}
-          height={760}
-          /* The wordmark has a real alpha channel, so it needs no blend mode.
-             It used to be a flat cream rectangle held together by
-             mix-blend-multiply, which only ever worked while the backdrop was
-             that same cream — over the pink section it multiplied into a
-             visible darker box. */
-          className="h-7 w-auto transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:-rotate-2 group-hover:scale-105 motion-reduce:transition-none md:h-9"
+          src="/brand/logo.svg"
+          alt={BRAND}
+          width={1070}
+          height={397}
+          className="h-10 w-auto transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:-rotate-2 group-hover:scale-105 motion-reduce:transition-none md:h-12"
         />
       </Link>
       {/* Five 11px links and a wordmark do not fit across a phone. At 390px the
@@ -176,53 +230,65 @@ export default function Nav() {
           duplicating them would put two "Portfolio" links in the accessibility
           tree at all times, which is both wrong for a screen reader and
           ambiguous for getByRole. */}
-      {mobile ? (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-          className="-mr-2 flex min-h-11 w-11 items-center justify-end px-2 py-2"
-        >
-          <Burger open={open} reduced={reduced} />
-        </button>
-      ) : (
-        <nav className="flex gap-1 font-sans text-[11px] font-medium md:gap-2 md:text-[13px]">
-          {LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to} className="group relative px-2 py-1">
-              {({ isActive }) => (
-                <>
-                  {/* The active fill is one element that slides between items via
-                      layoutId, so navigating reads as the marker moving rather
-                      than one chip vanishing and another appearing. */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 bg-accent"
-                      transition={{ duration: 0.5, ease: EASE.expoInOut }}
-                    />
-                  )}
-                  {/* Inactive items get a rule that wipes in from the left. */}
-                  {!isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0.5 left-2 right-2 h-px origin-left scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                    />
-                  )}
-                  <span
-                    className={`relative transition-colors duration-300 ${
-                      isActive ? 'font-semibold' : 'text-ink-muted group-hover:text-ink'
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-      )}
+      <div className="flex items-center gap-2 lg:gap-4">
+        {!mobile && (
+          <nav className="flex font-sans text-[13px] font-medium lg:gap-2">
+            {t.nav.links.map(({ to, label }) => (
+              <NavLink key={to} to={to} className="group relative px-2 py-1 whitespace-nowrap">
+                {({ isActive }) => {
+                  const current = isCurrent(isActive, to)
+                  return (
+                    <>
+                      {/* The active fill is one element that slides between items
+                          via layoutId, so navigating reads as the marker moving
+                          rather than one chip vanishing and another appearing. */}
+                      {current && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-0 bg-accent"
+                          transition={{ duration: 0.5, ease: EASE.expoInOut }}
+                        />
+                      )}
+                      {/* Inactive items get a rule that wipes in from the left. */}
+                      {!current && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0.5 left-2 right-2 h-px origin-left scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                        />
+                      )}
+                      <span
+                        className={`relative transition-colors duration-300 ${
+                          current ? 'font-semibold' : 'text-ink-muted group-hover:text-ink'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </>
+                  )
+                }}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+
+        {/* In the bar at every width, never inside the panel: someone who lands
+            on the wrong language should not have to open a menu they cannot
+            read to change it. */}
+        <LanguageToggle lang={lang} pathname={pathname} />
+
+        {mobile && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.nav.close : t.nav.open}
+            onClick={() => setOpen((v) => !v)}
+            className="-mr-2 flex min-h-11 w-11 items-center justify-end px-2 py-2"
+          >
+            <Burger open={open} reduced={reduced} />
+          </button>
+        )}
+      </div>
 
       <AnimatePresence>
         {mobile && open && (
@@ -248,26 +314,29 @@ export default function Nav() {
             />
 
             <div className="relative flex min-h-full flex-col gap-1 px-6 pt-24 pb-10">
-              {LINKS.map(({ to, label }, i) => (
+              {t.nav.links.map(({ to, label }, i) => (
                 <Rise key={to} delay={0.14 + i * 0.06} reduced={reduced}>
                   <NavLink
                     to={to}
                     className="group relative flex min-h-12 items-center border-t border-rule font-display leading-none tracking-tight"
                     style={{ fontSize: 'var(--text-sub)' }}
                   >
-                    {({ isActive }) => (
-                      <>
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-2 -left-2 w-1 bg-accent"
-                          />
-                        )}
-                        <span className={isActive ? 'relative' : 'relative text-ink-muted'}>
-                          {label}
-                        </span>
-                      </>
-                    )}
+                    {({ isActive }) => {
+                      const current = isCurrent(isActive, to)
+                      return (
+                        <>
+                          {current && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-y-2 -left-2 w-1 bg-accent"
+                            />
+                          )}
+                          <span className={current ? 'relative' : 'relative text-ink-muted'}>
+                            {label}
+                          </span>
+                        </>
+                      )
+                    }}
                   </NavLink>
                 </Rise>
               ))}
@@ -275,17 +344,15 @@ export default function Nav() {
                   otherwise be a large blank field. The two things a visitor on a
                   phone is most likely to want next go in it. */}
               <div className="mt-auto">
-                <Rise delay={0.14 + LINKS.length * 0.06} reduced={reduced}>
+                <Rise delay={0.14 + t.nav.links.length * 0.06} reduced={reduced}>
                   <div className="border-t border-rule pt-5">
                     <a
-                      href="mailto:mossimo.studios@gmail.com"
+                      href={`mailto:${EMAIL}`}
                       className="flex min-h-11 items-center font-sans text-[13px] text-ink-muted"
                     >
-                      mossimo.studios@gmail.com
+                      {EMAIL}
                     </a>
-                    <p className="font-sans text-[11px] text-ink-faint">
-                      Based in Montreal. Working across Canada.
-                    </p>
+                    <p className="font-sans text-[11px] text-ink-faint">{t.where.join(' ')}</p>
                   </div>
                 </Rise>
               </div>

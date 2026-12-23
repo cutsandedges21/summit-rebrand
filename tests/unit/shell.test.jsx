@@ -4,14 +4,36 @@ import { MemoryRouter } from 'react-router-dom'
 import Nav from '../../src/components/Nav.jsx'
 import Footer from '../../src/components/Footer.jsx'
 
-const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
+const wrap = (ui, path = '/') =>
+  render(<MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>)
+const toggle = () => screen.getByTestId('language-toggle').querySelector('a')
 
 describe('nav', () => {
-  it('shows the wordmark logo', () => {
+  it('shows the logo', () => {
     wrap(<Nav />)
-    const mark = screen.getByAltText('mossimo Studios')
-    expect(mark).toBeInTheDocument()
-    expect(mark).toHaveAttribute('src', '/brand/logo-wordmark.png')
+    expect(screen.getByAltText('Mossimo Studio')).toHaveAttribute('src', '/brand/logo.svg')
+  })
+
+  it('switches language, to the matching section where there is one', () => {
+    for (const [from, to] of [
+      ['/', '/fr'],
+      ['/about', '/fr'],
+      ['/pricing', '/fr#pricing'],
+      ['/contact', '/fr#contact'],
+      ['/portfolio', '/fr#work'],
+      ['/fr', '/'],
+    ]) {
+      const { unmount } = wrap(<Nav />, from)
+      expect(toggle(), from).toHaveAttribute('href', to)
+      unmount()
+    }
+  })
+
+  it('speaks French on /fr and stays there', () => {
+    wrap(<Nav />, '/fr')
+    expect(screen.getByRole('link', { name: 'Forfaits' })).toHaveAttribute('href', '/fr#pricing')
+    expect(screen.getByRole('link', { name: 'Mossimo Studio, accueil' })).toHaveAttribute('href', '/fr')
+    expect(screen.queryByRole('link', { name: 'Pricing' })).toBeNull()
   })
 
   it('links to every primary page', () => {
@@ -36,8 +58,15 @@ describe('footer', () => {
 
   it('links the contact email as a mailto', () => {
     wrap(<Footer />)
-    const link = screen.getByRole('link', { name: /mossimo\.studios@gmail\.com/ })
-    expect(link).toHaveAttribute('href', 'mailto:mossimo.studios@gmail.com')
+    const link = screen.getByRole('link', { name: /contact@mossimo\.studio/ })
+    expect(link).toHaveAttribute('href', 'mailto:contact@mossimo.studio')
+  })
+
+  it('names the founder with their own address', () => {
+    wrap(<Footer />)
+    expect(
+      screen.getByRole('link', { name: 'Founder: Mossimo Bianco, moss@mossimo.studio' }),
+    ).toHaveAttribute('href', 'mailto:moss@mossimo.studio')
   })
 
   it('never shows the retired brand name', () => {

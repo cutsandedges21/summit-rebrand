@@ -7,14 +7,24 @@ import Magnetic from './Magnetic.jsx'
  * the text changes colour before the fill arrives underneath it.
  *
  * Wrapped in <Magnetic>, which is inert on touch and under reduced motion.
+ *
+ * `outline` is the same button without the fill, for choices that sit beside the
+ * one being recommended.
  */
-export default function AccentButton({ to, href, children, className = '', ...rest }) {
+export default function AccentButton({
+  to,
+  href,
+  outline = false,
+  children,
+  className = '',
+  ...rest
+}) {
   // data-accent-button is the hook index.css uses to outline this on the butter
   // backdrop, where the accent fill and the plate are the same yellow and the
   // button would otherwise have no edge at all. See [data-backdrop='butter'].
-  const classes =
-    'group relative inline-block overflow-hidden bg-accent px-5 py-3 font-sans text-[11px] font-semibold tracking-[0.06em] uppercase ' +
-    className
+  const classes = `group relative inline-block overflow-hidden px-5 py-3 font-sans text-[11px] font-semibold tracking-[0.06em] uppercase ${
+    outline ? 'border border-ink' : 'border border-transparent bg-accent'
+  } ${className}`
 
   const inner = (
     <>

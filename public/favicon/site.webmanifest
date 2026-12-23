@@ -1,0 +1,20 @@
+{
+  "name": "Mossimo Studio",
+  "short_name": "Mossimo",
+  "icons": [
+    {
+      "src": "/favicon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f9f7ef",
+  "theme_color": "#f9f7ef"
+}

@@ -1,4 +1,4 @@
-import { EFFECTIVE_DATE, LEGAL_EMAIL } from '../lib/legal.js'
+import { LEGAL_EMAIL } from '../lib/legal.js'
 import PageHeader from './PageHeader.jsx'
 import Reveal, { RevealItem } from './Reveal.jsx'
 
@@ -11,7 +11,7 @@ import Reveal, { RevealItem } from './Reveal.jsx'
  * details below" needs details below it. Only the SECTIONS arrays were ported
  * from the old site, so both references dangled until these were added back.
  */
-export default function LegalPage({ testId, title, sections }) {
+export default function LegalPage({ testId, title, effective, sections }) {
   return (
     <div data-testid={testId} className="px-6 py-16 md:px-12">
       <PageHeader label="Legal" heading={title} />
@@ -22,7 +22,7 @@ export default function LegalPage({ testId, title, sections }) {
         data-testid="legal-effective-date"
         className="mt-5 font-sans text-[13px] text-ink-muted"
       >
-        Effective {EFFECTIVE_DATE}
+        Effective {effective}
       </Reveal>
 
       <Reveal variant="fade" stagger={0.06} amount={0.1} className="mt-14 max-w-2xl">

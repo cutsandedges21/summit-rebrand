@@ -8,3 +8,9 @@ dist/
 !.env.example
 test-results/
 playwright-report/
+
+# Rendered posters and the cut-out logo derivatives. Both are reproducible from
+# committed sources with `node posters/render.mjs`, and the PDFs run to tens of
+# megabytes — the sources are the artifact worth versioning, not the output.
+posters/out/
+posters/assets/

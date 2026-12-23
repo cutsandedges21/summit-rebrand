@@ -5,11 +5,11 @@ export const FAQS = [
   },
   {
     q: 'How long does it take?',
-    a: 'Two to four weeks from the day we have your content, depending on the plan. The slow part is almost always waiting on photos and text, so the sooner you send them the sooner you launch.',
+    a: 'Seven days from the day we have your content, on every plan. The slow part is almost always waiting on photos and text, so the sooner you send them the sooner you launch.',
   },
   {
     q: 'What happens if I want changes after launch?',
-    a: 'Launch includes 30 minutes of edits a month, Growth includes an hour, and Everything includes unlimited content edits: text, images, links, prices and the like. Send them over and we turn them around. New pages, new features and anything bigger get quoted first, so there is never a surprise invoice.',
+    a: 'Send them over and we turn them around. If you need them done the same day, the Priority edits add-on covers up to an hour a month. New pages, new features and anything bigger get quoted first, so there is never a surprise invoice.',
   },
   {
     q: 'Do I own the site?',
@@ -17,7 +17,7 @@ export const FAQS = [
   },
   {
     q: 'What if I want to leave?',
-    a: 'No lock-in. Give us a month of notice and we will hand over the files and help you move.',
+    a: 'The Setup plan is month to month: give us a month of notice and we will hand over the files and help you move. The No setup plan comes with a 12-month commitment, and the same applies once it is up.',
   },
   {
     q: 'Is the work on the site real client work?',

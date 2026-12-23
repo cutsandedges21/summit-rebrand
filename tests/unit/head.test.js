@@ -1,13 +1,32 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { HEAD } from '../../src/lib/head.js'
 
 const root = (p) => resolve(__dirname, '../../', p)
 const html = readFileSync(root('index.html'), 'utf8')
 
 describe('document head', () => {
-  it('titles the site mossimo Studios', () => {
-    expect(html).toMatch(/<title>[^<]*mossimo Studios/i)
+  it('titles the site Mossimo Studio', () => {
+    expect(html).toMatch(/<title>Mossimo Studio\b/)
+    expect(html).not.toMatch(/mossimo studios/i)
+  })
+
+  // vite.config.js swaps these for the French ones to write fr/index.html, and
+  // fails the build when one is missing. This says so sooner.
+  it('carries the English set from lib/head.js word for word', () => {
+    const { htmlLang, title, description, ogDescription, ogLocale } = HEAD.en
+    expect(html).toContain(`<html lang="${htmlLang}">`)
+    expect(html).toContain(`<title>${title}</title>`)
+    for (const text of [description, ogDescription, ogLocale]) {
+      expect(html).toContain(`content="${text}"`)
+    }
+  })
+
+  it('shares an image that exists, at a full address', () => {
+    const image = html.match(/property="og:image" content="([^"]+)"/)[1]
+    expect(image).toMatch(/^https:\/\/mossimo\.studio\//)
+    expect(existsSync(root(`public${new URL(image).pathname}`))).toBe(true)
   })
 
   it('never mentions the retired brand', () => {
@@ -32,7 +51,15 @@ describe('document head', () => {
 })
 
 describe('favicon', () => {
-  const files = ['public/favicon/favicon.svg', 'public/favicon/apple-touch-icon.png']
+  const files = [
+    'public/favicon.ico',
+    'public/favicon/favicon.svg',
+    'public/favicon/favicon-16.png',
+    'public/favicon/favicon-32.png',
+    'public/favicon/apple-touch-icon.png',
+    'public/favicon/icon-192.png',
+    'public/favicon/icon-512.png',
+  ]
 
   for (const file of files) {
     it(`ships ${file}`, () => {
@@ -41,11 +68,17 @@ describe('favicon', () => {
   }
 
   it('references every icon it ships, and ships every icon it references', () => {
-    const referenced = [...html.matchAll(/href="(\/favicon\/[^"]+)"/g)].map((m) => m[1])
+    const referenced = [...html.matchAll(/href="(\/favicon[^"]+)"/g)].map((m) => m[1])
     expect(referenced.length).toBeGreaterThan(0)
     for (const ref of referenced) {
       expect(existsSync(root(`public${ref}`)), `${ref} is referenced but missing`).toBe(true)
     }
+  })
+
+  it('lists only icons that exist in the manifest', () => {
+    const manifest = JSON.parse(readFileSync(root('public/favicon/site.webmanifest'), 'utf8'))
+    expect(manifest.name).toBe('Mossimo Studio')
+    for (const { src } of manifest.icons) expect(existsSync(root(`public${src}`)), src).toBe(true)
   })
 
   it('drops the Vite scaffold icons', () => {

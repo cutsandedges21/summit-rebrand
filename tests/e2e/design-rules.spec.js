@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const PATHS = [
+  '/fr',
   '/',
   '/portfolio',
   '/portfolio/halcyon',
@@ -11,10 +12,6 @@ const PATHS = [
   '/contact',
   '/privacy-policy',
   '/terms-of-service',
-  // Unlisted, and therefore the page least likely to be looked at again after
-  // it is sent. It runs on its own shell, so nothing the rest of the suite
-  // checks covers it.
-  '/inked-by-her',
   // The 404 is a real page of this site, not a fallback screen, and it is the
   // one most likely to be built once and never looked at again.
   '/no-such-page',
@@ -97,6 +94,10 @@ test.describe('design rules', () => {
           e.tagName === 'IMG' ||
           e.getAttribute('role') === 'img' ||
           getComputedStyle(e).backgroundImage.startsWith('url(')
+        // The homepage's Websites and Brand & Creative sections use rounded
+        // cards on purpose. This exempts them from the corner rule only; every
+        // other rule in this file still applies inside them.
+        const isRoundedByDesign = (e) => e.closest('#websites, #brand') !== null
 
         return {
           // Spec §3: no dark sections. Content images are the only dark
@@ -117,7 +118,7 @@ test.describe('design rules', () => {
 
           // Spec §3: no containers. Hairlines only.
           rounded: els
-            .filter((e) => !isImagery(e) && !isOverlay(e))
+            .filter((e) => !isImagery(e) && !isOverlay(e) && !isRoundedByDesign(e))
             .filter((e) => parseFloat(getComputedStyle(e).borderRadius) > 4)
             .map((e) => `${e.tagName}.${(e.className || '').toString().slice(0, 30)}`),
           thickBorders: els.filter((e) => {
@@ -173,7 +174,7 @@ test.describe('design rules', () => {
       expect(report.stuckInvisible, `content stuck invisible on ${path}`).toEqual([])
       expect(report.stuckClipped, `content stuck clipped on ${path}`).toEqual([])
       expect(report.overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(1)
-      expect(report.title).toMatch(/mossimo Studios/)
+      expect(report.title).toMatch(/Mossimo Studio(?!s)/)
     })
   }
 })

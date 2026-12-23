@@ -44,7 +44,7 @@ describe('PinnedProcess', () => {
 
   it('shows every step body so nothing is hidden behind scroll', () => {
     render(<PinnedProcess />)
-    for (const step of STEPS) {
+    for (const step of STEPS.en) {
       expect(screen.getByText(step.title)).toBeInTheDocument()
     }
   })

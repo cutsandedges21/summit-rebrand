@@ -250,6 +250,13 @@ const rank = (build) => {
 export const BUILDS = [...CATALOGUE].sort((a, b) => rank(a) - rank(b))
 
 /**
+ * The two live sites whose rows carry a "View live site" link, wherever the work
+ * list is drawn. Owner's pick: change the slugs here and the links follow. Any
+ * that fall outside the homepage's first five are added to it.
+ */
+export const LIVE_SITES = ['cuts-and-edges', 'gloryn']
+
+/**
  * @param {typeof BUILDS} builds
  * @param {string} category - a value from CATEGORIES, or 'all'
  */

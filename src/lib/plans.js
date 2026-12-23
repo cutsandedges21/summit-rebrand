@@ -1,148 +1,188 @@
-// Each tier sells an outcome, not a page count: Launch gets a business online,
-// Growth gets it customers, Everything keeps improving what Growth built. The
-// taglines carry that ladder on their own (Home, the proposal and the posters
-// print only those), and every feature list leads with the items that justify
-// the step up, not with pages.
-export const PLANS = [
-  {
-    name: 'Launch',
-    tagline: 'Get online',
-    audience: 'For businesses that need a professional website, built properly and looked after.',
-    price: '$79',
-    setup: '$750',
-    features: [
-      'One to four pages',
-      'Custom design, no templates',
-      'Built for phones first',
-      'Contact form',
-      'Hosting, security and updates',
-      'Up to 30 minutes of edits a month',
-      'Uptime monitoring',
-    ],
-  },
-  {
-    name: 'Growth',
-    tagline: 'Get more customers',
-    audience: 'For businesses ready to get more customers from their website.',
-    price: '$129',
-    setup: '$2,200',
-    featured: true,
-    features: [
-      'Everything in Launch',
-      'Local SEO — found on Google',
-      'Copy and layout written to convert',
-      'A landing page built to sell',
-      'Google Business Profile set up',
-      'Reviews and testimonials',
-      'Five to seven pages',
-      'Up to one hour of edits a month',
-    ],
-  },
-  {
-    name: 'Everything',
-    tagline: 'Keep improving and scaling',
-    audience: 'For businesses that want us running their site and improving it every month.',
-    price: '$399',
-    setup: '$6,900+',
-    features: [
-      'Everything in Growth',
-      'Ongoing SEO to keep climbing in local search',
-      'A/B testing to lift your conversion rate',
-      'Monthly performance report',
-      'Unlimited content edits, priority turnaround',
-      'No page limit on the build',
-      'Advanced animation and 3D, where it earns its place',
-    ],
-  },
-]
+/**
+ * The plans and the add-ons, in both languages.
+ *
+ * Every figure is written once, as a number. Only the words around it are
+ * written twice, so the English and French pages cannot quote different prices.
+ * The pricing page, both homepages, the About page and the posters all read from
+ * here.
+ */
+const NBSP = '\u00a0'
 
-// The comparison table under the plan cards, row for row as the owner laid it
-// out. Values are positional against PLANS: true renders as a tick, false as a
-// dash, a string as itself. Prices are not restated here — the table reads its
-// Build and Monthly rows from PLANS, so a figure can only ever change in one
-// place.
-export const COMPARE = [
-  { label: 'Website', values: ['1–4 pages', '5–7 pages', 'Unlimited'] },
-  { label: 'Custom design', values: [true, true, true] },
-  { label: 'Hosting/maintenance', values: [true, true, true] },
-  { label: 'Edits', values: ['30 min/mo', '1 hr/mo', 'Unlimited content'] },
-  { label: 'SEO', values: [false, 'Local SEO', 'Ongoing SEO'] },
-  { label: 'Conversion copy', values: [false, true, true] },
-  { label: 'Landing page', values: [false, true, true] },
-  { label: 'GBP', values: [false, true, true] },
-  { label: 'Analytics/reporting', values: [false, false, 'Monthly'] },
-  { label: 'A/B testing', values: [false, false, true] },
-  { label: 'Priority service', values: [false, false, true] },
-  { label: 'Advanced interactions', values: [false, false, true] },
-]
+/** $399 in English. Québec puts the sign after the amount, on a space that must not break. */
+const money = { en: (n) => `$${n}`, fr: (n) => `${n}${NBSP}$` }
 
-// "Unlimited edits" on its own reads as "send forty requests a month and have
-// them all done tomorrow". Every unlimited-edit promise on the site is for
-// content edits, and this is what that means. Rendered on the pricing page and
-// answered in the FAQ.
-export const CONTENT_EDITS_NOTE =
-  'Content edits are changes to what is already on your site: text, images, links, prices, hours and similar. New pages, new features, integrations and redesigns are project work, quoted before any work is done.'
-
-export const ADDON_GROUPS = [
-  {
-    label: 'Ongoing',
-    note: 'Added to your monthly plan',
-    items: [
-      {
-        name: 'Unlimited content edits',
-        note: 'One request at a time, 48hr turnaround',
-        price: '$149/mo',
-      },
-      { name: 'Google Business Profile management', price: '$99/mo' },
-      { name: 'Monthly analytics report', price: '$39/mo' },
-      {
-        name: 'Instagram feed',
-        note: 'Your latest posts on the homepage, refreshed weekly',
-        price: '$19/mo',
-      },
-      {
-        name: 'Booking and scheduling system',
-        note: '$349 to set up, then hosted and maintained',
-        price: '$29/mo',
-      },
-    ],
-  },
-  {
-    label: 'One-off',
-    note: 'Billed once, as needed',
-    items: [
-      { name: 'Brand or logo refresh', price: '$249–499' },
-      { name: 'Extra pages', price: '$150–250/page' },
-      {
-        name: 'French version of the site',
-        note: 'Language toggle, every page translated',
-        price: '$149–299',
-      },
-      { name: 'Business email setup', price: '$75' },
-      { name: 'Extra project work', note: 'New features and builds, not routine edits', price: '$85/hr' },
-    ],
-  },
-]
-
-// Keep this basket to maintenance work. It priced itself out of the market once
-// before, when a $399/mo copywriting retainer sat inside it and pushed the
-// bundle past $600.
-//
-// The price also has to stay clear of every plan's monthly figure — plans and
-// Care+ render in the same display type on the pricing page, so a matching or
-// near-matching number reads as a typo rather than as two different products.
-export const CARE_PLUS = {
-  name: 'Care+',
-  price: '$249',
-  body: 'The full Ongoing column above — every one of those add-ons, handled under one flat monthly rate. Built for Launch and Growth; the Everything plan already covers unlimited content edits and reporting. One-off work is billed separately.',
+const IN_EVERY_PLAN = {
+  en: ['French and English included', 'Live in 7 days'],
+  fr: ['Français et anglais inclus', 'En ligne en 7 jours'],
 }
 
-// Rendered directly under the plan columns. The monthly figure on each card is
-// a base rate, not a ceiling, and the page has to say so where the figure is —
-// not only in the Terms. Pairs with the "Base Rates & Additional Charges"
-// section in lib/legal.js, which is where the charges are enumerated in full.
-export const PRICING_BASE_NOTE =
-  'Monthly prices are a base rate. They cover what the plan lists and nothing beyond it — add-ons, work past the hours your plan includes, extra pages and out-of-scope project work are charged on top, as are third-party costs such as domains, email hosting, premium licences and paid tools. Anything extra is quoted and agreed before it reaches an invoice. See the Terms of Service for the full list.'
+const PLAN_DATA = [
+  {
+    id: 'setup',
+    setup: 399,
+    monthly: 69,
+    featured: true,
+    en: { name: 'Setup', term: 'Month to month' },
+    fr: { name: 'Démarrage', term: 'Au mois, sans engagement' },
+  },
+  {
+    id: 'no-setup',
+    setup: 0,
+    monthly: 119,
+    en: { name: 'No setup', term: '12-month commitment' },
+    fr: { name: 'Sans frais de démarrage', term: 'Engagement de 12 mois' },
+  },
+  {
+    id: 'growth',
+    setup: 999,
+    monthly: 149,
+    en: {
+      name: 'Growth',
+      adds: [
+        'Online booking',
+        'Google Business Profile setup',
+        'Up to 10 pages',
+        'Missed-call text-back',
+      ],
+    },
+    fr: {
+      name: 'Croissance',
+      adds: [
+        'Réservation en ligne',
+        "Configuration de votre profil d'entreprise Google",
+        "Jusqu'à 10 pages",
+        'Texto automatique après un appel manqué',
+      ],
+    },
+  },
+]
 
-export const PRICING_NOTE =
-  'Launch includes 30 minutes of work a month and Growth includes one hour. The Everything plan includes unlimited content edits. Work beyond the time your plan includes is billed at $85/hr, quoted before it starts.'
+const plansIn = (lang) =>
+  PLAN_DATA.map(({ id, setup, monthly, featured = false, [lang]: words }) => ({
+    id,
+    featured,
+    name: words.name,
+    price: money[lang](monthly),
+    setup:
+      lang === 'fr' ? `${money.fr(setup)} de frais de démarrage` : `${money.en(setup)} setup`,
+    term: words.term,
+    features: [...IN_EVERY_PLAN[lang], ...(words.adds ?? [])],
+  }))
+
+export const PLANS = { en: plansIn('en'), fr: plansIn('fr') }
+
+const PER = {
+  once: { en: ' one-time', fr: ' paiement unique' },
+  page: { en: ' per page', fr: ' par page' },
+  month: { en: '/month', fr: '/mois' },
+}
+
+const ADD_ON_DATA = [
+  {
+    amount: 99,
+    per: 'once',
+    en: { name: 'Google Business Profile setup' },
+    fr: { name: "Configuration de votre profil d'entreprise Google" },
+  },
+  {
+    amount: 149,
+    per: 'once',
+    en: { name: 'Online booking' },
+    fr: { name: 'Réservation en ligne' },
+  },
+  {
+    amount: 79,
+    per: 'page',
+    en: { name: 'Extra page' },
+    fr: { name: 'Page supplémentaire' },
+  },
+  {
+    amount: 29,
+    per: 'month',
+    en: { name: 'Priority edits', note: 'Same-day, up to 1 hour/month' },
+    fr: { name: 'Modifications prioritaires', note: "Le jour même, jusqu'à 1 heure par mois" },
+  },
+  {
+    amount: 49,
+    per: 'once',
+    en: { name: 'Instagram feed on your site' },
+    fr: { name: 'Fil Instagram sur votre site' },
+  },
+]
+
+const addOnsIn = (lang) =>
+  ADD_ON_DATA.map(({ amount, per, [lang]: words }) => ({
+    ...words,
+    // Only the monthly one is added to a bill that already exists, hence the plus.
+    price: `${per === 'month' ? '+' : ''}${money[lang](amount)}`,
+    per: PER[per][lang],
+  }))
+
+export const ADD_ONS = { en: addOnsIn('en'), fr: addOnsIn('fr') }
+
+const setupIn = (plan) => plan.setup.replace(' setup', '')
+const asAddOn = (name) => `${ADD_ONS.en.find((a) => a.name === name).price} add-on`
+
+/**
+ * The comparison table on the pricing page. Values are positional against PLANS:
+ * true renders as a tick, false as a dash, a string as itself. Every figure is
+ * read from the plans and add-ons above. Growth has no term on its card, so it
+ * is month to month, which is also what the Terms say of any plan without one.
+ */
+export const COMPARE = [
+  { label: 'Setup fee', values: PLANS.en.map(setupIn), strong: true },
+  { label: 'Monthly', values: PLANS.en.map((p) => p.price), strong: true },
+  { label: 'Commitment', values: ['None', '12 months', 'None'] },
+  { label: 'Custom design', values: [true, true, true] },
+  { label: 'Hosting and maintenance', values: [true, true, true] },
+  { label: 'French and English', values: [true, true, true] },
+  { label: 'Live in 7 days', values: [true, true, true] },
+  { label: 'Rounds of changes', values: ['2', '2', '2'] },
+  { label: 'Money-back guarantee', values: [true, true, true] },
+  {
+    label: 'Online booking',
+    values: [asAddOn('Online booking'), asAddOn('Online booking'), true],
+  },
+  {
+    label: 'Google Business Profile setup',
+    values: [
+      asAddOn('Google Business Profile setup'),
+      asAddOn('Google Business Profile setup'),
+      true,
+    ],
+  },
+  { label: 'Up to 10 pages', values: [false, false, true] },
+  { label: 'Missed-call text-back', values: [false, false, true] },
+]
+
+/** The words around the figures. */
+export const PRICING = {
+  en: {
+    perMonth: '/month',
+    recommended: 'recommended',
+    cta: 'Get in touch',
+    guarantee: [
+      'Love it or your money back.',
+      "If you don't approve your site after 2 rounds of changes, you get a full refund.",
+    ],
+    bigger: "Bigger project? Let's talk.",
+    addOns: 'Add-ons',
+    // The monthly figure on a card is a base rate, and the page has to say so
+    // where the figure is, not only in the Terms. The full list of what can be
+    // charged on top is "Base Rates & Additional Charges" in lib/legal.js.
+    finePrint:
+      'All prices are in Canadian dollars. Monthly prices cover what the plan lists. Add-ons, extra pages and out-of-scope project work are charged on top, as are third-party costs such as domains, email hosting, premium licences and paid tools. Anything extra is quoted and agreed before it reaches an invoice. See the Terms of Service for the full list.',
+  },
+  fr: {
+    perMonth: '/mois',
+    recommended: 'recommandé',
+    cta: 'Écrivez-nous',
+    guarantee: [
+      'Satisfaction garantie ou argent remis.',
+      "Si vous n'approuvez pas votre site après 2 rondes de modifications, on vous rembourse au complet.",
+    ],
+    bigger: 'Un plus gros projet? Parlons-en.',
+    addOns: 'Options à la carte',
+    finePrint: `Tous les prix sont en dollars canadiens. Les tarifs mensuels couvrent ce qui est indiqué dans le forfait. Les options, les pages supplémentaires et les travaux hors mandat sont facturés en sus, tout comme les frais de tiers${NBSP}: nom de domaine, hébergement de courriels, licences et outils payants. Tout supplément est chiffré et approuvé avant d'être facturé. La liste complète se trouve dans nos conditions de service (en anglais).`,
+  },
+}

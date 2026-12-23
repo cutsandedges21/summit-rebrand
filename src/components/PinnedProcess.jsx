@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { COPY } from '../lib/copy.js'
 import { STEPS } from '../lib/process.js'
+import { rich } from '../lib/rich.js'
 import { useIsMobile } from '../lib/motion.js'
 import { scrollToElement } from '../lib/smooth-scroll.js'
 import Textify, { EASE } from '../lib/textify.jsx'
@@ -57,7 +59,9 @@ function ProcessStep({ step, mobile, onNode }) {
   )
 }
 
-export default function PinnedProcess() {
+export default function PinnedProcess({ lang = 'en' }) {
+  const steps = STEPS[lang]
+  const { label, heading } = COPY[lang].process
   const [activeIndex, setActiveIndex] = useState(0)
   const stepRefs = useRef([])
   const mobile = useIsMobile()
@@ -87,7 +91,7 @@ export default function PinnedProcess() {
   }, [mobile])
 
   return (
-    <section ref={section} className="px-6 py-20 md:px-12">
+    <section ref={section} id="process" className="scroll-mt-6 px-6 py-20 md:px-12">
       <div className="flex flex-col gap-10 md:flex-row md:gap-16">
         <div
           data-testid="process-pin"
@@ -95,7 +99,7 @@ export default function PinnedProcess() {
           className={`md:w-[44%] md:shrink-0 ${mobile ? '' : 'md:sticky md:top-16 md:self-start'}`}
         >
           <Reveal as="p" variant="up" duration={0.7} className="label">
-            How this works
+            {label}
           </Reveal>
           <Textify
             as="h2"
@@ -103,8 +107,7 @@ export default function PinnedProcess() {
             className="mt-2 font-display leading-[1.05] tracking-tight"
             style={{ fontSize: 'var(--text-section)' }}
           >
-            Four steps, <br />
-            start to finish
+            {rich(heading)}
           </Textify>
 
           {/* Desktop only, and not for layout reasons. The index tracks the
@@ -117,7 +120,7 @@ export default function PinnedProcess() {
               move onto the steps themselves. */}
           {!mobile && (
             <ol className="mt-8 flex flex-col items-start gap-1">
-              {STEPS.map((step, i) => (
+              {steps.map((step, i) => (
                 <li key={step.num}>
                   <button
                     type="button"
@@ -156,7 +159,7 @@ export default function PinnedProcess() {
         </div>
 
         <div className="flex-1">
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <ProcessStep
               key={step.num}
               step={step}

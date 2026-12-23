@@ -5,8 +5,8 @@ import { resolve } from 'node:path'
 const css = readFileSync(resolve(__dirname, '../../src/index.css'), 'utf8')
 
 describe('design tokens', () => {
-  // paper, ink and accent are sampled from public/brand/logo-wordmark.png.
-  // If the logo is ever redrawn, re-sample and update both here and index.css.
+  // paper, ink and accent were sampled from the studio's first logo. Change one
+  // here and in index.css together.
   const tokens = {
     '--color-paper': '#f9f7ef',
     '--color-paper-clay': '#ebe5d8',

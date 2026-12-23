@@ -6,6 +6,7 @@ import Faq from '../../src/pages/Faq.jsx'
 import Contact from '../../src/pages/Contact.jsx'
 import PrivacyPolicy from '../../src/pages/PrivacyPolicy.jsx'
 import TermsOfService from '../../src/pages/TermsOfService.jsx'
+import ContactLinks from '../../src/components/ContactLinks.jsx'
 import { FAQS } from '../../src/lib/faq.js'
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
@@ -31,10 +32,10 @@ describe('about page', () => {
 
   // Track record belongs on the facts table, not in the prose — the numbers are
   // the same ones the home page quotes, from src/lib/stats.js.
-  it('states years of experience and clients served', () => {
+  it('states years of experience, and no client count', () => {
     const { container } = wrap(<About />)
-    expect(container.textContent).toMatch(/6\+\s*years/i)
-    expect(container.textContent).toMatch(/70\+\s*businesses/i)
+    expect(container.textContent).toMatch(/7 years of web design experience/)
+    expect(container.textContent).not.toMatch(/\d+\+/)
   })
 
   it('claims no headcount', () => {
@@ -55,9 +56,22 @@ describe('faq page', () => {
 describe('contact page', () => {
   it('offers the email as a mailto link', () => {
     wrap(<Contact />)
-    expect(screen.getByRole('link', { name: /gmail\.com/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /contact@mossimo\.studio/ })).toHaveAttribute(
       'href',
-      'mailto:mossimo.studios@gmail.com',
+      'mailto:contact@mossimo.studio',
+    )
+  })
+})
+
+describe('contact links', () => {
+  it('draws the Instagram button only once there is an address for it', () => {
+    const { unmount } = wrap(<ContactLinks instagram="" />)
+    expect(screen.queryByRole('link', { name: /instagram/i })).toBeNull()
+    unmount()
+    wrap(<ContactLinks instagram="https://example.com/dm" />)
+    expect(screen.getByRole('link', { name: /instagram/i })).toHaveAttribute(
+      'href',
+      'https://example.com/dm',
     )
   })
 })
@@ -80,9 +94,9 @@ describe('legal pages', () => {
     for (const Page of [PrivacyPolicy, TermsOfService]) {
       const { unmount } = wrap(<Page />)
       expect(screen.getByTestId('legal-contact')).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: /gmail\.com/ })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: /contact@mossimo\.studio/ })).toHaveAttribute(
         'href',
-        'mailto:mossimo.studios@gmail.com',
+        'mailto:contact@mossimo.studio',
       )
       unmount()
     }

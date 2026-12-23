@@ -176,7 +176,7 @@ test.describe('mobile', () => {
   })
 
   test('no page overflows the viewport horizontally', async ({ page }) => {
-    for (const path of ['/', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact']) {
+    for (const path of ['/', '/fr', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact']) {
       await page.goto(path)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -405,6 +405,7 @@ test.describe('page titles', () => {
     const seen = new Map()
 
     for (const path of [
+      '/fr',
       '/',
       '/portfolio',
       '/portfolio/halcyon',
@@ -423,10 +424,10 @@ test.describe('page titles', () => {
       // instead of sampling once.
       await expect
         .poll(() => page.title(), { message: `${path} never got its own title` })
-        .not.toBe('mossimo Studios — websites for businesses that answer the phone')
+        .not.toBe('Mossimo Studio — websites for businesses that answer the phone')
 
       const title = await page.title()
-      expect(title, `${path} has no brand in its title`).toMatch(/mossimo Studios/)
+      expect(title, `${path} has no brand in its title`).toMatch(/Mossimo Studio(?!s)/)
       expect(title, `${path} still has the scaffold title`).not.toMatch(/vite/i)
       seen.set(path, title)
     }
@@ -442,7 +443,7 @@ test.describe('the 404 page', () => {
     await expect(page.getByTestId('not-found-page')).toBeVisible()
     await expect
       .poll(() => page.title())
-      .toMatch(/Page not found — mossimo Studios/)
+      .toMatch(/Page not found — Mossimo Studio(?!s)/)
   })
 
   // The number is sized in vw, so this is the page most able to push a

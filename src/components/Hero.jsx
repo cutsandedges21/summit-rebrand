@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion as fm } from 'framer-motion'
 import { BUILDS } from '../lib/builds.js'
+import { COPY } from '../lib/copy.js'
+import { rich } from '../lib/rich.js'
 import { useReducedMotion } from '../lib/motion.js'
 import Textify, { EASE } from '../lib/textify.jsx'
 import ImageStreamHero from './ImageStreamHero.jsx'
@@ -82,11 +84,16 @@ const cards = (slugs) =>
       alt: build.name,
     }))
 
+// On a wide screen the hero stops short of the fold by the height of the bar above
+// it and the trust strip below it, so the three promises are on the first screen.
+const HEIGHT = 'min-h-[92vh] md:min-h-[max(560px,calc(100vh-190px))]'
+
 const STREAM = cards(STREAM_SLUGS)
 const ORBIT = cards(ORBIT_SLUGS)
 
-export default function Hero() {
+export default function Hero({ lang = 'en' }) {
   const reduced = useReducedMotion()
+  const { heading, sub, cta } = COPY[lang].hero
 
   return (
     <ImageStreamHero
@@ -99,7 +106,7 @@ export default function Hero() {
       // a dead-straight horizontal cut across the frame, which reads as a crop
       // rather than a bleed. This dissolves them into the paper instead.
       fadeBelow={78}
-      className="min-h-[92vh] px-6 md:px-12"
+      className={`${HEIGHT} px-6 md:px-12`}
       data-testid="hero-stage"
       data-static={String(reduced)}
     >
@@ -116,8 +123,8 @@ export default function Hero() {
           settings live here rather than in the false branch only, so turning
           SHOW_STREAM back on restores the original hero exactly. */}
       <div
-        className={`relative flex min-h-[92vh] flex-col items-center text-center ${
-          SHOW_STREAM ? 'justify-start pt-[14vh]' : 'justify-center pb-[4vh]'
+        className={`relative flex ${HEIGHT} flex-col items-center text-center ${
+          SHOW_STREAM ? 'justify-start pt-[14vh]' : 'justify-center pb-[4vh] md:pt-20 md:pb-0'
         }`}
       >
         {/* The eyebrow above the headline is off for now — the headline opens the
@@ -129,10 +136,7 @@ export default function Hero() {
             as a beat before the headline without it. */}
 
         {/* Textify's own banner configuration: per-character masked rise,
-            stagger 0.025, duration 0.7, expo.inOut. The explicit space before
-            <br /> is load-bearing — without it the heading's textContent runs
-            together as "businessesthat", which is what a screen reader
-            announces. */}
+            stagger 0.025, duration 0.7, expo.inOut. */}
         <Textify
           as="h1"
           preset="rise"
@@ -143,8 +147,7 @@ export default function Hero() {
           // --text-hero is the site-wide display size and other pages lean on it.
           style={{ fontSize: 'calc(var(--text-hero) * 0.88)' }}
         >
-          <em>Beautiful</em> websites for businesses <br />
-          that refuse to <em>blend in</em>
+          {rich(heading)}
         </Textify>
 
         <Textify
@@ -154,8 +157,7 @@ export default function Hero() {
           amount={0.2}
           className="mt-7 max-w-lg font-sans text-ink-muted"
         >
-          We turn your brand into a digital experience people notice, remember, and want to
-          come back to
+          {sub}
         </Textify>
 
         <fm.div
@@ -166,14 +168,14 @@ export default function Hero() {
         >
           <Magnetic>
             <Link
-              to="/portfolio"
+              to={cta.to}
               className="group relative inline-block overflow-hidden bg-accent px-5 py-3 font-sans text-[11px] font-semibold tracking-[0.06em] uppercase"
             >
               {/* Ink sweeps up behind the label on hover and the label inverts
                   with it, which is why both layers share one duration. */}
               <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-y-100 motion-reduce:transition-none" />
               <span className="relative transition-colors duration-500 group-hover:text-paper">
-                See the work
+                {cta.label}
               </span>
             </Link>
           </Magnetic>

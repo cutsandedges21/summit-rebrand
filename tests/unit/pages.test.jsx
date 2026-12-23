@@ -5,7 +5,7 @@ import Portfolio from '../../src/pages/Portfolio.jsx'
 import Services from '../../src/pages/Services.jsx'
 import Pricing from '../../src/pages/Pricing.jsx'
 import { BUILDS } from '../../src/lib/builds.js'
-import { PLANS, COMPARE, CONTENT_EDITS_NOTE } from '../../src/lib/plans.js'
+import { PLANS, ADD_ONS, COMPARE } from '../../src/lib/plans.js'
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
@@ -39,10 +39,50 @@ describe('services page', () => {
 })
 
 describe('pricing page', () => {
-  it('shows three plans, add-ons and the bundle', () => {
+  it('shows three plans with their setup, term and features', () => {
     wrap(<Pricing />)
-    expect(screen.getAllByTestId('plan-block')).toHaveLength(3)
-    expect(screen.getByText(/care\+/i)).toBeInTheDocument()
+    const blocks = screen.getAllByTestId('plan-block')
+    expect(blocks).toHaveLength(3)
+    PLANS.en.forEach((plan, i) => {
+      expect(blocks[i]).toHaveTextContent(plan.price)
+      expect(blocks[i]).toHaveTextContent(plan.setup)
+      if (plan.term) expect(blocks[i]).toHaveTextContent(plan.term)
+      for (const feature of plan.features) expect(blocks[i]).toHaveTextContent(feature)
+    })
+  })
+
+  it('lists every add-on under the plans', () => {
+    wrap(<Pricing />)
+    const list = screen.getByTestId('add-ons')
+    for (const item of ADD_ONS.en) {
+      expect(list).toHaveTextContent(item.name)
+      expect(list).toHaveTextContent(`${item.price}${item.per}`)
+    }
+    expect(list).not.toHaveTextContent(/better deal/i)
+  })
+
+  it('compares the plans side by side, prices included', () => {
+    wrap(<Pricing />)
+    const table = within(screen.getByTestId('plan-compare')).getByRole('table')
+    expect(within(table).getAllByRole('rowheader').map((th) => th.textContent)).toEqual(
+      COMPARE.map((r) => r.label),
+    )
+    for (const plan of PLANS.en) {
+      expect(within(table).getByRole('columnheader', { name: plan.name })).toBeInTheDocument()
+      expect(within(table).getByText(plan.price)).toBeInTheDocument()
+    }
+  })
+
+  it('states the guarantee, then where a bigger project goes', () => {
+    wrap(<Pricing />)
+    const box = screen.getByTestId('guarantee')
+    expect(box.querySelector('p').textContent).toBe(
+      "Love it or your money back. If you don't approve your site after 2 rounds of changes, you get a full refund.",
+    )
+    expect(within(box).getByRole('link', { name: /Bigger project\? Let's talk\./ })).toHaveAttribute(
+      'href',
+      '/contact',
+    )
   })
 
   it('carries no discount language', () => {
@@ -50,36 +90,12 @@ describe('pricing page', () => {
     expect(container.textContent).not.toMatch(/sale|was previously|\/day|save \$/i)
   })
 
-  it('marks Growth as the recommended plan, and only Growth', () => {
+  it('marks Setup as the recommended plan, and only Setup', () => {
     wrap(<Pricing />)
     const featured = screen
       .getAllByTestId('plan-block')
       .filter((el) => el.dataset.featured === 'true')
     expect(featured).toHaveLength(1)
-    expect(featured[0]).toHaveTextContent(/Growth — recommended/)
-  })
-
-  it('says who each plan is for', () => {
-    wrap(<Pricing />)
-    for (const plan of PLANS) {
-      expect(screen.getByText(plan.audience)).toBeInTheDocument()
-    }
-  })
-
-  // Build and Monthly, then one row per COMPARE entry.
-  it('compares the plans side by side, prices included', () => {
-    wrap(<Pricing />)
-    const table = within(screen.getByTestId('plan-compare')).getByRole('table')
-    const rows = within(table).getAllByRole('rowheader')
-    expect(rows).toHaveLength(2 + COMPARE.length)
-    for (const plan of PLANS) {
-      expect(within(table).getByText(plan.price)).toBeInTheDocument()
-      expect(within(table).getByText(plan.setup)).toBeInTheDocument()
-    }
-  })
-
-  it('defines content edits on the page', () => {
-    wrap(<Pricing />)
-    expect(screen.getByTestId('content-edits-note')).toHaveTextContent(CONTENT_EDITS_NOTE)
+    expect(featured[0]).toHaveTextContent(/Setup — recommended/)
   })
 })
