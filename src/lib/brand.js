@@ -11,9 +11,5 @@ export const EMAIL = 'contact@mossimo.studio'
 /** Printed once, at the foot of every page. */
 export const FOUNDER = { name: 'Mossimo Bianco', email: 'moss@mossimo.studio' }
 
-/**
- * Paste the studio's Instagram link between the quotes and the "Message us on
- * Instagram" button appears in every contact section, in both languages. While
- * it is empty the button is not drawn, so the site never ships a dead link.
- */
-export const INSTAGRAM_URL = ''
+/** The message button beside the email in every contact section. Empty, it is not drawn. */
+export const INSTAGRAM_URL = 'https://instagram.com/mossimo.studio/'

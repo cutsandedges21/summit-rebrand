@@ -18,6 +18,9 @@ describe('nav', () => {
     for (const [from, to] of [
       ['/', '/fr'],
       ['/about', '/fr'],
+      ['/faq', '/fr/faq'],
+      ['/terms-of-service', '/fr/conditions-de-service'],
+      ['/fr/politique-de-confidentialite', '/privacy-policy'],
       ['/pricing', '/fr#pricing'],
       ['/contact', '/fr#contact'],
       ['/portfolio', '/fr#work'],
@@ -52,8 +55,7 @@ describe('nav', () => {
 describe('footer', () => {
   it('states the location from the spec', () => {
     wrap(<Footer />)
-    expect(screen.getByText(/montreal/i)).toBeInTheDocument()
-    expect(screen.getByText(/canada/i)).toBeInTheDocument()
+    expect(screen.getByText(/Based in Montréal\./)).toHaveTextContent('Websites for clinics.')
   })
 
   it('links the contact email as a mailto', () => {

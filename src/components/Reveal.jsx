@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { EASE } from '../lib/textify.jsx'
-import { useReducedMotion } from '../lib/motion.js'
+import { useIsMobile, useReducedMotion } from '../lib/motion.js'
 
 /**
  * The workhorse scroll reveal. Everything that is not type uses this, so the
@@ -31,6 +31,16 @@ const VARIANTS = {
     shown: { scaleX: 1 },
   },
 }
+
+/**
+ * Phones get the same reveal without the wait. The desktop curve holds a block
+ * nearly invisible for the first half of 0.9s, on top of any delay, so text
+ * arrived about a second after the scroll did. And `amount` is a share of the
+ * block, not of the screen: a tenth of a long legal page is taller than a small
+ * phone, so that page never appeared at all. On a phone a block starts as soon
+ * as its first pixel is close.
+ */
+const QUICK = { duration: 0.35, ease: EASE.power2 }
 
 /** Variants whose hidden state is a clip, and so cannot be measured by ratio. */
 const CLIPPED = new Set(['curtain', 'wipe'])
@@ -77,6 +87,7 @@ export default function Reveal({
   ...rest
 }) {
   const reduced = useReducedMotion()
+  const mobile = useIsMobile()
   const Tag = MOTION[as] ?? motion.div
 
   if (reduced) {
@@ -97,7 +108,10 @@ export default function Reveal({
   // the element stays hidden, forever, which is what happened to every
   // case-study image. `amount: 0` fires on `isIntersecting` alone, which those
   // elements do still report.
-  const inView = CLIPPED.has(variant) ? 0 : amount
+  const inView = mobile || CLIPPED.has(variant) ? 0 : amount
+  const transition = mobile
+    ? { ...QUICK, staggerChildren: Math.min(stagger, 0.03) }
+    : { duration, ease: EASE.expoInOut, delay, staggerChildren: stagger }
 
   return (
     <Tag
@@ -105,14 +119,11 @@ export default function Reveal({
       style={{ ...style, ...(variant === 'rule' ? { transformOrigin: 'left' } : null) }}
       variants={{
         hidden: preset.hidden,
-        shown: {
-          ...preset.shown,
-          transition: { duration, ease: EASE.expoInOut, delay, staggerChildren: stagger },
-        },
+        shown: { ...preset.shown, transition },
       }}
       initial="hidden"
       whileInView="shown"
-      viewport={{ once, amount: inView }}
+      viewport={{ once, amount: inView, ...(mobile && { margin: '0px 0px 12% 0px' }) }}
       {...rest}
     >
       {children}
@@ -123,6 +134,7 @@ export default function Reveal({
 /** A child of a staggering <Reveal>: inherits the parent's timing. */
 export function RevealItem({ children, variant = 'up', as = 'div', className, style, ...rest }) {
   const reduced = useReducedMotion()
+  const mobile = useIsMobile()
   const Tag = MOTION[as] ?? motion.div
   const preset = VARIANTS[variant] ?? VARIANTS.up
 
@@ -141,7 +153,10 @@ export function RevealItem({ children, variant = 'up', as = 'div', className, st
       style={style}
       variants={{
         hidden: preset.hidden,
-        shown: { ...preset.shown, transition: { duration: 0.9, ease: EASE.expoInOut } },
+        shown: {
+          ...preset.shown,
+          transition: mobile ? QUICK : { duration: 0.9, ease: EASE.expoInOut },
+        },
       }}
       {...rest}
     >

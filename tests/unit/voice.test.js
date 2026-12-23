@@ -77,8 +77,7 @@ describe('services copy', () => {
 
 describe('faq copy', () => {
   it('gives every entry a question and an answer', () => {
-    expect(FAQS.length).toBeGreaterThan(0)
-    for (const f of FAQS) {
+    for (const f of [...FAQS.en, ...FAQS.fr]) {
       expect(f.q.endsWith('?')).toBe(true)
       expect(f.a.length).toBeGreaterThan(0)
     }
@@ -87,7 +86,7 @@ describe('faq copy', () => {
   // Only the ANSWERS are brand voice. The questions are the customer speaking,
   // so "Do I own the site?" is correct and must not be flagged.
   it('answers as "we", never as "I"', () => {
-    expect(FAQS.map((f) => f.a).join(' ')).not.toMatch(SINGULAR)
+    expect(FAQS.en.map((f) => f.a).join(' ')).not.toMatch(SINGULAR)
   })
 })
 

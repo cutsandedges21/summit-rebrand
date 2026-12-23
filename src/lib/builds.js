@@ -127,7 +127,7 @@ const CATALOGUE = [
     approach: 'Three letters, one line of copy, one action, and nothing else on the screen. Scale and emptiness do all the work.',
     outcome: 'A teaser that reads as deliberate rather than unfinished - a distinction that rests entirely on spacing.',
   },
-  { slug: 'brand-cosmetics',name: 'Brand Cosmetics',category: 'Retail',       image: '/builds/brand-cosmetics-hero.jpeg', blurb: 'Cosmetics. Product grid built to survive a catalogue three times the size.',
+  { slug: 'brand-cosmetics',name: 'Brand Cosmetics',category: 'Retail',       image: '/builds/brand-cosmetics-hero.jpeg', blurb: 'Online beauty store. Product grid built to survive a catalogue three times the size.',
     own: true,
     url: 'https://brand-cosmetics.vercel.app/',
     year: '2025',

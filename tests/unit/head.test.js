@@ -15,10 +15,10 @@ describe('document head', () => {
   // vite.config.js swaps these for the French ones to write fr/index.html, and
   // fails the build when one is missing. This says so sooner.
   it('carries the English set from lib/head.js word for word', () => {
-    const { htmlLang, title, description, ogDescription, ogLocale } = HEAD.en
+    const { htmlLang, title, description, ogTitle, ogDescription, ogLocale } = HEAD.en
     expect(html).toContain(`<html lang="${htmlLang}">`)
     expect(html).toContain(`<title>${title}</title>`)
-    for (const text of [description, ogDescription, ogLocale]) {
+    for (const text of [description, ogTitle, ogDescription, ogLocale]) {
       expect(html).toContain(`content="${text}"`)
     }
   })
@@ -33,8 +33,15 @@ describe('document head', () => {
     expect(html).not.toMatch(/summit/i)
   })
 
-  it('has a meta description mentioning the location', () => {
-    expect(html).toMatch(/<meta\s+name="description"[\s\S]*?montreal/i)
+  // What a pasted link shows. It has to speak to the people it is sent to.
+  it('speaks to Montréal clinics wherever the link is shared, in both languages', () => {
+    for (const { title, description, ogDescription } of Object.values(HEAD)) {
+      for (const text of [title, description, ogDescription]) {
+        expect(text).toMatch(/clini(c|que)s/)
+        expect(text).toMatch(/Montréal/)
+      }
+    }
+    expect(JSON.stringify(HEAD)).not.toMatch(/answer the phone|local business|commerce|canada/i)
   })
 
   // Must track --color-paper, or the browser chrome on mobile sits in a

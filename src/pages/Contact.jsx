@@ -21,18 +21,18 @@ export default function Contact() {
       <PageHeader
         label="Get in touch"
         heading="Let's build something"
-        intro="Tell us about your business — no commitment, no pressure. We reply within 24 hours."
+        intro="Tell us about your clinic — no commitment, no pressure. We reply within 24 hours, then set up a discovery call."
       />
 
       <div ref={reach} className="mt-14 max-w-2xl border-t border-ink py-6">
         <Reveal as="p" variant="up" duration={0.7} className="label mb-3">
-          Email us
+          Email or message us
         </Reveal>
         <Reveal variant="up" delay={0.08}>
           <ContactLinks />
         </Reveal>
         <Reveal as="p" variant="up" delay={0.16} className="mt-6 font-sans leading-relaxed text-ink-muted">
-          Include your business name and a few lines about what you need. The more you share,
+          Include your clinic's name and a few lines about what you need. The more you share,
           the sharper our first reply.
         </Reveal>
       </div>

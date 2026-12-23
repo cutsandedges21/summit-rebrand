@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Fragment } from 'react'
-import { useReducedMotion } from './motion.js'
+import { useIsMobile, useReducedMotion } from './motion.js'
 
 /**
  * Split-text animations ported from Textify.js
@@ -51,6 +51,16 @@ export const PRESETS = {
   riseWords: { by: 'words', duration: 0.7, stagger: 0.04, ease: EASE.expoInOut, mask: true, from: { y: '100%' } },
   riseLines: { by: 'lines', duration: 0.7, stagger: 0.075, ease: EASE.power2, mask: true, from: { y: '100%' } },
 }
+
+/**
+ * On a phone the same movement, told quickly. The desktop timing keeps a line
+ * out of sight for about a second, which on a small screen, with a thumb already
+ * scrolling, reads as a page that has not loaded.
+ */
+const quicken = (config, mobile) =>
+  mobile
+    ? { ...config, duration: 0.35, stagger: Math.min(config.stagger, 0.008), ease: EASE.power2 }
+    : config
 
 const IDENTITY = { x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, skewX: 0, skewY: 0 }
 
@@ -236,7 +246,8 @@ export default function Textify({
   once = true,
   ...rest
 }) {
-  const config = PRESETS[preset] ?? PRESETS.rise
+  const mobile = useIsMobile()
+  const config = quicken(PRESETS[preset] ?? PRESETS.rise, mobile)
   const split = by ?? config.by
   const reduced = useReducedMotion()
 
@@ -267,7 +278,7 @@ export default function Textify({
   }
   const container = {
     hidden: {},
-    shown: { transition: { staggerChildren: config.stagger, delayChildren: delay } },
+    shown: { transition: { staggerChildren: config.stagger, delayChildren: mobile ? 0 : delay } },
   }
 
   // The gap between words is rendered as a text node BETWEEN the word boxes,
@@ -339,7 +350,7 @@ export default function Textify({
       variants={container}
       initial="hidden"
       whileInView="shown"
-      viewport={{ once, amount }}
+      viewport={{ once, amount: mobile ? 0 : amount }}
       {...rest}
     >
       <span aria-hidden="true">{body}</span>

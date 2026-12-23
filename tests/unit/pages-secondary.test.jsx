@@ -22,7 +22,7 @@ describe('about page', () => {
 
   it('states the location', () => {
     const { container } = wrap(<About />)
-    expect(container.textContent).toMatch(/montreal/i)
+    expect(container.textContent).toMatch(/montréal/i)
   })
 
   it('makes the no-handoff promise, which is the whole pitch', () => {
@@ -46,9 +46,10 @@ describe('about page', () => {
 
 describe('faq page', () => {
   it('renders every question', () => {
-    wrap(<Faq />)
-    for (const f of FAQS) {
-      expect(screen.getByText(f.q)).toBeInTheDocument()
+    for (const lang of ['en', 'fr']) {
+      const { unmount } = wrap(<Faq lang={lang} />)
+      for (const f of FAQS[lang]) expect(screen.getByText(f.q)).toBeInTheDocument()
+      unmount()
     }
   })
 })
@@ -64,6 +65,14 @@ describe('contact page', () => {
 })
 
 describe('contact links', () => {
+  it('puts the studio Instagram beside the email', () => {
+    wrap(<ContactLinks />)
+    expect(screen.getByRole('link', { name: 'Message us on Instagram' })).toHaveAttribute(
+      'href',
+      'https://instagram.com/mossimo.studio/',
+    )
+  })
+
   it('draws the Instagram button only once there is an address for it', () => {
     const { unmount } = wrap(<ContactLinks instagram="" />)
     expect(screen.queryByRole('link', { name: /instagram/i })).toBeNull()
@@ -91,13 +100,14 @@ describe('legal pages', () => {
   })
 
   it('shows the contact details its own copy refers to', () => {
-    for (const Page of [PrivacyPolicy, TermsOfService]) {
+    // Privacy requests go to the person responsible, everything else to the studio.
+    for (const [Page, email] of [
+      [PrivacyPolicy, 'moss@mossimo.studio'],
+      [TermsOfService, 'contact@mossimo.studio'],
+    ]) {
       const { unmount } = wrap(<Page />)
       expect(screen.getByTestId('legal-contact')).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: /contact@mossimo\.studio/ })).toHaveAttribute(
-        'href',
-        'mailto:contact@mossimo.studio',
-      )
+      expect(screen.getByRole('link', { name: email })).toHaveAttribute('href', `mailto:${email}`)
       unmount()
     }
   })

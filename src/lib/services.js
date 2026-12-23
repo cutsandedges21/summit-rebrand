@@ -21,7 +21,7 @@ export const SERVICES = [
   },
   {
     title: 'SEO',
-    blurb: 'Built to rank from day one — found on Google, and turning searches into calls.',
+    blurb: 'Set up so people nearby can find you on Google, then call or book.',
     includes: [
       'Local SEO',
       'On-page optimisation and schema',
@@ -35,7 +35,7 @@ export const SERVICES = [
     includes: [
       'Hosting, security and updates',
       'Uptime monitoring',
-      'Monthly analytics report',
+      'Monthly analytics report (Growth plan or add-on)',
       'Ongoing edits and optimisation',
     ],
   },

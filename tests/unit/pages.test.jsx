@@ -36,6 +36,12 @@ describe('services page', () => {
     expect(screen.getAllByTestId('service-block')).toHaveLength(4)
     expect(screen.getByText('Local SEO')).toBeInTheDocument()
   })
+
+  it('promises no ranking, and says who gets the analytics report', () => {
+    const { container } = wrap(<Services />)
+    expect(container.textContent).not.toMatch(/\brank/i)
+    expect(screen.getByText('Monthly analytics report (Growth plan or add-on)')).toBeInTheDocument()
+  })
 })
 
 describe('pricing page', () => {
@@ -46,9 +52,17 @@ describe('pricing page', () => {
     PLANS.en.forEach((plan, i) => {
       expect(blocks[i]).toHaveTextContent(plan.price)
       expect(blocks[i]).toHaveTextContent(plan.setup)
+      expect(blocks[i]).toHaveTextContent(plan.paidFirst)
       if (plan.term) expect(blocks[i]).toHaveTextContent(plan.term)
       for (const feature of plan.features) expect(blocks[i]).toHaveTextContent(feature)
     })
+  })
+
+  it('says what has to be in before the build starts', () => {
+    wrap(<Pricing />)
+    expect(screen.getByTestId('build-start')).toHaveTextContent(
+      'We start building once we have your payment, logo, photos and hours.',
+    )
   })
 
   it('lists every add-on under the plans', () => {

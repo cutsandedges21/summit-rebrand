@@ -121,8 +121,8 @@ export default function Home({ lang = 'en' }) {
 
         <Reveal variant="up" delay={0.3} className="mt-8">
           <ContactLinks lang={lang} />
-          <ArrowLink to="/faq" className="label mt-8 min-h-11 underline">
-            {t.contact.faq}
+          <ArrowLink to={t.contact.faq.to} className="label mt-8 min-h-11 underline">
+            {t.contact.faq.label}
           </ArrowLink>
         </Reveal>
       </section>

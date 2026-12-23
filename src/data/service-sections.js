@@ -26,7 +26,7 @@ export const SERVICE_SECTIONS = {
         { title: 'Online booking', body: 'Let clients book treatments in a few taps.', to: '#add-ons' },
         { title: 'Google Business Profile', body: 'Show up when people search nearby.', to: '#add-ons' },
         { title: 'Instagram feed', body: 'Keep your site fresh with your latest work.', to: '#add-ons' },
-        { title: 'Priority edits', body: 'Same-day updates when your menu or prices change.', to: '#add-ons' },
+        { title: 'Priority edits', body: 'Same-day updates when your treatments or prices change.', to: '#add-ons' },
       ],
     },
     brand: {

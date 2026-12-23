@@ -7,17 +7,13 @@ import Cursor from './Cursor.jsx'
 import { Backdrop } from './Backdrop.jsx'
 import { BRAND } from '../lib/brand.js'
 import { BUILDS } from '../lib/builds.js'
-import { HEAD } from '../lib/head.js'
-import { langOf } from '../lib/lang.js'
-import { useReducedMotion } from '../lib/motion.js'
+import { HEAD, frenchHeadFor, urlOf } from '../lib/head.js'
+import { langOf, pageAt } from '../lib/lang.js'
+import { useIsMobile, useReducedMotion } from '../lib/motion.js'
 import { useSmoothScroll, scrollToElement, scrollToTop } from '../lib/smooth-scroll.js'
 import { EASE } from '../lib/textify.jsx'
 
 const TITLES = {
-  // The home tab says the brand and nothing else. Every other route keeps
-  // "<page> — Mossimo Studio"; titleFor skips the suffix when they match, so
-  // this does not come out as "Mossimo Studio — Mossimo Studio".
-  '/': BRAND,
   '/portfolio': 'Portfolio',
   '/services': 'Services',
   '/pricing': 'Pricing',
@@ -35,10 +31,11 @@ const TITLES = {
  * invisible in a browser tab until you have several open.
  */
 function titleFor(pathname) {
-  if (langOf(pathname) === 'fr') return HEAD.fr.title
+  if (langOf(pathname) === 'fr') return frenchHeadFor(pageAt(pathname)).title
+  if (pathname === '/') return HEAD.en.title
 
   const known = TITLES[pathname]
-  if (known) return known === BRAND ? BRAND : `${known} — ${BRAND}`
+  if (known) return `${known} — ${BRAND}`
 
   const build = BUILDS.find((b) => pathname === `/portfolio/${b.slug}`)
   if (build) return `${build.name} — ${BRAND}`
@@ -51,18 +48,19 @@ function titleFor(pathname) {
 }
 
 /**
- * Tells search engines the two homepages are the same page in two languages.
- * Added at runtime and only on those two: index.html is served for every other
- * route as well, and each of them would claim to be the homepage.
+ * Tells search engines which two addresses are the same page in two languages.
+ * Added at runtime, and only on pages that have both: index.html is served for
+ * every English route, and each of them would claim to be the homepage.
  */
 function useLanguageLinks(pathname) {
   useEffect(() => {
-    if (pathname !== '/' && langOf(pathname) !== 'fr') return undefined
-    const links = Object.values(HEAD).map(({ htmlLang, url }) => {
+    const page = pageAt(pathname)
+    if (!page) return undefined
+    const links = Object.entries(HEAD).map(([lang, { htmlLang }]) => {
       const link = document.createElement('link')
       link.rel = 'alternate'
       link.hreflang = htmlLang
-      link.href = url
+      link.href = urlOf(page[lang])
       return link
     })
     document.head.append(...links)
@@ -75,6 +73,7 @@ export default function Layout() {
   const navigation = useNavigationType()
   const lastPath = useRef(null)
   const reduced = useReducedMotion()
+  const mobile = useIsMobile()
   const lang = langOf(pathname)
 
   // Lenis, in window mode. It smooths the real document scroll rather than
@@ -138,7 +137,7 @@ export default function Layout() {
             key={pathname}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.45, ease: EASE.expoInOut }}
+            transition={mobile ? { duration: 0.2 } : { duration: 0.45, ease: EASE.expoInOut }}
           >
             <Outlet />
           </motion.div>

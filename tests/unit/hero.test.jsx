@@ -40,7 +40,7 @@ describe('Hero', () => {
   it('renders the headline', () => {
     renderHero()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      "Your shop's website, live in 7 days.",
+      "Your clinic's website, live in 7 days.",
     )
   })
 

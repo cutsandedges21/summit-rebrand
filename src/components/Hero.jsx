@@ -3,7 +3,7 @@ import { motion as fm } from 'framer-motion'
 import { BUILDS } from '../lib/builds.js'
 import { COPY } from '../lib/copy.js'
 import { rich } from '../lib/rich.js'
-import { useReducedMotion } from '../lib/motion.js'
+import { useIsMobile, useReducedMotion } from '../lib/motion.js'
 import Textify, { EASE } from '../lib/textify.jsx'
 import ImageStreamHero from './ImageStreamHero.jsx'
 import Orbit from './Orbit.jsx'
@@ -93,6 +93,7 @@ const ORBIT = cards(ORBIT_SLUGS)
 
 export default function Hero({ lang = 'en' }) {
   const reduced = useReducedMotion()
+  const mobile = useIsMobile()
   const { heading, sub, cta } = COPY[lang].hero
 
   return (
@@ -163,7 +164,11 @@ export default function Hero({ lang = 'en' }) {
         <fm.div
           initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={reduced ? false : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.75, ease: EASE.expoInOut }}
+          transition={
+            mobile
+              ? { duration: 0.35, delay: 0.1, ease: EASE.power2 }
+              : { duration: 0.8, delay: 0.75, ease: EASE.expoInOut }
+          }
           className="mt-8"
         >
           <Magnetic>

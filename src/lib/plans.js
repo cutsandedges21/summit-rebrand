@@ -5,6 +5,9 @@
  * written twice, so the English and French pages cannot quote different prices.
  * The pricing page, both homepages, the About page and the posters all read from
  * here.
+ *
+ * `upfront` is what has to be paid before the build starts: the setup fee, or a
+ * deposit on the plan that has none. The Terms quote it from here too.
  */
 const NBSP = '\u00a0'
 
@@ -20,6 +23,7 @@ const PLAN_DATA = [
   {
     id: 'setup',
     setup: 399,
+    upfront: 399,
     monthly: 69,
     featured: true,
     en: { name: 'Setup', term: 'Month to month' },
@@ -28,6 +32,7 @@ const PLAN_DATA = [
   {
     id: 'no-setup',
     setup: 0,
+    upfront: 99,
     monthly: 119,
     en: { name: 'No setup', term: '12-month commitment' },
     fr: { name: 'Sans frais de démarrage', term: 'Engagement de 12 mois' },
@@ -35,6 +40,7 @@ const PLAN_DATA = [
   {
     id: 'growth',
     setup: 999,
+    upfront: 999,
     monthly: 149,
     en: {
       name: 'Growth',
@@ -43,6 +49,7 @@ const PLAN_DATA = [
         'Google Business Profile setup',
         'Up to 10 pages',
         'Missed-call text-back',
+        'Monthly analytics report',
       ],
     },
     fr: {
@@ -52,19 +59,31 @@ const PLAN_DATA = [
         "Configuration de votre profil d'entreprise Google",
         "Jusqu'à 10 pages",
         'Texto automatique après un appel manqué',
+        'Rapport statistique mensuel',
       ],
     },
   },
 ]
 
+const PAID_FIRST = {
+  en: (deposit) => (deposit ? `$${deposit} deposit, paid before we build` : 'Paid before we build'),
+  fr: (deposit) =>
+    deposit
+      ? `Dépôt de ${money.fr(deposit)}, payable avant la création`
+      : 'Payables avant la création du site',
+}
+
 const plansIn = (lang) =>
-  PLAN_DATA.map(({ id, setup, monthly, featured = false, [lang]: words }) => ({
+  PLAN_DATA.map(({ id, setup, upfront, monthly, featured = false, [lang]: words }) => ({
     id,
     featured,
     name: words.name,
     price: money[lang](monthly),
     setup:
       lang === 'fr' ? `${money.fr(setup)} de frais de démarrage` : `${money.en(setup)} setup`,
+    // The setup fee is already named on the line above, so only a deposit needs its figure.
+    paidFirst: PAID_FIRST[lang](upfront === setup ? 0 : upfront),
+    upfront: money[lang](upfront),
     term: words.term,
     features: [...IN_EVERY_PLAN[lang], ...(words.adds ?? [])],
   }))
@@ -103,6 +122,12 @@ const ADD_ON_DATA = [
     fr: { name: 'Modifications prioritaires', note: "Le jour même, jusqu'à 1 heure par mois" },
   },
   {
+    amount: 19,
+    per: 'month',
+    en: { name: 'Monthly analytics report', note: 'Visits, top pages and where people came from' },
+    fr: { name: 'Rapport statistique mensuel', note: "Visites, pages les plus vues et provenance des visiteurs" },
+  },
+  {
     amount: 49,
     per: 'once',
     en: { name: 'Instagram feed on your site' },
@@ -121,7 +146,10 @@ const addOnsIn = (lang) =>
 export const ADD_ONS = { en: addOnsIn('en'), fr: addOnsIn('fr') }
 
 const setupIn = (plan) => plan.setup.replace(' setup', '')
-const asAddOn = (name) => `${ADD_ONS.en.find((a) => a.name === name).price} add-on`
+const asAddOn = (name) => {
+  const { price, per } = ADD_ONS.en.find((a) => a.name === name)
+  return `${price}${per === PER.month.en ? per : ''} add-on`
+}
 
 /**
  * The comparison table on the pricing page. Values are positional against PLANS:
@@ -132,6 +160,10 @@ const asAddOn = (name) => `${ADD_ONS.en.find((a) => a.name === name).price} add-
 export const COMPARE = [
   { label: 'Setup fee', values: PLANS.en.map(setupIn), strong: true },
   { label: 'Monthly', values: PLANS.en.map((p) => p.price), strong: true },
+  {
+    label: 'Paid before we build',
+    values: PLANS.en.map((p) => (p.upfront === setupIn(p) ? p.upfront : `${p.upfront} deposit`)),
+  },
   { label: 'Commitment', values: ['None', '12 months', 'None'] },
   { label: 'Custom design', values: [true, true, true] },
   { label: 'Hosting and maintenance', values: [true, true, true] },
@@ -153,6 +185,10 @@ export const COMPARE = [
   },
   { label: 'Up to 10 pages', values: [false, false, true] },
   { label: 'Missed-call text-back', values: [false, false, true] },
+  {
+    label: 'Monthly analytics report',
+    values: [asAddOn('Monthly analytics report'), asAddOn('Monthly analytics report'), true],
+  },
 ]
 
 /** The words around the figures. */
@@ -161,6 +197,7 @@ export const PRICING = {
     perMonth: '/month',
     recommended: 'recommended',
     cta: 'Get in touch',
+    start: 'We start building once we have your payment, logo, photos and hours. Your 7 days start then.',
     guarantee: [
       'Love it or your money back.',
       "If you don't approve your site after 2 rounds of changes, you get a full refund.",
@@ -177,12 +214,13 @@ export const PRICING = {
     perMonth: '/mois',
     recommended: 'recommandé',
     cta: 'Écrivez-nous',
+    start: "On commence la création dès qu'on a votre paiement, votre logo, vos photos et vos heures d'ouverture. Vos 7\u00a0jours commencent à ce moment-là.",
     guarantee: [
       'Satisfaction garantie ou argent remis.',
       "Si vous n'approuvez pas votre site après 2 rondes de modifications, on vous rembourse au complet.",
     ],
     bigger: 'Un plus gros projet? Parlons-en.',
     addOns: 'Options à la carte',
-    finePrint: `Tous les prix sont en dollars canadiens. Les tarifs mensuels couvrent ce qui est indiqué dans le forfait. Les options, les pages supplémentaires et les travaux hors mandat sont facturés en sus, tout comme les frais de tiers${NBSP}: nom de domaine, hébergement de courriels, licences et outils payants. Tout supplément est chiffré et approuvé avant d'être facturé. La liste complète se trouve dans nos conditions de service (en anglais).`,
+    finePrint: `Tous les prix sont en dollars canadiens. Les tarifs mensuels couvrent ce qui est indiqué dans le forfait. Les options, les pages supplémentaires et les travaux hors mandat sont facturés en sus, tout comme les frais de tiers${NBSP}: nom de domaine, hébergement de courriels, licences et outils payants. Tout supplément est chiffré et approuvé avant d'être facturé. La liste complète se trouve dans nos conditions de service.`,
   },
 }

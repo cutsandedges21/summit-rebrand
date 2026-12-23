@@ -1,32 +1,56 @@
 import { BRAND, SITE_URL } from './brand.js'
 
 /**
- * What the two homepages tell search engines and link previews.
+ * What the site tells search engines and link previews.
  *
  * index.html carries the English set as plain text. vite.config.js swaps in the
- * French set to write fr/index.html, because Facebook, WhatsApp and iMessage
- * read the file and never run the app. components/Layout.jsx applies the same
- * values when a visitor moves between the two without a reload.
+ * French set to write the files under fr/, because Instagram, Facebook, WhatsApp
+ * and iMessage read the file and never run the app. components/Layout.jsx applies
+ * the same values when a visitor moves between pages without a reload.
  */
 export const HEAD = {
   en: {
     htmlLang: 'en',
-    title: `${BRAND} — websites for businesses that answer the phone`,
+    title: `${BRAND} — websites for Montréal clinics`,
     description:
-      'We design, build and look after websites for local businesses. Based in Montreal, working across Canada.',
+      'Bilingual websites for Montréal clinics, live in 7 days. We design, build and look after your site, in French and English.',
+    ogTitle: `Your clinic's website, live in 7 days — ${BRAND}`,
     ogDescription:
-      'Websites for businesses that answer the phone. Design, build, local SEO and upkeep — Montreal.',
+      'Bilingual websites for Montréal clinics. Design, build, local SEO and upkeep. Love it or your money back.',
     ogLocale: 'en_CA',
-    url: `${SITE_URL}/`,
   },
   fr: {
     htmlLang: 'fr-CA',
-    title: `Votre site web en ligne en 7 jours — ${BRAND}`,
+    title: `Sites web pour les cliniques de Montréal — ${BRAND}`,
     description:
-      "On conçoit, on bâtit et on entretient des sites web pour les commerces d'ici. Basés à Montréal, au service de tout le Canada.",
+      'Des sites web bilingues pour les cliniques de Montréal, en ligne en 7 jours. On conçoit, on bâtit et on entretient votre site, en français et en anglais.',
+    ogTitle: `Le site web de votre clinique, en ligne en 7 jours — ${BRAND}`,
     ogDescription:
-      'Le site web de votre commerce, en ligne en 7 jours. Design, développement, référencement local et entretien, à Montréal.',
+      'Des sites web bilingues pour les cliniques de Montréal. Design, développement, référencement local et entretien. Satisfaction garantie ou argent remis.',
     ogLocale: 'fr_CA',
-    url: `${SITE_URL}/fr`,
   },
 }
+
+/**
+ * Every page that exists in both languages, home first. The router, the EN / FR
+ * toggle, the hreflang links and the files written under fr/ all read this list.
+ * `title` is the French page's own name; the English ones are in Layout.jsx.
+ */
+export const PAGES = [
+  { en: '/', fr: '/fr' },
+  { en: '/faq', fr: '/fr/faq', title: 'Questions fréquentes' },
+  { en: '/terms-of-service', fr: '/fr/conditions-de-service', title: 'Conditions de service' },
+  {
+    en: '/privacy-policy',
+    fr: '/fr/politique-de-confidentialite',
+    title: 'Politique de confidentialité',
+  },
+]
+
+/** The French head for one of those pages: the shared set under its own title. */
+export const frenchHeadFor = ({ title }) =>
+  title
+    ? { ...HEAD.fr, title: `${title} — ${BRAND}`, ogTitle: `${title} — ${BRAND}` }
+    : HEAD.fr
+
+export const urlOf = (path) => `${SITE_URL}${path}`

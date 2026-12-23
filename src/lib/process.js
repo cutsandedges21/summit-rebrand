@@ -7,8 +7,8 @@ const steps = (words) => words.map((step, i) => ({ num: `0${i + 1}`, theme: PLAT
 export const STEPS = {
   en: steps([
     {
-      title: 'Tell us about your business',
-      body: "We learn your goals, your customers, and what you're actually trying to fix — in under ten minutes. Then a real discovery call, so we actually get to know you.",
+      title: 'Tell us about your clinic',
+      body: "Send us a message, then we book a discovery call. On the call we go over your clinic, your clients and what you want the site to fix, so we know what to build. Nothing to prepare.",
     },
     {
       title: 'We design and build',
@@ -25,8 +25,8 @@ export const STEPS = {
   ]),
   fr: steps([
     {
-      title: 'Parlez-nous de votre commerce',
-      body: "On apprend à connaître vos objectifs, vos clients et ce que vous voulez vraiment régler, en moins de dix minutes. Ensuite, un vrai appel pour qu'on fasse connaissance.",
+      title: 'Parlez-nous de votre clinique',
+      body: "Écrivez-nous, puis on planifie un appel découverte. Pendant l'appel, on parle de votre clinique, de votre clientèle et de ce que le site doit régler, pour savoir quoi bâtir. Rien à préparer.",
     },
     {
       title: 'On conçoit et on bâtit',

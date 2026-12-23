@@ -1,29 +1,34 @@
-// The Privacy Policy is ported verbatim from the retired site, with only the
-// business name changed. The Terms started the same way and were revised on
-// 23 December 2026, at the owner's request, to match the current plans, the
-// money-back guarantee and the 12-month commitment.
+// The Privacy Policy and the Terms, in English. The French is in lib/legal-fr.js,
+// section for section, and has to change with this file: a Québec client must be
+// offered the Terms in French before signing.
 //
 // This text commits the business to things, so tidying it is a change of
 // substance, not of style. If a clause reads wrong, raise it; do not quietly
-// rewrite it here. What the Terms say about price, rounds of changes, refunds
-// and notice is also said in lib/plans.js, lib/process.js and lib/faq.js, so
-// change them together.
-import { EMAIL } from './brand.js'
+// rewrite it here. What the Terms say about price, payment, ownership, rounds of
+// changes, refunds and notice is also said in lib/plans.js, lib/process.js and
+// lib/faq.js, so change them together.
+//
+// The privacy policy describes what this site really does: no cookies, no
+// analytics, fonts from Google. Adding any tracker makes it untrue, and Law 25
+// then asks for a consent banner that is off by default.
+import { EMAIL, FOUNDER } from './brand.js'
+import { PRIVACY_SECTIONS_FR, TERMS_SECTIONS_FR } from './legal-fr.js'
+import { PLANS } from './plans.js'
 
-// Referred to by "the date above reflects the most recent revision" in both
-// documents. Update the matching one whenever its copy materially changes.
-export const PRIVACY_EFFECTIVE_DATE = '28 September 2026'
-export const TERMS_EFFECTIVE_DATE = '23 December 2026'
-
-// Referred to by "contact us using the details below" in the Privacy Policy.
-export const LEGAL_EMAIL = EMAIL
+const [SETUP, NO_SETUP, GROWTH] = PLANS.en
 
 export const PRIVACY_SECTIONS = [
   {
+    h: 'Person Responsible for Personal Information',
+    body: [
+      `${FOUNDER.name}, founder of Mossimo Studio, is the person responsible for the protection of personal information under Quebec's Law 25. For any question, request, or complaint about your personal information, write to ${FOUNDER.email}.`,
+    ],
+  },
+  {
     h: 'Information We Collect',
     body: [
-      'When you reach out to us by email, we collect the details you choose to share — typically your name, email address, business name, and anything you tell us about your project.',
-      'When you visit our website, we automatically collect limited technical information such as your IP address, browser type, device information, pages viewed, and how you arrived at our site. This is standard analytics data used to understand how the site is performing.',
+      'When you reach out to us by email or on Instagram, we collect the details you choose to share — typically your name, contact details, business name, and anything you tell us about your project. If you become a client, we also keep what we need to build your site and bill you.',
+      'When you visit our website, our hosting provider receives basic technical information, such as your IP address, your browser type, and the page requested. It is needed to deliver the page and keep the site secure. We do not use it to identify you or build a profile of you.',
     ],
   },
   {
@@ -39,13 +44,16 @@ export const PRIVACY_SECTIONS = [
   {
     h: 'Cookies & Analytics',
     body: [
-      'Our site may use cookies and similar technologies, along with analytics tools, to understand traffic and improve the experience. You can disable cookies in your browser settings, though some parts of the site may not function as intended.',
+      'This website does not set any cookies, and it does not use analytics, advertising, or tracking tools. That is why you do not see a cookie banner here.',
+      'If we ever add a tool that tracks visits, it will be off by default and will only run if you agree to it first. We will update this policy before that happens.',
+      'Our fonts are loaded from Google Fonts. When a page opens, your browser sends Google your IP address and browser type so the fonts can be delivered.',
     ],
   },
   {
     h: 'How We Share Information',
     body: [
-      'We do not sell your personal information. We share it only with trusted service providers who help us operate — such as hosting, analytics, email, and payment processors — and only as needed to deliver our services. We may also disclose information when required by law.',
+      'We do not sell your personal information. We share it only with service providers who help us operate — such as hosting, fonts, email, and payment processors — and only as needed to deliver our services. We may also disclose information when required by law.',
+      'Some of these providers store or process information outside Québec, including in the United States.',
     ],
   },
   {
@@ -63,7 +71,8 @@ export const PRIVACY_SECTIONS = [
   {
     h: 'Your Rights',
     body: [
-      'You may request access to, correction of, or deletion of your personal information, and you can opt out of marketing communications at any time. To make a request, contact us using the details below.',
+      'You may ask to see the personal information we hold about you, to receive a copy of it, to have it corrected or deleted, or to withdraw your consent to our using it. You can opt out of marketing communications at any time.',
+      'To make a request, write to the person named above. We answer in writing within 30 days. If you are not satisfied with our answer, you can file a complaint with the Commission d\'accès à l\'information du Québec.',
     ],
   },
   {
@@ -97,13 +106,15 @@ export const TERMS_SECTIONS = [
     h: 'Our Services',
     body: [
       'Mossimo Studio designs, builds, hosts, and maintains websites for businesses. The specific scope and deliverables for your project are agreed with you before work begins.',
-      'The plans on our website are built to go live within 7 days of the day we have all the content we need from you. Late content, feedback, or approvals move that date. Projects outside those plans have their own timeline, agreed in the quote.',
+      'The plans on our website are built to go live within 7 days of the day we have your payment, logo, photos, and opening hours. Late content, feedback, or approvals move that date. Projects outside those plans have their own timeline, agreed in the quote.',
     ],
   },
   {
     h: 'Quotes, Fees & Payment',
     body: [
       'Each plan has a monthly rate and, depending on the plan, a one-time setup fee or a minimum commitment. All of these are confirmed with you before work starts. Monthly fees cover ongoing hosting and maintenance and continue until the plan ends.',
+      `Payment comes before the build. On the ${SETUP.name} plan (${SETUP.upfront}) and the ${GROWTH.name} plan (${GROWTH.upfront}), the setup fee is paid in full before we start building. On the ${NO_SETUP.name} plan, a ${NO_SETUP.upfront} deposit is paid before we start building. The deposit covers the time we set aside for your project and is non-refundable, except under the Money-Back Guarantee.`,
+      'The build starts once we have your payment, logo, photos, and opening hours.',
       'Invoices are due by the date stated on the invoice. Late or missed payments may result in work being paused or the site being taken offline until the account is brought current.',
     ],
   },
@@ -116,7 +127,7 @@ export const TERMS_SECTIONS = [
     h: 'Base Rates & Additional Charges',
     body: [
       'The monthly rate quoted for your plan is a base rate, not a cap. It covers the services listed in that plan and nothing beyond them. Additional charges apply for anything outside the plan, and are quoted to you before they are billed.',
-      'Additional charges include: add-ons taken alongside your plan, such as Google Business Profile setup, online booking, extra pages, priority edits, and an Instagram feed; work beyond the time your plan or add-on includes; new features and project work outside the agreed scope; and third-party costs.',
+      'Additional charges include: add-ons taken alongside your plan, such as Google Business Profile setup, online booking, extra pages, priority edits, a monthly analytics report, and an Instagram feed; work beyond the time your plan or add-on includes; new features and project work outside the agreed scope; and third-party costs.',
       'Third-party costs are charged by providers other than us. They include domain registration and renewal, business email hosting, premium plugins, themes, fonts, and stock media licences, booking, SMS, and scheduling providers, payment processing fees, and any advertising spend. These prices are set by the provider, are subject to their own terms, and may change without notice to us.',
       'We may, at our discretion, cover a third-party charge on your behalf or carry it within your plan. We are under no obligation to do so, any such arrangement applies only to the specific charge agreed, and it may be withdrawn on notice for future billing periods. Whether a third-party service is purchased at all, and at what tier, remains your decision as the client. If you decline a third-party service, we are not responsible for any resulting loss of functionality.',
     ],
@@ -136,14 +147,16 @@ export const TERMS_SECTIONS = [
   {
     h: 'Money-Back Guarantee',
     body: [
-      'If you do not approve your site after two rounds of changes, tell us in writing before it goes live and we will refund in full what you have paid us for it, including the setup fee and any monthly fees. The project and your plan then end, and nothing further is owed, including under a 12-month commitment.',
-      'The guarantee ends once you approve the site or ask us to put it live. It covers amounts paid to us, not amounts you paid directly to another provider, such as a domain registrar. After a refund, the design and code remain the property of Mossimo Studio, and the content you supplied remains yours.',
+      'If you do not approve your site after two rounds of changes, tell us in writing before it goes live and we will refund in full what you have paid us for it, including the setup fee or deposit and any monthly fees. The project and your plan then end, and nothing further is owed, including under a 12-month commitment.',
+      'The guarantee ends once you approve the site or ask us to put it live. It covers amounts paid to us, not amounts you paid directly to another provider, such as a domain registrar. After a refund, the design and code remain the property of Mossimo Studio, and your domain and the content you supplied remain yours.',
     ],
   },
   {
     h: 'Ownership & Intellectual Property',
     body: [
-      'Once your project is complete and paid in full, ownership of the final website — code, content, domain, and accounts — transfers to you. Until full payment is received, all work product remains the property of Mossimo Studio.',
+      'Your domain name is always registered in your name, on every plan, whoever sets it up. Your domain, your logo, and the text, photos, and other content you supply are yours from the first day.',
+      `The website itself, meaning its design, its code, and any content we write for it, becomes yours once it is paid for. On the ${SETUP.name} and ${GROWTH.name} plans, that is when the site is live and the setup fee is paid in full. On the ${NO_SETUP.name} plan, that is when the monthly fees for the 12-month commitment are paid in full, whether month by month or sooner.`,
+      'Until then, the website remains the property of Mossimo Studio, and you may use it as long as your plan is active and your account is up to date.',
       'We may display non-confidential aspects of completed work in our portfolio and marketing unless you request otherwise in writing.',
     ],
   },
@@ -186,7 +199,7 @@ export const TERMS_SECTIONS = [
     body: [
       'Plans are month to month unless a commitment is stated. Either party may end a month-to-month plan with one month of written notice.',
       'The No setup plan has a 12-month commitment, starting on the day your site goes live. If you end it earlier, the monthly fees for the rest of the 12 months remain due. After 12 months it continues month to month. If we end the plan early for any reason other than non-payment, nothing is due for the remaining months.',
-      'Except under the Money-Back Guarantee, setup fees and work already performed are non-refundable. When a plan ends, hosting and maintenance stop at the end of the notice period, and we hand over your site files and help you move.',
+      'Except under the Money-Back Guarantee, setup fees, deposits, and work already performed are non-refundable. When a plan ends, hosting and maintenance stop at the end of the notice period. If the website is yours by then, as set out under Ownership, we hand over the site files and help you move. Your domain and the content you supplied stay yours either way.',
     ],
   },
   {
@@ -198,7 +211,35 @@ export const TERMS_SECTIONS = [
   {
     h: 'Changes to These Terms',
     body: [
-      'We may update these Terms from time to time. Changes take effect once posted, and the date above reflects the most recent revision. Continued use of our services means you accept the updated Terms.',
+      'We may update these Terms from time to time, and the date above reflects the most recent revision.',
+      'If you are on a plan with a 12-month commitment, we tell you about any change in writing, and it applies to you 30 days after that notice. For everyone else, changes take effect once posted, and continued use of our services means you accept the updated Terms.',
     ],
   },
 ]
+
+/**
+ * What components/LegalPage.jsx prints. The date is the one both documents call
+ * "the date above": update it, in both languages, whenever the copy materially
+ * changes. `email` answers questions about that document; for privacy it is the
+ * person responsible.
+ */
+export const LEGAL = {
+  privacy: {
+    email: FOUNDER.email,
+    en: { title: 'Privacy Policy', effective: '23 December 2026', sections: PRIVACY_SECTIONS },
+    fr: {
+      title: 'Politique de confidentialité',
+      effective: '23 décembre 2026',
+      sections: PRIVACY_SECTIONS_FR,
+    },
+  },
+  terms: {
+    email: EMAIL,
+    en: { title: 'Terms of Service', effective: '23 December 2026', sections: TERMS_SECTIONS },
+    fr: {
+      title: 'Conditions de service',
+      effective: '23 décembre 2026',
+      sections: TERMS_SECTIONS_FR,
+    },
+  },
+}

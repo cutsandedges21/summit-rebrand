@@ -27,6 +27,10 @@ export function Routes() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
+        {/* The French addresses are listed in lib/head.js PAGES. */}
+        <Route path="/fr/faq" element={<Faq lang="fr" />} />
+        <Route path="/fr/politique-de-confidentialite" element={<PrivacyPolicy lang="fr" />} />
+        <Route path="/fr/conditions-de-service" element={<TermsOfService lang="fr" />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
         <Route path="/inspiration" element={<Navigate to="/portfolio" replace />} />
         {/* vercel.json rewrites every path to index.html so deep links survive a

@@ -12,16 +12,16 @@ import { useBackdrop } from '../components/Backdrop.jsx'
 // read from data: prices from PLANS, track record from lib/stats.js, which the
 // home page quotes from the same source.
 const FACTS = [
-  { k: 'Based in', v: 'Montreal' },
-  { k: 'Working', v: 'Across Canada' },
+  { k: 'Based in', v: 'Montréal' },
+  { k: 'Websites for', v: 'Montréal clinics' },
   { k: 'Track record', v: experience('en') },
   { k: 'Plans from', v: `${PLANS.en[0].price} a month` },
   { k: 'Reply time', v: 'Within 24 hours' },
 ]
 
 const SUITS = [
-  'A business where the website has one job and it is not being admired.',
-  'Somewhere a phone call, a booking or a walk-in is the actual goal.',
+  'A clinic where the website has one job and it is not being admired.',
+  'Somewhere a phone call or a booked appointment is the actual goal.',
   'Owners who want to talk to whoever is building the thing.',
   'People who would rather have one flat monthly rate than a surprise invoice.',
 ]
@@ -41,13 +41,12 @@ export default function About() {
 
   return (
     <div data-testid="about-page" className="px-6 py-16 md:px-12">
-      <PageHeader label="Who you are hiring" heading="We're a small studio in Montreal" />
+      <PageHeader label="Who you are hiring" heading="We're a small studio in Montréal" />
 
       <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,1fr)_260px] md:gap-20">
         <Reveal variant="fade" stagger={0.1} className="max-w-xl font-sans leading-relaxed text-ink-muted">
           <RevealItem as="p">
-            We design and build websites for local businesses — from Montreal, for clients
-            across Canada. The person you email is the person who builds the site, and the
+            We design and build websites for clinics in Montréal, in French and English. The person you email is the person who builds the site, and the
             person who fixes it when something breaks at nine at night.
           </RevealItem>
           <RevealItem as="p" className="mt-4">

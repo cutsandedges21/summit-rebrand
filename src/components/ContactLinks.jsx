@@ -4,12 +4,12 @@ import AccentButton from './AccentButton.jsx'
 
 /**
  * The two ways to reach the studio: the address, set large because it is the
- * thing to act on, and an Instagram message. The Instagram button is only drawn
- * once there is an address for it in lib/brand.js.
+ * thing to act on, and an Instagram message beside it, or under it where the two
+ * do not fit on one line.
  */
 export default function ContactLinks({ lang = 'en', instagram = INSTAGRAM_URL }) {
   return (
-    <div className="flex flex-col items-start gap-8">
+    <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
       <a
         href={`mailto:${EMAIL}`}
         className="group relative inline-block py-2 font-display leading-none"

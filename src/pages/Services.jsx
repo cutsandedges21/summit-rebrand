@@ -48,7 +48,7 @@ export default function Services() {
         style={{ fontSize: 'var(--text-sub)' }}
       >
         Most sites fail at one specific job. Ours are built backwards from that
-        job — the booking, the phone call, the order — and everything else on the
+        job — the booking, the phone call, the first visit — and everything else on the
         page has to earn its place against it.
       </Textify>
 

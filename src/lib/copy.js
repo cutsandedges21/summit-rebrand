@@ -15,7 +15,8 @@ import { SERVICES } from './services.js'
  *
  * The French is written for Québec rather than translated word for word: "on"
  * for "we", a non-breaking space before a colon, and no space before a question
- * mark. Links that leave /fr for a page that only exists in English say so.
+ * mark. Links that leave /fr for a page that only exists in English say so; the
+ * questions and the legal pages have a French version.
  */
 export const COPY = {
   en: {
@@ -32,10 +33,10 @@ export const COPY = {
         { to: '/contact', label: 'Contact' },
       ],
     },
-    where: ['Based in Montreal.', 'Working across Canada.'],
+    where: ['Based in Montréal.', 'Websites for clinics.'],
     hero: {
-      heading: "Your shop's website, \nlive in *7 days*.",
-      sub: 'We turn your brand into a digital experience people notice, remember, and want to come back to',
+      heading: "Your clinic's website, \nlive in *7 days*.",
+      sub: 'We turn your brand into a digital experience people notice, remember, and want to come back to.',
       cta: { label: 'See the work', to: '/portfolio' },
     },
     trust: ['Live in 7 days', 'French and English included', 'Love it or your money back'],
@@ -52,9 +53,9 @@ export const COPY = {
     contact: {
       label: 'Contact',
       heading: 'Tell us what the site \nhas to *do*',
-      body: 'Write to us and get a real reply from whoever will build it, usually within 24 hours. No discovery call you have to dress up for.',
+      body: 'Write to us and get a real reply from whoever will build it, usually within 24 hours. Then we set up a discovery call to go over your clinic, your goals and what the site has to do. Nothing to prepare.',
       instagram: 'Message us on Instagram',
-      faq: 'Questions first',
+      faq: { label: 'Questions first', to: '/faq' },
     },
     footer: {
       reach: 'No form to fill in first. Reach us at',
@@ -98,10 +99,10 @@ export const COPY = {
         { to: '/fr#contact', label: 'Nous joindre' },
       ],
     },
-    where: ['Basés à Montréal.', 'Au service de tout le Canada.'],
+    where: ['Basés à Montréal.', 'Des sites web pour les cliniques.'],
     hero: {
-      heading: 'Le site web de votre commerce, \nen ligne en *7 jours*.',
-      sub: 'On transforme votre marque en une expérience numérique que les gens remarquent, retiennent et ont envie de revoir',
+      heading: 'Le site web de votre clinique, \nen ligne en *7 jours*.',
+      sub: 'On transforme votre marque en une expérience numérique que les gens remarquent, retiennent et ont envie de revoir.',
       cta: { label: 'Voir nos réalisations', to: '/fr#work' },
     },
     trust: [
@@ -146,9 +147,9 @@ export const COPY = {
     contact: {
       label: 'Nous joindre',
       heading: 'Dites-nous à quoi \nvotre site doit *servir*',
-      body: 'Écrivez-nous et recevez une vraie réponse de la personne qui va bâtir votre site, habituellement en moins de 24\u00a0heures. Pas besoin de vous mettre sur votre 31 pour un appel.',
+      body: 'Écrivez-nous et recevez une vraie réponse de la personne qui va bâtir votre site, habituellement en moins de 24\u00a0heures. Ensuite, on planifie un appel découverte pour parler de votre clinique, de vos objectifs et de ce que le site doit faire. Rien à préparer.',
       instagram: 'Écrivez-nous sur Instagram',
-      faq: 'Questions fréquentes (en anglais)',
+      faq: { label: 'Questions fréquentes', to: '/fr/faq' },
     },
     footer: {
       reach: 'Pas de formulaire à remplir. Écrivez-nous à',
@@ -168,15 +169,15 @@ export const COPY = {
           items: [
             { label: 'Réalisations', to: '/fr#work' },
             { label: 'Forfaits', to: '/fr#pricing' },
-            { label: 'Options', to: '/fr#add-ons' },
+            { label: 'Questions fréquentes', to: '/fr/faq' },
             { label: 'Nous joindre', to: '/fr#contact' },
           ],
         },
         {
           label: 'Mentions légales',
           items: [
-            { label: 'Politique de confidentialité (en anglais)', to: '/privacy-policy' },
-            { label: 'Conditions de service (en anglais)', to: '/terms-of-service' },
+            { label: 'Politique de confidentialité', to: '/fr/politique-de-confidentialite' },
+            { label: 'Conditions de service', to: '/fr/conditions-de-service' },
           ],
         },
       ],

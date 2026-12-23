@@ -47,9 +47,11 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
             </p>
             {/* The other half of the price, so it is set to be read rather than
                 discovered. The height is held for the plan with no term, which
-                keeps the three lists starting on one line. */}
-            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[2.75em]">
+                keeps the three lists starting on one line. What is paid before
+                the build comes right under the fee it belongs to. */}
+            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[5.5em] lg:min-h-[4.125em]">
               <p className="font-semibold">{plan.setup}</p>
+              <p>{plan.paidFirst}</p>
               {plan.term && <p className="text-ink-muted">{plan.term}</p>}
             </div>
             <ul className="mt-5 w-full">
@@ -72,10 +74,19 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
       </Reveal>
 
       <Reveal
+        as="p"
+        variant="up"
+        data-testid="build-start"
+        className="mt-12 max-w-3xl font-sans text-[15px] leading-relaxed"
+      >
+        {t.start}
+      </Reveal>
+
+      <Reveal
         variant="up"
         amount={0.3}
         data-testid="guarantee"
-        className="mt-16 max-w-3xl border-t border-ink pt-5"
+        className="mt-8 max-w-3xl border-t border-ink pt-5"
       >
         <p>
           <span

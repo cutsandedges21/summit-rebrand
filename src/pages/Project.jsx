@@ -62,6 +62,15 @@ function Shot({ slug, shot, fallback }) {
   )
 }
 
+/**
+ * The blurb's first sentence, run on after the name. Only its first letter drops
+ * to lower case, and not on a word that is always capitalised.
+ */
+const lead = (blurb) => {
+  const [first] = blurb.split('. ')
+  return /^(Italian\b|[A-Z0-9]{2})/.test(first) ? first : first[0].toLowerCase() + first.slice(1)
+}
+
 export default function Project() {
   const { slug } = useParams()
   const index = BUILDS.findIndex((b) => b.slug === slug)
@@ -96,7 +105,7 @@ export default function Project() {
               className="mt-3 font-display leading-[1.04] tracking-tight"
               style={{ fontSize: 'var(--text-section)' }}
             >
-              {build.name} — {build.blurb.split('. ')[0].toLowerCase()}.
+              {build.name} — {lead(build.blurb)}.
             </Textify>
           </div>
           <div className="text-right font-sans text-[11px] leading-relaxed text-ink-muted">

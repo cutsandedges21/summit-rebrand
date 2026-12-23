@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { BUILDS } from '../../src/lib/builds.js'
+import { HEAD, PAGES, frenchHeadFor } from '../../src/lib/head.js'
 
 /**
  * Scroll, then wait for the page to actually stop. Lenis eases every wheel
@@ -175,8 +176,36 @@ test.describe('mobile', () => {
     await expect(page.getByTestId('work-preview')).toBeHidden()
   })
 
+  // The reveal used to wait for a tenth of the block to be on screen. A tenth of
+  // the Terms is taller than a small phone, so the page stayed blank.
+  test('long pages appear on the smallest phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    for (const path of ['/terms-of-service', '/fr/conditions-de-service', '/privacy-policy', '/pricing']) {
+      await page.goto(path)
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() => {
+              window.scrollTo({ top: window.innerHeight * 1.5, behavior: 'instant' })
+              const inView = [...document.querySelectorAll('main p, main li, main h2')].filter((el) => {
+                const { top, bottom } = el.getBoundingClientRect()
+                return top < window.innerHeight - 60 && bottom > 60
+              })
+              const shown = (el) => {
+                let opacity = 1
+                for (let n = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity)
+                return opacity > 0.95
+              }
+              return inView.length > 0 && inView.every(shown)
+            }),
+          { message: `${path} is still blank`, timeout: 4000 },
+        )
+        .toBe(true)
+    }
+  })
+
   test('no page overflows the viewport horizontally', async ({ page }) => {
-    for (const path of ['/', '/fr', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact']) {
+    for (const path of ['/', '/fr', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact', '/fr/faq', '/fr/conditions-de-service', '/fr/politique-de-confidentialite']) {
       await page.goto(path)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -397,6 +426,19 @@ test.describe('client-side navigation', () => {
   })
 })
 
+test.describe('link previews', () => {
+  // The apps that draw them read the file and never run the site.
+  test('every French address is served with its own French head', async ({ request }) => {
+    for (const page of PAGES) {
+      const html = await (await request.get(`${page.fr}/`)).text()
+      const { title, ogTitle, ogDescription } = frenchHeadFor(page)
+      for (const text of ['<html lang="fr-CA">', title, ogTitle, ogDescription]) {
+        expect(html, page.fr).toContain(text)
+      }
+    }
+  })
+})
+
 test.describe('page titles', () => {
   // A single-page app keeps index.html's title unless something changes it, so
   // every route sharing one title is the default failure mode, not an unlikely
@@ -406,7 +448,10 @@ test.describe('page titles', () => {
 
     for (const path of [
       '/fr',
-      '/',
+      '/fr/faq',
+      '/fr/conditions-de-service',
+      '/fr/politique-de-confidentialite',
+      '/terms-of-service',
       '/portfolio',
       '/portfolio/halcyon',
       '/portfolio/sterling',
@@ -419,12 +464,14 @@ test.describe('page titles', () => {
       await page.goto(path)
 
       // The title is set by an effect after React mounts, so index.html's
-      // static title is briefly correct-but-generic. Reading it immediately is
+      // static title, which is the homepage's, is there first. Reading it immediately is
       // a race that desktop happens to win and mobile Safari does not — poll
       // instead of sampling once.
-      await expect
-        .poll(() => page.title(), { message: `${path} never got its own title` })
-        .not.toBe('Mossimo Studio — websites for businesses that answer the phone')
+      if (path !== '/') {
+        await expect
+          .poll(() => page.title(), { message: `${path} never got its own title` })
+          .not.toBe(HEAD.en.title)
+      }
 
       const title = await page.title()
       expect(title, `${path} has no brand in its title`).toMatch(/Mossimo Studio(?!s)/)

@@ -248,7 +248,7 @@ export const SERVICE_LIST = {
     },
     {
       title: 'Référencement',
-      blurb: 'Conçu pour être trouvé sur Google dès le premier jour, et pour transformer les recherches en appels.',
+      blurb: 'Configuré pour que les gens du coin vous trouvent sur Google, puis appellent ou réservent.',
     },
     {
       title: 'Entretien et croissance',

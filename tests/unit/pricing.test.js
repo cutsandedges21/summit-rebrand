@@ -33,23 +33,25 @@ describe('the plans', () => {
     }
   })
 
-  it('give Growth its four extras', () => {
+  it('give Growth its five extras', () => {
     expect(PLANS.en[2].features.slice(2)).toEqual([
       'Online booking',
       'Google Business Profile setup',
       'Up to 10 pages',
       'Missed-call text-back',
+      'Monthly analytics report',
     ])
   })
 })
 
 describe('the add-ons', () => {
-  it('are exactly these five', () => {
+  it('are exactly these six', () => {
     expect(ADD_ONS.en.map((a) => [a.name, a.price + a.per])).toEqual([
       ['Google Business Profile setup', '$99 one-time'],
       ['Online booking', '$149 one-time'],
       ['Extra page', '$79 per page'],
       ['Priority edits', '+$29/month'],
+      ['Monthly analytics report', '+$19/month'],
       ['Instagram feed on your site', '$49 one-time'],
     ])
     expect(ADD_ONS.en[3].note).toBe('Same-day, up to 1 hour/month')
@@ -71,6 +73,7 @@ describe('the comparison table', () => {
   it('quotes the same prices as the cards', () => {
     expect(row('Setup fee')).toEqual(['$399', '$0', '$999'])
     expect(row('Monthly')).toEqual(['$69', '$119', '$149'])
+    expect(row('Paid before we build')).toEqual(['$399', '$99 deposit', '$999'])
   })
 
   // A tick that no card backs up is a promise nobody made.
@@ -82,6 +85,7 @@ describe('the comparison table', () => {
     }
     expect(row('Online booking')[0]).toBe('$149 add-on')
     expect(row('Google Business Profile setup')[0]).toBe('$99 add-on')
+    expect(row('Monthly analytics report')[0]).toBe('+$19/month add-on')
   })
 })
 
@@ -97,6 +101,36 @@ describe('the Terms match the offer', () => {
   it('state the 12-month commitment and the month of notice', () => {
     expect(body('Commitment & Termination')).toMatch(/No setup plan has a 12-month commitment/)
     expect(body('Commitment & Termination')).toMatch(/one month of written notice/)
+  })
+
+  it('take payment before the build, deposit included', () => {
+    const text = body('Quotes, Fees & Payment')
+    expect(text).toMatch(/Setup plan \(\$399\).*Growth plan \(\$999\).*before we start building/)
+    expect(text).toMatch(/No setup plan, a \$99 deposit is paid before we start building/)
+    expect(text).toMatch(/build starts once we have your payment, logo, photos, and opening hours/)
+  })
+
+  it('say the deposit is non-refundable, except under the guarantee', () => {
+    expect(body('Quotes, Fees & Payment')).toMatch(
+      /deposit .*is non-refundable, except under the Money-Back Guarantee/,
+    )
+  })
+
+  // The FAQ leaves the timing to the Terms, by the owner's choice. It must send
+  // the reader there, and never answer with a plain yes the Terms take back.
+  it('say when the site changes hands, and the FAQ points to them', () => {
+    const terms = body('Ownership & Intellectual Property')
+    const faq = FAQS.en.find((f) => f.q === 'Do I own the site?').a
+    for (const text of [terms, faq]) {
+      expect(text).toMatch(/domain (name )?is always (registered )?in your name/)
+    }
+    expect(terms).toMatch(/12-month commitment are paid in full/)
+    expect(faq).toMatch(/depends on your plan.*Terms of Service/)
+    expect(faq).not.toMatch(/^yes/i)
+  })
+
+  it('give 12-month clients 30 days of notice before a change', () => {
+    expect(body('Changes to These Terms')).toMatch(/12-month commitment.*30 days after that notice/)
   })
 
   it('no longer promise unlimited anything', () => {
