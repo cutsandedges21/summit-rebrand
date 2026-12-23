@@ -33,12 +33,11 @@ describe('the plans', () => {
     }
   })
 
-  it('give Growth its five extras', () => {
+  it('give Growth its four extras', () => {
     expect(PLANS.en[2].features.slice(2)).toEqual([
       'Online booking',
       'Google Business Profile setup',
       'Up to 10 pages',
-      'Missed-call text-back',
       'Monthly analytics report',
     ])
   })

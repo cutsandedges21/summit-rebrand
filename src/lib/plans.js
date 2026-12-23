@@ -48,7 +48,6 @@ const PLAN_DATA = [
         'Online booking',
         'Google Business Profile setup',
         'Up to 10 pages',
-        'Missed-call text-back',
         'Monthly analytics report',
       ],
     },
@@ -58,7 +57,6 @@ const PLAN_DATA = [
         'Réservation en ligne',
         "Configuration de votre profil d'entreprise Google",
         "Jusqu'à 10 pages",
-        'Texto automatique après un appel manqué',
         'Rapport statistique mensuel',
       ],
     },
@@ -186,7 +184,6 @@ export const COMPARE = [
     ],
   },
   { label: 'Up to 10 pages', values: [false, false, true] },
-  { label: 'Missed-call text-back', values: [false, false, true] },
   {
     label: 'Monthly analytics report',
     values: [asAddOn('Monthly analytics report'), asAddOn('Monthly analytics report'), true],

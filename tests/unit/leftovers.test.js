@@ -12,6 +12,7 @@ const RETIRED = {
   'old timeline': /\b(2|two)\s?(-|–|—|to)\s?(4|four)\s+weeks/i,
   'old claims': /\b6\+|\b70\+|seventy businesses/i,
   'old prices': /\$(129|249|649|750|2,200|3,500|6,900)\b/,
+  'missed-call texts, which the studio does not offer': /missed.call|appel manqué/i,
   'old logo': /logo-(lockup|wordmark)/i,
 }
 
