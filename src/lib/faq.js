@@ -15,7 +15,7 @@ export const FAQS = {
     },
     {
       q: 'What do I pay before you start?',
-      a: 'On Setup and Growth, the setup fee. On No setup, a $99 deposit. We start building once that is paid and we have your logo, photos and hours.',
+      a: 'On Setup and Growth, the setup fee. On No setup, a $99 deposit that comes off your first month, so that month is $20 instead of $119. We start building once that is paid and we have your logo, photos and hours.',
     },
     {
       q: 'What happens if I want changes after launch?',
@@ -45,7 +45,7 @@ export const FAQS = {
     },
     {
       q: 'Combien faut-il payer avant de commencer?',
-      a: 'Avec les forfaits Démarrage et Croissance, les frais de démarrage. Avec le forfait Sans frais de démarrage, un dépôt de 99\u00a0$. On commence la création dès que ce montant est payé et qu\'on a votre logo, vos photos et vos heures d\'ouverture.',
+      a: 'Avec les forfaits Démarrage et Croissance, les frais de démarrage. Avec le forfait Sans frais de démarrage, un dépôt de 99\u00a0$, déduit de votre premier mois, qui passe donc de 119\u00a0$ à 20\u00a0$. On commence la création dès que ce montant est payé et qu\'on a votre logo, vos photos et vos heures d\'ouverture.',
     },
     {
       q: 'Et si je veux des changements après la mise en ligne?',

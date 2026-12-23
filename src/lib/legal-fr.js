@@ -102,7 +102,9 @@ export const TERMS_SECTIONS_FR = [
     h: 'Soumissions, frais et paiement',
     body: [
       "Chaque forfait comporte un tarif mensuel et, selon le forfait, des frais de démarrage uniques ou un engagement minimal. Le tout est confirmé avec vous avant le début des travaux. Les frais mensuels couvrent l'hébergement et l'entretien continus et s'appliquent jusqu'à la fin du forfait.",
-      `Le paiement précède la création. Avec le forfait ${SETUP.name} (${SETUP.upfront}) et le forfait ${GROWTH.name} (${GROWTH.upfront}), les frais de démarrage sont payés en entier avant le début de la création. Avec le forfait ${NO_SETUP.name}, un dépôt de ${NO_SETUP.upfront} est payé avant le début de la création. Ce dépôt couvre le temps que nous réservons à votre projet et n'est pas remboursable, sauf dans le cadre de la garantie de remboursement.`,
+      `Le paiement précède la création. Avec le forfait ${SETUP.name} (${SETUP.upfront}) et le forfait ${GROWTH.name} (${GROWTH.upfront}), les frais de démarrage sont payés en entier avant le début de la création. Avec le forfait ${NO_SETUP.name}, un dépôt de ${NO_SETUP.upfront} est payé avant le début de la création.`,
+      `Le dépôt est déduit de votre premier mois. Avec le forfait ${NO_SETUP.name}, les premiers frais mensuels sont donc de ${NO_SETUP.firstMonth}, et chacun des 11 mois restants de l'engagement est de ${NO_SETUP.price}.`,
+      "Le dépôt couvre le temps que nous réservons à votre projet. Si vous annulez avant la mise en ligne de votre site, ou si vous cessez de répondre après un rappel écrit de notre part, nous pouvons mettre fin au projet et le dépôt n'est pas remboursé. La seule exception est la garantie de remboursement\u00a0: si vous n'approuvez pas votre site après deux rondes de modifications, nous vous remboursons le dépôt en entier.",
       "La création commence dès que nous avons votre paiement, votre logo, vos photos et vos heures d'ouverture.",
       "Les factures sont payables à la date qui y est indiquée. Un paiement en retard ou manquant peut entraîner la suspension des travaux ou la mise hors ligne du site jusqu'à ce que le compte soit à jour.",
     ],

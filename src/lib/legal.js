@@ -113,7 +113,9 @@ export const TERMS_SECTIONS = [
     h: 'Quotes, Fees & Payment',
     body: [
       'Each plan has a monthly rate and, depending on the plan, a one-time setup fee or a minimum commitment. All of these are confirmed with you before work starts. Monthly fees cover ongoing hosting and maintenance and continue until the plan ends.',
-      `Payment comes before the build. On the ${SETUP.name} plan (${SETUP.upfront}) and the ${GROWTH.name} plan (${GROWTH.upfront}), the setup fee is paid in full before we start building. On the ${NO_SETUP.name} plan, a ${NO_SETUP.upfront} deposit is paid before we start building. The deposit covers the time we set aside for your project and is non-refundable, except under the Money-Back Guarantee.`,
+      `Payment comes before the build. On the ${SETUP.name} plan (${SETUP.upfront}) and the ${GROWTH.name} plan (${GROWTH.upfront}), the setup fee is paid in full before we start building. On the ${NO_SETUP.name} plan, a ${NO_SETUP.upfront} deposit is paid before we start building.`,
+      `The deposit counts toward your first month. On the ${NO_SETUP.name} plan, the first monthly fee is therefore ${NO_SETUP.firstMonth}, and each of the remaining 11 months of the commitment is ${NO_SETUP.price}.`,
+      'The deposit covers the time we set aside for your project. If you cancel before your site goes live, or stop replying after we remind you in writing, we may end the project and the deposit is not refunded. The one exception is the Money-Back Guarantee: if you do not approve your site after two rounds of changes, we refund the deposit in full.',
       'The build starts once we have your payment, logo, photos, and opening hours.',
       'Invoices are due by the date stated on the invoice. Late or missed payments may result in work being paused or the site being taken offline until the account is brought current.',
     ],

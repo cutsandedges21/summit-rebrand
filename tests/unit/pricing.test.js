@@ -51,7 +51,7 @@ describe('the add-ons', () => {
       ['Online booking', '$149 one-time'],
       ['Extra page', '$79 per page'],
       ['Priority edits', '+$29/month'],
-      ['Monthly analytics report', '+$19/month'],
+      ['Monthly analytics report', '+$29/month'],
       ['Instagram feed on your site', '$49 one-time'],
     ])
     expect(ADD_ONS.en[3].note).toBe('Same-day, up to 1 hour/month')
@@ -85,7 +85,7 @@ describe('the comparison table', () => {
     }
     expect(row('Online booking')[0]).toBe('$149 add-on')
     expect(row('Google Business Profile setup')[0]).toBe('$99 add-on')
-    expect(row('Monthly analytics report')[0]).toBe('+$19/month add-on')
+    expect(row('Monthly analytics report')[0]).toBe('+$29/month add-on')
   })
 })
 
@@ -110,10 +110,20 @@ describe('the Terms match the offer', () => {
     expect(text).toMatch(/build starts once we have your payment, logo, photos, and opening hours/)
   })
 
-  it('say the deposit is non-refundable, except under the guarantee', () => {
-    expect(body('Quotes, Fees & Payment')).toMatch(
-      /deposit .*is non-refundable, except under the Money-Back Guarantee/,
-    )
+  // The homepage promises a full refund, so the deposit cannot be kept from
+  // someone who used the guarantee.
+  it('keep the deposit when a client backs out, and refund it under the guarantee', () => {
+    const text = body('Quotes, Fees & Payment')
+    expect(text).toMatch(/cancel before your site goes live, or stop replying.*deposit is not refunded/)
+    expect(text).toMatch(/after two rounds of changes, we refund the deposit in full/)
+    expect(body('Money-Back Guarantee')).toMatch(/refund in full.*including the setup fee or deposit/)
+  })
+
+  it('and the FAQ take the deposit off the first month', () => {
+    expect(body('Quotes, Fees & Payment')).toMatch(/first monthly fee is therefore \$20, .*11 months .*\$119/)
+    for (const [lang, figure] of [['en', '$20'], ['fr', '20\u00a0$']]) {
+      expect(FAQS[lang].map((f) => f.a).join(' ')).toContain(figure)
+    }
   })
 
   // The FAQ leaves the timing to the Terms, by the owner's choice. It must send

@@ -18,7 +18,7 @@ export default function Portfolio() {
            case study instead — "Built here" or "Reference" — which is where a
            visitor who actually cares will look, and where being straight about
            it costs nothing. */
-        intro="Hotels, restaurants, clinics, dealerships, product brands. Every one built around a single job — book a room, reserve a table, get a quote, place an order — and judged on whether that actually happens."
+        intro="We build websites for clinics around a single job: getting someone to book. The sites below come from other industries, and every one is judged the same way, on whether its job gets done."
       />
       <WorkList builds={BUILDS} label={null} />
     </div>

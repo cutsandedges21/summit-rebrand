@@ -84,6 +84,8 @@ const plansIn = (lang) =>
     // The setup fee is already named on the line above, so only a deposit needs its figure.
     paidFirst: PAID_FIRST[lang](upfront === setup ? 0 : upfront),
     upfront: money[lang](upfront),
+    // A deposit comes off the first month. A setup fee does not.
+    firstMonth: money[lang](upfront === setup ? monthly : monthly - upfront),
     term: words.term,
     features: [...IN_EVERY_PLAN[lang], ...(words.adds ?? [])],
   }))
@@ -122,7 +124,7 @@ const ADD_ON_DATA = [
     fr: { name: 'Modifications prioritaires', note: "Le jour même, jusqu'à 1 heure par mois" },
   },
   {
-    amount: 19,
+    amount: 29,
     per: 'month',
     en: { name: 'Monthly analytics report', note: 'Visits, top pages and where people came from' },
     fr: { name: 'Rapport statistique mensuel', note: "Visites, pages les plus vues et provenance des visiteurs" },
