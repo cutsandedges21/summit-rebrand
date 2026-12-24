@@ -2,9 +2,12 @@
 // lib/legal.js, whose header says what to keep in step. tests/unit/legal.test.jsx
 // checks that the two have the same shape and quote the same figures.
 import { FOUNDER } from './brand.js'
+import { BRANDING_TERMS, PACKAGES } from './branding.js'
 import { PLANS } from './plans.js'
 
 const [SETUP, NO_SETUP, GROWTH] = PLANS.fr
+const [REFRESH, FULL, BUNDLE] = PACKAGES.fr
+const BRANDING = BRANDING_TERMS.fr
 
 export const PRIVACY_SECTIONS_FR = [
   {
@@ -94,7 +97,7 @@ export const TERMS_SECTIONS_FR = [
   {
     h: 'Nos services',
     body: [
-      "Mossimo Studio conçoit, bâtit, héberge et entretient des sites web pour les entreprises. La portée et les livrables de votre projet sont convenus avec vous avant le début des travaux.",
+      "Mossimo Studio conçoit, bâtit, héberge et entretient des sites web pour les entreprises, et conçoit des identités de marque. La portée et les livrables de votre projet sont convenus avec vous avant le début des travaux.",
       "Les sites compris dans nos forfaits sont bâtis pour être en ligne dans les 7 jours suivant le jour où nous avons votre paiement, votre logo, vos photos et vos heures d'ouverture. Tout retard dans le contenu, les commentaires ou les approbations repousse cette date. Les projets hors forfait ont leur propre échéancier, convenu dans la soumission.",
     ],
   },
@@ -113,7 +116,7 @@ export const TERMS_SECTIONS_FR = [
     h: 'Tarifs de base et frais supplémentaires',
     body: [
       "Le tarif mensuel de votre forfait est un tarif de base, et non un plafond. Il couvre les services indiqués dans ce forfait et rien de plus. Tout ce qui n'est pas compris dans le forfait entraîne des frais supplémentaires, qui vous sont présentés avant d'être facturés.",
-      "Les frais supplémentaires comprennent les options ajoutées à votre forfait, comme la configuration d'un profil d'entreprise Google, la réservation en ligne, les pages supplémentaires, les modifications prioritaires, le rapport statistique mensuel et le fil Instagram; le travail qui dépasse le temps compris dans votre forfait ou votre option; les nouvelles fonctions et les travaux hors du mandat convenu; et les frais de tiers.",
+      "Les frais supplémentaires comprennent les options ajoutées à votre forfait, comme la configuration d'un profil d'entreprise Google, la réservation en ligne, la création d'un logo, les pages supplémentaires, les modifications prioritaires, le rapport statistique mensuel et le fil Instagram; le travail qui dépasse le temps compris dans votre forfait ou votre option; les nouvelles fonctions et les travaux hors du mandat convenu; et les frais de tiers.",
       "Les frais de tiers sont facturés par d'autres fournisseurs que nous. Ils comprennent l'enregistrement et le renouvellement du nom de domaine, l'hébergement de courriels d'entreprise, les licences d'extensions, de thèmes, de polices et de médias, les fournisseurs de réservation, de textos et de prise de rendez-vous, les frais de traitement des paiements et les dépenses publicitaires. Ces prix sont fixés par le fournisseur, sont soumis à ses propres conditions et peuvent changer sans que nous en soyons avisés.",
       "Nous pouvons, à notre discrétion, assumer des frais de tiers pour vous ou les inclure dans votre forfait. Nous n'y sommes pas tenus; une telle entente ne vise que les frais précis convenus et peut être retirée, moyennant un avis, pour les périodes de facturation suivantes. La décision d'acheter ou non un service de tiers, et à quel niveau, vous revient. Si vous refusez un service de tiers, nous ne sommes pas responsables de la perte de fonctions qui en découle.",
     ],
@@ -135,6 +138,17 @@ export const TERMS_SECTIONS_FR = [
     body: [
       "Si vous n'approuvez pas votre site après deux rondes de modifications, avisez-nous par écrit avant sa mise en ligne et nous vous rembourserons en entier ce que vous nous avez payé pour ce site, y compris les frais de démarrage ou le dépôt et les frais mensuels. Le projet et votre forfait prennent alors fin, et vous ne devez rien de plus, même avec un engagement de 12 mois.",
       "La garantie prend fin lorsque vous approuvez le site ou nous demandez de le mettre en ligne. Elle couvre les montants qui nous ont été payés, et non ceux que vous avez payés directement à un autre fournisseur, comme un registraire de domaines. Après un remboursement, le design et le code demeurent la propriété de Mossimo Studio, et votre nom de domaine et le contenu que vous avez fourni demeurent à vous.",
+    ],
+  },
+  {
+    h: 'Image de marque',
+    body: [
+      `Nos services d'image de marque sont des projets à prix fixe\u00a0: ${REFRESH.name} (${REFRESH.price}), ${FULL.name} (${FULL.price}) et ${BUNDLE.name} (${BUNDLE.price}, plus ${BRANDING.growthMonthly} par mois). Le contenu de chacun est indiqué sur notre page des forfaits et confirmé avec vous avant le début des travaux. Les échéanciers commencent le jour où nous avons votre dépôt. Tout retard dans le contenu, les commentaires ou les approbations les repousse.`,
+      "Un dépôt de 50\u00a0% du prix du forfait est payé avant le début des travaux, et l'autre tranche de 50\u00a0% est payable à la livraison. Le dépôt est remboursable jusqu'à ce que nous livrions les premiers concepts. Une fois les premiers concepts livrés, il n'est plus remboursable.",
+      `Deux rondes de modifications sont incluses. Chaque ronde additionnelle coûte ${BRANDING.extraRound} et est convenue avec vous avant de commencer.`,
+      "La propriété des fichiers finaux vous est transférée une fois le forfait payé en entier. D'ici là, ils demeurent la propriété de Mossimo Studio. Nous pouvons présenter le travail dans notre portfolio, à moins que vous ne nous demandiez par écrit de ne pas le faire.",
+      `${BUNDLE.name} réunit la ${FULL.name} et le forfait ${GROWTH.name} avec un engagement de 12 mois, aux mêmes conditions que l'engagement décrit à la section Engagement et résiliation. Le prix du forfait remplace les frais de démarrage du forfait ${GROWTH.name}, et les frais mensuels commencent le jour de la mise en ligne de votre site. Le site vous appartient une fois qu'il est en ligne et que le prix du forfait est payé en entier.`,
+      `La garantie de remboursement couvre les sites web, et non le travail d'image de marque. Dans le forfait ${BUNDLE.name}, la part du prix qui paie le site web est de ${BRANDING.sitePart}. C'est cette part, avec les frais mensuels, que la garantie rembourse.`,
     ],
   },
   {
@@ -182,7 +196,7 @@ export const TERMS_SECTIONS_FR = [
     body: [
       "Les forfaits sont au mois, sauf si un engagement est indiqué. Chaque partie peut mettre fin à un forfait au mois moyennant un préavis écrit d'un mois.",
       `Le forfait ${NO_SETUP.name} comporte un engagement de 12 mois, qui commence le jour de la mise en ligne de votre site. Si vous y mettez fin plus tôt, les frais mensuels pour le reste des 12 mois demeurent dus. Après 12 mois, il se poursuit au mois. Si nous mettons fin au forfait plus tôt pour une raison autre qu'un défaut de paiement, rien n'est dû pour les mois restants.`,
-      "Sauf dans le cadre de la garantie de remboursement, les frais de démarrage, les dépôts et le travail déjà effectué ne sont pas remboursables. À la fin d'un forfait, l'hébergement et l'entretien cessent au terme du préavis. Si le site vous appartient à ce moment, comme il est prévu à la section sur la propriété, nous vous remettons les fichiers du site et vous aidons à déménager. Votre domaine et le contenu que vous avez fourni demeurent à vous dans tous les cas.",
+      "Sauf dans le cadre de la garantie de remboursement et de ce que prévoit la section Image de marque, les frais de démarrage, les dépôts et le travail déjà effectué ne sont pas remboursables. À la fin d'un forfait, l'hébergement et l'entretien cessent au terme du préavis. Si le site vous appartient à ce moment, comme il est prévu à la section sur la propriété, nous vous remettons les fichiers du site et vous aidons à déménager. Votre domaine et le contenu que vous avez fourni demeurent à vous dans tous les cas.",
     ],
   },
   {

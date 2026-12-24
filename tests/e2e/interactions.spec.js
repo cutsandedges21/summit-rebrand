@@ -180,7 +180,7 @@ test.describe('mobile', () => {
   // the Terms is taller than a small phone, so the page stayed blank.
   test('long pages appear on the smallest phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 })
-    for (const path of ['/terms-of-service', '/fr/conditions-de-service', '/privacy-policy', '/pricing']) {
+    for (const path of ['/terms-of-service', '/fr/conditions-de-service', '/privacy-policy', '/pricing', '/fr/forfaits']) {
       await page.goto(path)
       await expect
         .poll(
@@ -205,7 +205,7 @@ test.describe('mobile', () => {
   })
 
   test('no page overflows the viewport horizontally', async ({ page }) => {
-    for (const path of ['/', '/fr', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact', '/fr/faq', '/fr/conditions-de-service', '/fr/politique-de-confidentialite']) {
+    for (const path of ['/', '/fr', '/portfolio', '/portfolio/halcyon', '/services', '/pricing', '/about', '/faq', '/contact', '/fr/faq', '/fr/services', '/fr/forfaits', '/fr/conditions-de-service', '/fr/politique-de-confidentialite']) {
       await page.goto(path)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -448,6 +448,8 @@ test.describe('page titles', () => {
 
     for (const path of [
       '/fr',
+      '/fr/services',
+      '/fr/forfaits',
       '/fr/faq',
       '/fr/conditions-de-service',
       '/fr/politique-de-confidentialite',

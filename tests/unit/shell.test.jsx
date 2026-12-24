@@ -21,7 +21,8 @@ describe('nav', () => {
       ['/faq', '/fr/faq'],
       ['/terms-of-service', '/fr/conditions-de-service'],
       ['/fr/politique-de-confidentialite', '/privacy-policy'],
-      ['/pricing', '/fr#pricing'],
+      ['/pricing', '/fr/forfaits'],
+      ['/fr/services', '/services'],
       ['/contact', '/fr#contact'],
       ['/portfolio', '/fr#work'],
       ['/fr', '/'],
@@ -34,14 +35,18 @@ describe('nav', () => {
 
   it('speaks French on /fr and stays there', () => {
     wrap(<Nav />, '/fr')
-    expect(screen.getByRole('link', { name: 'Forfaits' })).toHaveAttribute('href', '/fr#pricing')
+    expect(screen.getByRole('link', { name: 'Forfaits' })).toHaveAttribute('href', '/fr/forfaits')
+    expect(screen.getByRole('link', { name: 'Marque' })).toHaveAttribute(
+      'href',
+      '/fr/services#branding',
+    )
     expect(screen.getByRole('link', { name: 'Mossimo Studio, accueil' })).toHaveAttribute('href', '/fr')
     expect(screen.queryByRole('link', { name: 'Pricing' })).toBeNull()
   })
 
   it('links to every primary page', () => {
     wrap(<Nav />)
-    for (const label of ['Portfolio', 'Services', 'Pricing', 'About', 'Contact']) {
+    for (const label of ['Portfolio', 'Services', 'Branding', 'Pricing', 'About', 'Contact']) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
     }
   })
@@ -53,6 +58,17 @@ describe('nav', () => {
 })
 
 describe('footer', () => {
+  it('lists Branding with the services, in both languages', () => {
+    for (const [path, name, to] of [
+      ['/', 'Branding', '/services#branding'],
+      ['/fr', 'Image de marque', '/fr/services#branding'],
+    ]) {
+      const { unmount } = wrap(<Footer />, path)
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', to)
+      unmount()
+    }
+  })
+
   it('states the location from the spec', () => {
     wrap(<Footer />)
     expect(screen.getByText(/Based in Montréal\./)).toHaveTextContent('Websites for clinics.')

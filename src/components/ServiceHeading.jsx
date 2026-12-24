@@ -1,13 +1,15 @@
 import Reveal from './Reveal.jsx'
 import Textify from '../lib/textify.jsx'
 
-/** Number, big heading and optional line: the opening both service sections share. */
+/** Optional number, big heading and optional line: the opening the service sections share. */
 export default function ServiceHeading({ number, heading, body }) {
   return (
     <div className="mb-10 md:mb-14">
-      <Reveal as="p" variant="up" duration={0.7} className="label mb-4">
-        {number}
-      </Reveal>
+      {number && (
+        <Reveal as="p" variant="up" duration={0.7} className="label mb-4">
+          {number}
+        </Reveal>
+      )}
       <Textify
         as="h2"
         preset="riseLines"

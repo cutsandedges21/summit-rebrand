@@ -38,6 +38,8 @@ export const HEAD = {
  */
 export const PAGES = [
   { en: '/', fr: '/fr' },
+  { en: '/services', fr: '/fr/services', title: 'Nos services' },
+  { en: '/pricing', fr: '/fr/forfaits', title: 'Forfaits et prix' },
   { en: '/faq', fr: '/fr/faq', title: 'Questions fréquentes' },
   { en: '/terms-of-service', fr: '/fr/conditions-de-service', title: 'Conditions de service' },
   {

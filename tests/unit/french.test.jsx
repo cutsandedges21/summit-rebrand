@@ -4,9 +4,11 @@ import { MemoryRouter } from 'react-router-dom'
 import { Routes } from '../../src/App.jsx'
 import { BUILDS } from '../../src/lib/builds.js'
 import { COPY } from '../../src/lib/copy.js'
+import { BRANDING, COMPARE_PACKAGES, PACKAGES } from '../../src/lib/branding.js'
 import { HEAD } from '../../src/lib/head.js'
-import { ADD_ONS, PLANS, PRICING } from '../../src/lib/plans.js'
+import { ADD_ONS, COMPARE, PLANS, PRICING } from '../../src/lib/plans.js'
 import { STEPS } from '../../src/lib/process.js'
+import { SERVICES, SERVICES_PAGE } from '../../src/lib/services.js'
 
 const at = (path) =>
   render(
@@ -25,21 +27,24 @@ const digits = (value) => (JSON.stringify(value).match(/\d+/g) ?? []).sort()
 
 describe('the two languages', () => {
   it('say the same things about the process, the plans and the page head', () => {
-    for (const set of [STEPS, PLANS, ADD_ONS, PRICING, HEAD]) {
+    const sets = [STEPS, PLANS, ADD_ONS, COMPARE, PRICING, HEAD, PACKAGES, COMPARE_PACKAGES, BRANDING, SERVICES, SERVICES_PAGE]
+    for (const set of sets) {
       expect(shape(set.fr)).toEqual(shape(set.en))
     }
   })
 
   it('have the same homepage, nav and footer lines', () => {
-    // French-only by nature: English reads the builds' own words, and French has
-    // no page for each service.
-    const known = /^\.work\.(categories|blurbs)\.|^\.footer\.columns\.0\.items\.\d\.to$/
+    // French-only by nature: English reads the builds' own words.
+    const known = /^\.work\.(categories|blurbs)\./
     const lines = (lang) => shape(COPY[lang]).filter((path) => !known.test(path))
     expect(lines('fr')).toEqual(lines('en'))
   })
 
   it('quote the same numbers in the plans and the guarantee', () => {
     expect(digits([PLANS.fr, PRICING.fr.guarantee])).toEqual(digits([PLANS.en, PRICING.en.guarantee]))
+    for (const set of [COMPARE, PACKAGES, COMPARE_PACKAGES, BRANDING]) {
+      expect(digits(set.fr)).toEqual(digits(set.en))
+    }
   })
 })
 

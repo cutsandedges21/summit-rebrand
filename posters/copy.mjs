@@ -236,7 +236,7 @@ export const AUDIT_POINTS = {
  * rather than translated word for word.
  */
 export const SERVICE_LIST = {
-  en: SERVICES.map((s) => ({ title: s.title, blurb: s.blurb })),
+  en: SERVICES.en.map((s) => ({ title: s.title, blurb: s.blurb })),
   fr: [
     {
       title: 'Design',

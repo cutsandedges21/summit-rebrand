@@ -28,6 +28,8 @@ export function Routes() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         {/* The French addresses are listed in lib/head.js PAGES. */}
+        <Route path="/fr/services" element={<Services lang="fr" />} />
+        <Route path="/fr/forfaits" element={<Pricing lang="fr" />} />
         <Route path="/fr/faq" element={<Faq lang="fr" />} />
         <Route path="/fr/politique-de-confidentialite" element={<PrivacyPolicy lang="fr" />} />
         <Route path="/fr/conditions-de-service" element={<TermsOfService lang="fr" />} />

@@ -213,7 +213,7 @@ describe('the showcase grid', () => {
 describe('the info sheet', () => {
   it('lists every service the site lists, in both languages', () => {
     for (const lang of LANGS) {
-      expect(SERVICE_LIST[lang]).toHaveLength(SERVICES.length)
+      expect(SERVICE_LIST[lang]).toHaveLength(SERVICES[lang].length)
       for (const s of SERVICE_LIST[lang]) {
         expect(s.title.length).toBeGreaterThan(0)
         expect(s.blurb.length).toBeGreaterThan(0)
@@ -222,7 +222,7 @@ describe('the info sheet', () => {
   })
 
   it('keeps the English services verbatim from services.js', () => {
-    expect(SERVICE_LIST.en).toEqual(SERVICES.map((s) => ({ title: s.title, blurb: s.blurb })))
+    expect(SERVICE_LIST.en).toEqual(SERVICES.en.map((s) => ({ title: s.title, blurb: s.blurb })))
   })
 
   it('quotes both the monthly and the setup fee from PLANS', () => {

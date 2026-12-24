@@ -24,6 +24,8 @@ describe('routing', () => {
     ['/contact', 'contact-page'],
     ['/privacy-policy', 'privacy-page'],
     ['/terms-of-service', 'terms-page'],
+    ['/fr/services', 'services-page'],
+    ['/fr/forfaits', 'pricing-page'],
     ['/fr/faq', 'faq-page'],
     ['/fr/politique-de-confidentialite', 'privacy-page'],
     ['/fr/conditions-de-service', 'terms-page'],

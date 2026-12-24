@@ -1,10 +1,12 @@
 /**
- * Every word in the two clinic service sections, in both languages, in the same
+ * Every word in the two clinic service sections on the homepage, and in the
+ * branding block on the services page, in both languages, in the same
  * side-by-side shape as lib/copy.js. tests/unit/service-sections.test.jsx checks
  * the two versions keep the same shape.
  *
  * `to` is where a link leads: section ids on the homepage, the same in both
- * languages. The four extras are all priced in the add-ons list.
+ * languages. The four extras are all priced in the add-ons list. The branding
+ * block sits on another page, so its links carry the page too.
  *
  * Brands shown in section 02 live in data/brands.js.
  */
@@ -48,6 +50,26 @@ export const SERVICE_SECTIONS = {
         applications: 'Branded applications',
       },
     },
+    branding: {
+      heading: 'Brand & Creative',
+      feature: {
+        image: '/images/brands/verglas/business-card.jpg',
+        alt: 'Concept business cards for a clinic called Verglas',
+        concept: 'Concept',
+        title: 'Clinic brands people remember',
+        body: 'Identity, visuals and brand applications from one studio.',
+        cta: 'See branding prices',
+        to: '/pricing#branding',
+        board: { label: 'See the Verglas concept board', to: '/#brand' },
+      },
+      services: [
+        { title: 'Brand audit', body: 'We go over your site, Instagram, Google and signage.', to: '/pricing#branding' },
+        { title: 'Logo & identity', body: 'A refined or new logo, with its colours and fonts.', to: '/pricing#branding' },
+        { title: 'Brand guidelines', body: 'One guide that keeps everything looking like you.', to: '/pricing#branding' },
+        { title: 'Social templates', body: 'Instagram posts in your brand, ready to fill in.', to: '/pricing#branding' },
+        { title: 'Signage & print', body: 'Your brand shown on your sign and business card.', to: '/pricing#branding' },
+      ],
+    },
   },
 
   fr: {
@@ -87,6 +109,26 @@ export const SERVICE_SECTIONS = {
         mark: 'Logo et signature',
         applications: 'Applications de marque',
       },
+    },
+    branding: {
+      heading: 'Marque et création',
+      feature: {
+        image: '/images/brands/verglas/business-card.jpg',
+        alt: "Cartes professionnelles conceptuelles d'une clinique appelée Verglas",
+        concept: 'Concept',
+        title: 'Des marques de clinique dont on se souvient',
+        body: 'Identité, visuels et applications de marque, sous un même toit.',
+        cta: "Voir les prix d'image de marque",
+        to: '/fr/forfaits#branding',
+        board: { label: 'Voir la planche concept Verglas', to: '/fr#brand' },
+      },
+      services: [
+        { title: 'Audit de marque', body: 'On passe en revue votre site, Instagram, Google et votre enseigne.', to: '/fr/forfaits#branding' },
+        { title: 'Logo et identité', body: 'Un logo retravaillé ou nouveau, avec ses couleurs et ses polices.', to: '/fr/forfaits#branding' },
+        { title: 'Guide de marque', body: 'Un seul guide pour que tout vous ressemble.', to: '/fr/forfaits#branding' },
+        { title: 'Gabarits pour les réseaux', body: 'Des publications Instagram à votre image, prêtes à remplir.', to: '/fr/forfaits#branding' },
+        { title: 'Enseigne et imprimés', body: 'Votre marque mise en situation sur votre enseigne et votre carte.', to: '/fr/forfaits#branding' },
+      ],
     },
   },
 }

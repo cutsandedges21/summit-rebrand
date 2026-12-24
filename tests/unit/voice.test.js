@@ -62,16 +62,20 @@ describe('homepage, nav and footer copy', () => {
   })
 })
 
-import { SERVICES } from '../../src/lib/services.js'
+import { BRANDING, PACKAGES } from '../../src/lib/branding.js'
+import { SERVICES, SERVICES_PAGE } from '../../src/lib/services.js'
 import { FAQS } from '../../src/lib/faq.js'
 
 describe('services copy', () => {
   it('has four services', () => {
-    expect(SERVICES).toHaveLength(4)
+    expect(SERVICES.en).toHaveLength(4)
+    expect(SERVICES.fr).toHaveLength(4)
   })
 
   it('speaks as "we", never as "I"', () => {
-    expect(JSON.stringify(SERVICES)).not.toMatch(SINGULAR)
+    expect(JSON.stringify([SERVICES.en, SERVICES_PAGE.en, BRANDING.en, PACKAGES.en])).not.toMatch(
+      SINGULAR,
+    )
   })
 })
 

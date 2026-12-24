@@ -76,21 +76,16 @@ export default function Footer() {
             <ul className="flex flex-col gap-2">
               {col.items.map((item) => (
                 <li key={item.label}>
-                  {item.to ? (
-                    <Link
-                      to={item.to}
-                      className="group relative font-sans text-[13px] text-ink-muted transition-colors duration-300 hover:text-ink"
-                    >
-                      {item.label}
-                      <span
-                        aria-hidden="true"
-                        className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                      />
-                    </Link>
-                  ) : (
-                    // The services have a page of their own in English only.
-                    <span className="font-sans text-[13px] text-ink-muted">{item.label}</span>
-                  )}
+                  <Link
+                    to={item.to}
+                    className="group relative font-sans text-[13px] text-ink-muted transition-colors duration-300 hover:text-ink"
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(.87,0,.13,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>

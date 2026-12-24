@@ -12,10 +12,13 @@
 // analytics, fonts from Google. Adding any tracker makes it untrue, and Law 25
 // then asks for a consent banner that is off by default.
 import { EMAIL, FOUNDER } from './brand.js'
+import { BRANDING_TERMS, PACKAGES } from './branding.js'
 import { PRIVACY_SECTIONS_FR, TERMS_SECTIONS_FR } from './legal-fr.js'
 import { PLANS } from './plans.js'
 
 const [SETUP, NO_SETUP, GROWTH] = PLANS.en
+const [REFRESH, FULL, BUNDLE] = PACKAGES.en
+const BRANDING = BRANDING_TERMS.en
 
 export const PRIVACY_SECTIONS = [
   {
@@ -105,7 +108,7 @@ export const TERMS_SECTIONS = [
   {
     h: 'Our Services',
     body: [
-      'Mossimo Studio designs, builds, hosts, and maintains websites for businesses. The specific scope and deliverables for your project are agreed with you before work begins.',
+      'Mossimo Studio designs, builds, hosts, and maintains websites for businesses, and designs brand identities. The specific scope and deliverables for your project are agreed with you before work begins.',
       'The plans on our website are built to go live within 7 days of the day we have your payment, logo, photos, and opening hours. Late content, feedback, or approvals move that date. Projects outside those plans have their own timeline, agreed in the quote.',
     ],
   },
@@ -129,7 +132,7 @@ export const TERMS_SECTIONS = [
     h: 'Base Rates & Additional Charges',
     body: [
       'The monthly rate quoted for your plan is a base rate, not a cap. It covers the services listed in that plan and nothing beyond them. Additional charges apply for anything outside the plan, and are quoted to you before they are billed.',
-      'Additional charges include: add-ons taken alongside your plan, such as Google Business Profile setup, online booking, extra pages, priority edits, a monthly analytics report, and an Instagram feed; work beyond the time your plan or add-on includes; new features and project work outside the agreed scope; and third-party costs.',
+      'Additional charges include: add-ons taken alongside your plan, such as Google Business Profile setup, online booking, a logo, extra pages, priority edits, a monthly analytics report, and an Instagram feed; work beyond the time your plan or add-on includes; new features and project work outside the agreed scope; and third-party costs.',
       'Third-party costs are charged by providers other than us. They include domain registration and renewal, business email hosting, premium plugins, themes, fonts, and stock media licences, booking, SMS, and scheduling providers, payment processing fees, and any advertising spend. These prices are set by the provider, are subject to their own terms, and may change without notice to us.',
       'We may, at our discretion, cover a third-party charge on your behalf or carry it within your plan. We are under no obligation to do so, any such arrangement applies only to the specific charge agreed, and it may be withdrawn on notice for future billing periods. Whether a third-party service is purchased at all, and at what tier, remains your decision as the client. If you decline a third-party service, we are not responsible for any resulting loss of functionality.',
     ],
@@ -151,6 +154,19 @@ export const TERMS_SECTIONS = [
     body: [
       'If you do not approve your site after two rounds of changes, tell us in writing before it goes live and we will refund in full what you have paid us for it, including the setup fee or deposit and any monthly fees. The project and your plan then end, and nothing further is owed, including under a 12-month commitment.',
       'The guarantee ends once you approve the site or ask us to put it live. It covers amounts paid to us, not amounts you paid directly to another provider, such as a domain registrar. After a refund, the design and code remain the property of Mossimo Studio, and your domain and the content you supplied remain yours.',
+    ],
+  },
+  // Requested, like the Base Rates section. The guarantee paragraph is there
+  // because the pricing page shows the website guarantee above these packages.
+  {
+    h: 'Branding',
+    body: [
+      `Branding is sold as fixed-price projects: ${REFRESH.name} (${REFRESH.price}), ${FULL.name} (${FULL.price}), and ${BUNDLE.name} (${BUNDLE.price}, plus ${BRANDING.growthMonthly} a month). What each one includes is listed on our pricing page and confirmed with you before work starts. The timelines run from the day we have your deposit. Late content, feedback, or approvals move them.`,
+      'A deposit of 50% of the package price is paid before work starts, and the other 50% is due on delivery. The deposit is refundable until we deliver the first concepts. Once the first concepts are delivered, it is non-refundable.',
+      `Two rounds of revisions are included. Each extra round is ${BRANDING.extraRound}, agreed with you before it starts.`,
+      'Ownership of the final files transfers to you once the package is paid in full. Until then, they remain the property of Mossimo Studio. We may show the work in our portfolio unless you ask us in writing not to.',
+      `${BUNDLE.name} combines the ${FULL.name} with the ${GROWTH.name} plan on a 12-month commitment, under the same conditions as the commitment described under Commitment & Termination. The package price replaces the ${GROWTH.name} setup fee, and the monthly fee starts the day your site goes live. The website becomes yours once it is live and the package price is paid in full.`,
+      `The Money-Back Guarantee covers websites, not branding work. In ${BUNDLE.name}, the part of the package price that pays for the website is ${BRANDING.sitePart}. That part and any monthly fees are what the guarantee refunds.`,
     ],
   },
   {
@@ -201,7 +217,7 @@ export const TERMS_SECTIONS = [
     body: [
       'Plans are month to month unless a commitment is stated. Either party may end a month-to-month plan with one month of written notice.',
       'The No setup plan has a 12-month commitment, starting on the day your site goes live. If you end it earlier, the monthly fees for the rest of the 12 months remain due. After 12 months it continues month to month. If we end the plan early for any reason other than non-payment, nothing is due for the remaining months.',
-      'Except under the Money-Back Guarantee, setup fees, deposits, and work already performed are non-refundable. When a plan ends, hosting and maintenance stop at the end of the notice period. If the website is yours by then, as set out under Ownership, we hand over the site files and help you move. Your domain and the content you supplied stay yours either way.',
+      'Except under the Money-Back Guarantee, and as set out under Branding, setup fees, deposits, and work already performed are non-refundable. When a plan ends, hosting and maintenance stop at the end of the notice period. If the website is yours by then, as set out under Ownership, we hand over the site files and help you move. Your domain and the content you supplied stay yours either way.',
     ],
   },
   {

@@ -1,8 +1,12 @@
 /**
  * The questions page, in both languages. What it says about payment, ownership,
  * leaving and timing is also said in lib/legal.js, lib/legal-fr.js and
- * lib/plans.js, so change them together.
+ * lib/plans.js, so change them together. Branding is also in lib/branding.js.
  */
+import { PACKAGES } from './branding.js'
+
+const price = (lang, id) => PACKAGES[lang].find((p) => p.id === id).price
+
 export const FAQS = {
   en: [
     {
@@ -28,6 +32,14 @@ export const FAQS = {
     {
       q: 'What if I want to leave?',
       a: 'Setup and Growth are month to month: give us a month of notice and we will hand over the files and help you move. No setup comes with a 12-month commitment. If you leave sooner, the rest of the 12 months is still due. After that, it works the same way.',
+    },
+    {
+      q: 'Do you do branding without a website?',
+      a: `Yes. The Brand Refresh (${price('en', 'refresh')}) and the Full Rebrand (${price('en', 'full')}) are both sold on their own, with no website plan. Half is due before we start and half on delivery.`,
+    },
+    {
+      q: 'How long does a rebrand take?',
+      a: 'A Brand Refresh takes 2 weeks and a Full Rebrand takes 3 to 4, from the day we have your deposit. With Rebrand + Website, your site goes live 7 days after the brand is approved and we have your photos and hours. Quick feedback keeps it on schedule.',
     },
     {
       q: 'Is the work on the site real client work?',
@@ -58,6 +70,14 @@ export const FAQS = {
     {
       q: 'Et si je veux partir?',
       a: "Démarrage et Croissance sont au mois\u00a0: donnez-nous un mois de préavis, on vous remet les fichiers et on vous aide à déménager. Sans frais de démarrage vient avec un engagement de 12 mois. Si vous partez avant, le reste des 12 mois est quand même dû. Ensuite, ça fonctionne de la même façon.",
+    },
+    {
+      q: 'Offrez-vous une image de marque sans site web?',
+      a: `Oui. La Refonte légère (${price('fr', 'refresh')}) et la Refonte complète (${price('fr', 'full')}) sont offertes seules, sans forfait web. La moitié est payable avant de commencer et l'autre à la livraison.`,
+    },
+    {
+      q: 'Combien de temps prend une refonte de marque?',
+      a: "Une Refonte légère prend 2 semaines et une Refonte complète en prend 3 à 4, à partir du jour où on a votre dépôt. Avec Refonte + site web, votre site est en ligne 7 jours après l'approbation de la marque, une fois qu'on a vos photos et vos heures d'ouverture. Des commentaires rapides aident à respecter l'échéancier.",
     },
     {
       q: 'Les réalisations affichées sont-elles de vrais mandats?',

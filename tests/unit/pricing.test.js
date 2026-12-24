@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest'
 import { ADD_ONS, COMPARE, PLANS, PRICING } from '../../src/lib/plans.js'
 import { COPY } from '../../src/lib/copy.js'
 import { SERVICES } from '../../src/lib/services.js'
+import { BRANDING, COMPARE_PACKAGES, PACKAGES } from '../../src/lib/branding.js'
 import { FAQS } from '../../src/lib/faq.js'
 import { TERMS_SECTIONS } from '../../src/lib/legal.js'
+import { TERMS_SECTIONS_FR } from '../../src/lib/legal-fr.js'
 
 const NBSP = '\u00a0'
 
@@ -53,16 +55,19 @@ describe('the plans', () => {
 })
 
 describe('the add-ons', () => {
-  it('are exactly these six', () => {
+  it('are exactly these seven', () => {
     expect(ADD_ONS.en.map((a) => [a.name, a.price + a.per])).toEqual([
       ['Google Business Profile setup', '$99 one-time'],
       ['Online booking', '$149 one-time'],
+      ['Logo', '$149 one-time'],
       ['Extra page', '$79 per page'],
       ['Priority edits', '+$29/month'],
       ['Monthly analytics report', '+$29/month'],
       ['Instagram feed on your site', '$49 one-time'],
     ])
-    expect(ADD_ONS.en[3].note).toBe('Same-day, up to 1 hour/month')
+    const note = (name) => ADD_ONS.en.find((a) => a.name === name).note
+    expect(note('Priority edits')).toBe('Same-day, up to 1 hour/month')
+    expect(note('Logo')).toBe('With a website plan')
   })
 
   // French is part of every plan now.
@@ -72,10 +77,12 @@ describe('the add-ons', () => {
 })
 
 describe('the comparison table', () => {
-  const row = (label) => COMPARE.find((r) => r.label === label).values
+  const row = (label) => COMPARE.en.find((r) => r.label === label).values
 
   it('has one value per plan in every row', () => {
-    for (const { values } of COMPARE) expect(values).toHaveLength(PLANS.en.length)
+    for (const { values } of [...COMPARE.en, ...COMPARE.fr]) {
+      expect(values).toHaveLength(PLANS.en.length)
+    }
   })
 
   it('quotes the same prices as the cards', () => {
@@ -94,6 +101,63 @@ describe('the comparison table', () => {
     expect(row('Online booking')[0]).toBe('$149 add-on')
     expect(row('Google Business Profile setup')[0]).toBe('$99 add-on')
     expect(row('Monthly analytics report')[0]).toBe('+$29/month add-on')
+  })
+})
+
+describe('the branding packages', () => {
+  // Typed out, like the plans.
+  it('are exactly these three', () => {
+    expect(PACKAGES.en.map((p) => [p.name, p.price, p.time, p.monthly, p.term, p.save])).toEqual([
+      ['Brand Refresh', '$799', '2 weeks', undefined, undefined, undefined],
+      ['Full Rebrand', '$2,499', '3–4 weeks', undefined, undefined, undefined],
+      [
+        'Rebrand + Website',
+        '$2,999',
+        '3–4 weeks, then your site in 7 days',
+        '+ $149/month',
+        '12-month commitment',
+        'Save $499',
+      ],
+    ])
+    expect(PACKAGES.fr.map((p) => p.price)).toEqual([
+      `799${NBSP}$`,
+      `2${NBSP}499${NBSP}$`,
+      `2${NBSP}999${NBSP}$`,
+    ])
+    expect(PACKAGES.fr[2].save).toBe(`Économisez 499${NBSP}$`)
+  })
+
+  // The one saving the site claims, so it has to be true.
+  it('save what the two would cost apart', () => {
+    const n = (price) => Number(price.replace(/\D/g, ''))
+    const [, full, bundle] = PACKAGES.en
+    expect(n(full.price) + n(PLANS.en[2].setup) - n(bundle.price)).toBe(n(bundle.save))
+  })
+
+  it('state the payment terms under the cards', () => {
+    expect(BRANDING.en.note).toBe(
+      '50% due before we start, 50% on delivery. 2 rounds of revisions included. You own all final files once paid in full.',
+    )
+  })
+
+  it('compare with one value per package, at the same prices', () => {
+    for (const lang of ['en', 'fr']) {
+      for (const { values } of COMPARE_PACKAGES[lang]) expect(values).toHaveLength(3)
+      expect(COMPARE_PACKAGES[lang][0].values).toEqual(PACKAGES[lang].map((p) => p.price))
+    }
+  })
+
+  it('match the Terms, in both languages', () => {
+    const en = TERMS_SECTIONS.find((s) => s.h === 'Branding').body.join(' ')
+    const fr = TERMS_SECTIONS_FR.find((s) => s.h === 'Image de marque').body.join(' ')
+    for (const { price } of PACKAGES.en) expect(en).toContain(price)
+    for (const { price } of PACKAGES.fr) expect(fr).toContain(price)
+    expect(en).toMatch(/deposit of 50%.*before work starts/)
+    expect(en).toMatch(/first concepts are delivered, it is non-refundable/)
+    expect(en).toMatch(/Each extra round is \$75/)
+    expect(en).toMatch(/transfers to you once the package is paid in full/)
+    expect(en).toMatch(/portfolio unless you ask us in writing not to/)
+    expect(fr).toContain(`75${NBSP}$`)
   })
 })
 
@@ -185,6 +249,8 @@ describe('discount language stays out of every copy module', () => {
     /\bwas \$/i,
     /\bdiscount/i,
   ]
+  // lib/branding.js is left out: its one "Save $499" was asked for, and is
+  // checked against the real prices above.
   const modules = { SERVICES, FAQS, PLANS, ADD_ONS, PRICING, COPY }
 
   for (const [name, mod] of Object.entries(modules)) {

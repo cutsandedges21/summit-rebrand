@@ -6,7 +6,9 @@ const PATHS = [
   '/portfolio',
   '/portfolio/halcyon',
   '/services',
+  '/fr/services',
   '/pricing',
+  '/fr/forfaits',
   '/about',
   '/faq',
   '/contact',
@@ -94,10 +96,12 @@ test.describe('design rules', () => {
           e.tagName === 'IMG' ||
           e.getAttribute('role') === 'img' ||
           getComputedStyle(e).backgroundImage.startsWith('url(')
-        // The homepage's Websites and Brand & Creative sections use rounded
-        // cards on purpose. This exempts them from the corner rule only; every
-        // other rule in this file still applies inside them.
-        const isRoundedByDesign = (e) => e.closest('#websites, #brand') !== null
+        // The homepage's Websites and Brand & Creative sections, and the block
+        // on the services page built to match them, use rounded cards on purpose.
+        // This exempts them from the corner rule only; every other rule in this
+        // file still applies inside them.
+        const isRoundedByDesign = (e) =>
+          e.closest('#websites, #brand, [data-testid="clinic-branding"]') !== null
 
         return {
           // Spec §3: no dark sections. Content images are the only dark

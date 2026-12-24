@@ -39,7 +39,7 @@ describe.each(['en', 'fr'])('clinic websites section (%s)', (lang) => {
   it('lists the five services and links Explore to pricing', () => {
     const { feature, services } = SERVICE_SECTIONS[lang].websites
     wrap(<ClinicWebsites lang={lang} />)
-    expect(screen.getAllByTestId('clinic-service')).toHaveLength(5)
+    expect(screen.getAllByTestId('service-row')).toHaveLength(5)
     for (const { title } of services) expect(screen.getByText(title)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: new RegExp(feature.cta) })).toHaveAttribute(
       'href',

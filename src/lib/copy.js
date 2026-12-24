@@ -16,7 +16,7 @@ import { SERVICES } from './services.js'
  * The French is written for Québec rather than translated word for word: "on"
  * for "we", a non-breaking space before a colon, and no space before a question
  * mark. Links that leave /fr for a page that only exists in English say so; the
- * questions and the legal pages have a French version.
+ * ones that have a French version are listed in lib/head.js.
  */
 export const COPY = {
   en: {
@@ -28,6 +28,7 @@ export const COPY = {
       links: [
         { to: '/portfolio', label: 'Portfolio' },
         { to: '/services', label: 'Services' },
+        { to: '/services#branding', label: 'Branding' },
         { to: '/pricing', label: 'Pricing' },
         { to: '/about', label: 'About' },
         { to: '/contact', label: 'Contact' },
@@ -63,7 +64,10 @@ export const COPY = {
       columns: [
         {
           label: 'What we do',
-          items: SERVICES.map((s) => ({ label: s.title, to: '/services' })),
+          items: [
+            ...SERVICES.en.map((s) => ({ label: s.title, to: '/services' })),
+            { label: 'Branding', to: '/services#branding' },
+          ],
         },
         {
           label: 'Start here',
@@ -94,8 +98,9 @@ export const COPY = {
       links: [
         { to: '/fr#work', label: 'Réalisations' },
         { to: '/fr#process', label: 'Démarche' },
-        { to: '/fr#pricing', label: 'Forfaits' },
-        { to: '/fr#add-ons', label: 'Options' },
+        { to: '/fr/services', label: 'Services' },
+        { to: '/fr/services#branding', label: 'Marque' },
+        { to: '/fr/forfaits', label: 'Forfaits' },
         { to: '/fr#contact', label: 'Nous joindre' },
       ],
     },
@@ -158,17 +163,15 @@ export const COPY = {
         {
           label: "Ce qu'on fait",
           items: [
-            { label: 'Design' },
-            { label: 'Développement' },
-            { label: 'Référencement' },
-            { label: 'Entretien et croissance' },
+            ...SERVICES.fr.map((s) => ({ label: s.title, to: '/fr/services' })),
+            { label: 'Image de marque', to: '/fr/services#branding' },
           ],
         },
         {
           label: 'Commencez ici',
           items: [
             { label: 'Réalisations', to: '/fr#work' },
-            { label: 'Forfaits', to: '/fr#pricing' },
+            { label: 'Forfaits', to: '/fr/forfaits' },
             { label: 'Questions fréquentes', to: '/fr/faq' },
             { label: 'Nous joindre', to: '/fr#contact' },
           ],

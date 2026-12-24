@@ -5,6 +5,7 @@ import Portfolio from '../../src/pages/Portfolio.jsx'
 import Services from '../../src/pages/Services.jsx'
 import Pricing from '../../src/pages/Pricing.jsx'
 import { BUILDS } from '../../src/lib/builds.js'
+import { BRANDING, PACKAGES } from '../../src/lib/branding.js'
 import { PLANS, ADD_ONS, COMPARE } from '../../src/lib/plans.js'
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
@@ -35,6 +36,23 @@ describe('services page', () => {
     wrap(<Services />)
     expect(screen.getAllByTestId('service-block')).toHaveLength(4)
     expect(screen.getByText('Local SEO')).toBeInTheDocument()
+  })
+
+  it('has a branding block that leads to the prices and to the concept board', () => {
+    for (const [lang, prices, board, rows] of [
+      ['en', '/pricing#branding', '/#brand', ['Brand audit', 'Logo & identity', 'Brand guidelines', 'Social templates', 'Signage & print']],
+      ['fr', '/fr/forfaits#branding', '/fr#brand', ['Audit de marque', 'Logo et identité', 'Guide de marque', 'Gabarits pour les réseaux', 'Enseigne et imprimés']],
+    ]) {
+      const { unmount } = wrap(<Services lang={lang} />)
+      const block = within(screen.getByTestId('clinic-branding'))
+      for (const row of rows) expect(block.getByText(row)).toBeInTheDocument()
+      expect(block.getAllByTestId('service-row')).toHaveLength(5)
+      expect(block.getByTestId('concept-badge')).toHaveTextContent('Concept')
+      const name = lang === 'en' ? 'See branding prices' : "Voir les prix d'image de marque"
+      expect(block.getByRole('link', { name })).toHaveAttribute('href', prices)
+      expect(block.getByRole('link', { name: /Verglas/ })).toHaveAttribute('href', board)
+      unmount()
+    }
   })
 
   it('promises no ranking, and says who gets the analytics report', () => {
@@ -79,7 +97,7 @@ describe('pricing page', () => {
     wrap(<Pricing />)
     const table = within(screen.getByTestId('plan-compare')).getByRole('table')
     expect(within(table).getAllByRole('rowheader').map((th) => th.textContent)).toEqual(
-      COMPARE.map((r) => r.label),
+      COMPARE.en.map((r) => r.label),
     )
     for (const plan of PLANS.en) {
       expect(within(table).getByRole('columnheader', { name: plan.name })).toBeInTheDocument()
@@ -99,8 +117,31 @@ describe('pricing page', () => {
     )
   })
 
-  it('carries no discount language', () => {
+  it('sells the three branding packages under the website plans, in both languages', () => {
+    for (const lang of ['en', 'fr']) {
+      const { container, unmount } = wrap(<Pricing lang={lang} />)
+      const section = screen.getByTestId('branding-packages')
+      expect(section.id).toBe('branding')
+      expect(container.querySelector('[data-testid="add-ons"]').compareDocumentPosition(section)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+      const cards = within(section).getAllByTestId('package-block')
+      expect(cards).toHaveLength(3)
+      PACKAGES[lang].forEach((item, i) => {
+        for (const text of [item.name, item.price, item.time, ...item.features]) {
+          expect(cards[i].textContent).toContain(text)
+        }
+      })
+      expect(cards[2].textContent).toContain(PACKAGES[lang][2].save)
+      expect(screen.getByTestId('branding-note').textContent).toBe(BRANDING[lang].note)
+      expect(within(section).getByRole('table')).toBeInTheDocument()
+      unmount()
+    }
+  })
+
+  it('carries no discount language outside the one branding saving', () => {
     const { container } = wrap(<Pricing />)
+    screen.getByTestId('branding-packages').remove()
     expect(container.textContent).not.toMatch(/sale|was previously|\/day|save \$/i)
   })
 

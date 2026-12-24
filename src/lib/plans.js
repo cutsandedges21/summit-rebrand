@@ -4,15 +4,23 @@
  * Every figure is written once, as a number. Only the words around it are
  * written twice, so the English and French pages cannot quote different prices.
  * The pricing page, both homepages, the About page and the posters all read from
- * here.
+ * here. The branding packages are in lib/branding.js.
  *
  * `upfront` is what has to be paid before the build starts: the setup fee, or a
  * deposit on the plan that has none. The Terms quote it from here too.
  */
-const NBSP = '\u00a0'
+export const NBSP = '\u00a0'
 
-/** $399 in English. Québec puts the sign after the amount, on a space that must not break. */
-const money = { en: (n) => `$${n}`, fr: (n) => `${n}${NBSP}$` }
+const thousands = (n, mark) => String(n).replace(/\B(?=(\d{3})+$)/g, mark)
+
+/**
+ * $2,499 in English. Québec puts the sign after the amount and a space between
+ * the thousands, and neither space may break.
+ */
+export const money = {
+  en: (n) => `$${thousands(n, ',')}`,
+  fr: (n) => `${thousands(n, NBSP)}${NBSP}$`,
+}
 
 const IN_EVERY_PLAN = {
   en: ['French and English included', 'Live in 7 days'],
@@ -63,6 +71,9 @@ const PLAN_DATA = [
   },
 ]
 
+/** Growth's own figures. lib/branding.js sells it as part of a package. */
+export const GROWTH = PLAN_DATA.find((p) => p.id === 'growth')
+
 const PAID_FIRST = {
   en: (deposit) =>
     deposit
@@ -88,6 +99,7 @@ const plansIn = (lang) =>
     // A deposit comes off the first month. A setup fee does not.
     firstMonth: money[lang](upfront === setup ? monthly : monthly - upfront),
     term: words.term,
+    adds: words.adds ?? [],
     features: [...IN_EVERY_PLAN[lang], ...(words.adds ?? [])],
   }))
 
@@ -111,6 +123,12 @@ const ADD_ON_DATA = [
     per: 'once',
     en: { name: 'Online booking' },
     fr: { name: 'Réservation en ligne' },
+  },
+  {
+    amount: 149,
+    per: 'once',
+    en: { name: 'Logo', note: 'With a website plan' },
+    fr: { name: 'Logo', note: 'Avec un forfait web' },
   },
   {
     amount: 79,
@@ -148,10 +166,34 @@ const addOnsIn = (lang) =>
 
 export const ADD_ONS = { en: addOnsIn('en'), fr: addOnsIn('fr') }
 
-const setupIn = (plan) => plan.setup.replace(' setup', '')
-const asAddOn = (name) => {
-  const { price, per } = ADD_ONS.en.find((a) => a.name === name)
-  return `${price}${per === PER.month.en ? per : ''} add-on`
+const COMPARE_WORDS = {
+  en: {
+    setup: 'Setup fee',
+    monthly: 'Monthly',
+    upfront: 'Paid before we build',
+    deposit: (price) => `${price} deposit`,
+    commitment: ['Commitment', 'None', '12 months', 'None'],
+    everyPlan: ['Custom design', 'Hosting and maintenance', 'French and English', 'Live in 7 days'],
+    rounds: 'Rounds of changes',
+    guarantee: 'Money-back guarantee',
+    addOn: ({ price }, per) => `${price}${per} add-on`,
+  },
+  fr: {
+    setup: 'Frais de démarrage',
+    monthly: 'Par mois',
+    upfront: 'Payable avant la création',
+    deposit: (price) => `Dépôt de ${price}`,
+    commitment: ['Engagement', 'Aucun', '12 mois', 'Aucun'],
+    everyPlan: [
+      'Design sur mesure',
+      'Hébergement et entretien',
+      'Français et anglais',
+      'En ligne en 7 jours',
+    ],
+    rounds: 'Rondes de modifications',
+    guarantee: 'Garantie de remboursement',
+    addOn: ({ price }, per) => `Option à ${price.replace('+', '')}${per}`,
+  },
 }
 
 /**
@@ -160,42 +202,56 @@ const asAddOn = (name) => {
  * read from the plans and add-ons above. Growth has no term on its card, so it
  * is month to month, which is also what the Terms say of any plan without one.
  */
-export const COMPARE = [
-  { label: 'Setup fee', values: PLANS.en.map(setupIn), strong: true },
-  { label: 'Monthly', values: PLANS.en.map((p) => p.price), strong: true },
-  {
-    label: 'Paid before we build',
-    values: PLANS.en.map((p) => (p.upfront === setupIn(p) ? p.upfront : `${p.upfront} deposit`)),
-  },
-  { label: 'Commitment', values: ['None', '12 months', 'None'] },
-  { label: 'Custom design', values: [true, true, true] },
-  { label: 'Hosting and maintenance', values: [true, true, true] },
-  { label: 'French and English', values: [true, true, true] },
-  { label: 'Live in 7 days', values: [true, true, true] },
-  { label: 'Rounds of changes', values: ['2', '2', '2'] },
-  { label: 'Money-back guarantee', values: [true, true, true] },
-  {
-    label: 'Online booking',
-    values: [asAddOn('Online booking'), asAddOn('Online booking'), true],
-  },
-  {
-    label: 'Google Business Profile setup',
-    values: [
-      asAddOn('Google Business Profile setup'),
-      asAddOn('Google Business Profile setup'),
-      true,
-    ],
-  },
-  { label: 'Up to 10 pages', values: [false, false, true] },
-  {
-    label: 'Monthly analytics report',
-    values: [asAddOn('Monthly analytics report'), asAddOn('Monthly analytics report'), true],
-  },
-]
+const compareIn = (lang) => {
+  const words = COMPARE_WORDS[lang]
+  const price = money[lang]
+  const [commitment, ...terms] = words.commitment
+  // An extra that comes with Growth: its add-on price on the other plans, or a
+  // dash when it is not sold separately. They are listed as on the Growth card.
+  const extras = PLANS[lang].find((p) => p.id === GROWTH.id).adds.map((label) => {
+    const addOn = ADD_ONS[lang].find((a) => a.name === label)
+    const other = addOn
+      ? words.addOn(addOn, addOn.per === PER.month[lang] ? addOn.per : '')
+      : false
+    return { label, values: [other, other, true] }
+  })
+
+  return [
+    { label: words.setup, values: PLAN_DATA.map((p) => price(p.setup)), strong: true },
+    { label: words.monthly, values: PLAN_DATA.map((p) => price(p.monthly)), strong: true },
+    {
+      label: words.upfront,
+      values: PLAN_DATA.map((p) =>
+        p.upfront === p.setup ? price(p.upfront) : words.deposit(price(p.upfront)),
+      ),
+    },
+    { label: commitment, values: terms },
+    ...words.everyPlan.map((label) => ({ label, values: [true, true, true] })),
+    { label: words.rounds, values: ['2', '2', '2'] },
+    { label: words.guarantee, values: [true, true, true] },
+    ...extras,
+  ]
+}
+export const COMPARE = { en: compareIn('en'), fr: compareIn('fr') }
 
 /** The words around the figures. */
 export const PRICING = {
   en: {
+    page: {
+      label: 'What it costs',
+      heading: 'Simple, honest pricing',
+      intro:
+        "Three website plans, one flat monthly rate each. No hidden fees. If something falls outside your plan, we'll quote it before any work is done.",
+      toBranding: 'Looking for a logo or a rebrand?',
+    },
+    compare: {
+      label: 'Side by side',
+      heading: 'Compare plans',
+      caption: 'What each plan includes',
+      feature: 'Feature',
+      yes: 'Included',
+      no: 'Not included',
+    },
     perMonth: '/month',
     recommended: 'recommended',
     cta: 'Get in touch',
@@ -213,6 +269,21 @@ export const PRICING = {
       'All prices are in Canadian dollars. Monthly prices cover what the plan lists. Add-ons, extra pages and out-of-scope project work are charged on top, as are third-party costs such as domains, email hosting, premium licences and paid tools. Anything extra is quoted and agreed before it reaches an invoice. See the Terms of Service for the full list.',
   },
   fr: {
+    page: {
+      label: 'Combien ça coûte',
+      heading: 'Des prix simples et honnêtes',
+      intro:
+        "Trois forfaits web, un tarif mensuel fixe pour chacun. Pas de frais cachés. Si quelque chose sort de votre forfait, on vous donne un prix avant de commencer.",
+      toBranding: "Besoin d'un logo ou d'une refonte de marque?",
+    },
+    compare: {
+      label: 'Côte à côte',
+      heading: 'Comparer les forfaits',
+      caption: 'Ce que comprend chaque forfait',
+      feature: 'Élément',
+      yes: 'Inclus',
+      no: 'Non inclus',
+    },
     perMonth: '/mois',
     recommended: 'recommandé',
     cta: 'Écrivez-nous',

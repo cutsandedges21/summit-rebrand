@@ -14,9 +14,9 @@ export const langOf = (pathname) => (pageAt(pathname)?.fr === tidy(pathname) ? '
 
 export const useLang = () => langOf(useLocation().pathname)
 
-// Three English pages have their French counterpart as a section of /fr, so
+// Two English pages have their French counterpart as a section of /fr, so
 // "FR" lands on that section instead of making the visitor look for it.
-const SECTION = { '/portfolio': '#work', '/pricing': '#pricing', '/contact': '#contact' }
+const SECTION = { '/portfolio': '#work', '/contact': '#contact' }
 
 /** Where the language toggle leads from the page you are on. */
 export const pathIn = (lang, pathname) =>
