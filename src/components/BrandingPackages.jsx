@@ -76,7 +76,9 @@ export default function BrandingPackages({ lang = 'en', contact }) {
                 </li>
               ))}
             </ul>
-            <div className="mt-6">
+            {/* Pushed to the bottom, so the three buttons share a line however long
+                the lists are. */}
+            <div className="mt-auto pt-6">
               <AccentButton to={contact} outline>
                 {PRICING[lang].cta}
               </AccentButton>
