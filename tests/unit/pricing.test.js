@@ -18,6 +18,15 @@ describe('the plans', () => {
     ])
   })
 
+  it('say on the card that the deposit comes off the first month', () => {
+    expect(PLANS.en[1].paidFirst).toBe(
+      '$99 deposit, paid before we build, comes off your first month',
+    )
+    expect(PLANS.fr[1].paidFirst).toBe(
+      `Dépôt de 99${NBSP}$, payable avant la création, déduit de votre premier mois`,
+    )
+  })
+
   it('recommend Setup, and only Setup', () => {
     for (const plans of Object.values(PLANS)) {
       expect(plans.filter((p) => p.featured).map((p) => p.id)).toEqual(['setup'])

@@ -49,7 +49,7 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
                 discovered. The height is held for the plan with no term, which
                 keeps the three lists starting on one line. What is paid before
                 the build comes right under the fee it belongs to. */}
-            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[5.5em] lg:min-h-[4.125em]">
+            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[8.25em] lg:min-h-[6.875em] xl:min-h-[5.5em]">
               <p className="font-semibold">{plan.setup}</p>
               <p>{plan.paidFirst}</p>
               {plan.term && <p className="text-ink-muted">{plan.term}</p>}

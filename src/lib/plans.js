@@ -64,10 +64,13 @@ const PLAN_DATA = [
 ]
 
 const PAID_FIRST = {
-  en: (deposit) => (deposit ? `$${deposit} deposit, paid before we build` : 'Paid before we build'),
+  en: (deposit) =>
+    deposit
+      ? `${money.en(deposit)} deposit, paid before we build, comes off your first month`
+      : 'Paid before we build',
   fr: (deposit) =>
     deposit
-      ? `Dépôt de ${money.fr(deposit)}, payable avant la création`
+      ? `Dépôt de ${money.fr(deposit)}, payable avant la création, déduit de votre premier mois`
       : 'Payables avant la création du site',
 }
 
