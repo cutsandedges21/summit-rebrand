@@ -136,7 +136,10 @@ describe('the branding packages', () => {
 
   it('state the payment terms under the cards', () => {
     expect(BRANDING.en.note).toBe(
-      '50% due before we start, 50% on delivery. 2 rounds of revisions included. You own all final files once paid in full.',
+      '50% due before we start, 50% on delivery. 2 rounds of revisions included, extra rounds $75 each. You own all final files once paid in full.',
+    )
+    expect(BRANDING.fr.note).toBe(
+      `50${NBSP}% avant de commencer, 50${NBSP}% à la livraison. 2 rondes de modifications incluses, 75${NBSP}$ par ronde additionnelle. Tous les fichiers finaux vous appartiennent une fois le projet payé en entier.`,
     )
   })
 

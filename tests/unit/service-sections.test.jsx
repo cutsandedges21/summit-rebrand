@@ -84,6 +84,17 @@ describe('brand boards', () => {
     }
   })
 
+  it('lead to the branding prices, in both languages', () => {
+    for (const [lang, name, href] of [
+      ['en', /See branding prices/, '/pricing#branding'],
+      ['fr', /Voir les prix d'image de marque/, '/fr/forfaits#branding'],
+    ]) {
+      const { unmount } = wrap(<BrandCreative lang={lang} />)
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
+      unmount()
+    }
+  })
+
   it('badges a concept, and badges a brand that forgot to say', () => {
     const { rerender } = render(<BrandBoard brand={brand} words={words} />)
     expect(screen.getByTestId('concept-badge')).toHaveTextContent('Concept')

@@ -100,7 +100,7 @@ const packagesIn = (lang) => {
 
 export const PACKAGES = { en: packagesIn('en'), fr: packagesIn('fr') }
 
-/** Figures only the Terms quote. `sitePart` is what the package charges for the website. */
+/** Figures for the Terms. `sitePart` is what the package charges for the website. */
 const termsIn = (lang) => ({
   extraRound: money[lang](EXTRA_ROUND),
   growthMonthly: money[lang](GROWTH.monthly),
@@ -155,7 +155,7 @@ export const BRANDING = {
     label: 'Identity, visuals and brand applications',
     heading: 'Brand & Creative',
     once: 'one-time',
-    note: '50% due before we start, 50% on delivery. 2 rounds of revisions included. You own all final files once paid in full.',
+    note: `50% due before we start, 50% on delivery. 2 rounds of revisions included, extra rounds ${money.en(EXTRA_ROUND)} each. You own all final files once paid in full.`,
     compare: 'Compare branding packages',
     caption: 'What each branding package includes',
   },
@@ -163,7 +163,7 @@ export const BRANDING = {
     label: 'Identité, visuels et applications de marque',
     heading: 'Marque et création',
     once: 'paiement unique',
-    note: `50${NBSP}% avant de commencer, 50${NBSP}% à la livraison. 2 rondes de modifications incluses. Tous les fichiers finaux vous appartiennent une fois le projet payé en entier.`,
+    note: `50${NBSP}% avant de commencer, 50${NBSP}% à la livraison. 2 rondes de modifications incluses, ${money.fr(EXTRA_ROUND)} par ronde additionnelle. Tous les fichiers finaux vous appartiennent une fois le projet payé en entier.`,
     compare: "Comparer les forfaits d'image de marque",
     caption: "Ce que comprend chaque forfait d'image de marque",
   },
