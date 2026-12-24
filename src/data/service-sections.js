@@ -15,7 +15,9 @@ export const SERVICE_SECTIONS = {
       heading: 'Websites',
       feature: {
         image: '/images/work/featured-site.jpg',
-        alt: 'Homepage of a clinic website, open in a browser',
+        alt: 'Concept homepage for a clinic called Verglas, open in a browser',
+        // The site shown is invented. Leave this out only for a real client's site.
+        concept: 'Concept',
         title: 'Clinic websites built to book',
         body: 'Bilingual sites that turn visitors into appointments.',
         cta: 'Explore',
@@ -54,7 +56,8 @@ export const SERVICE_SECTIONS = {
       heading: 'Sites web',
       feature: {
         image: '/images/work/featured-site.jpg',
-        alt: "Page d'accueil du site d'une clinique, ouverte dans un navigateur",
+        alt: "Page d'accueil conceptuelle d'une clinique appelée Verglas, ouverte dans un navigateur",
+        concept: 'Concept',
         title: "Des sites de clinique qui remplissent l'agenda",
         body: 'Des sites bilingues qui transforment vos visiteurs en rendez-vous.',
         cta: 'Découvrir',

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import BrandIcon from './BrandIcon.jsx'
+import ConceptBadge from './ConceptBadge.jsx'
 import ImageSlot from './ImageSlot.jsx'
 import Reveal from './Reveal.jsx'
 
@@ -99,14 +100,7 @@ export default function BrandBoard({ brand, words, lang = 'en' }) {
         <h3 className="font-display leading-none" style={{ fontSize: 'var(--text-sub)' }}>
           {brand.name}
         </h3>
-        {isConcept && (
-          <span
-            data-testid="concept-badge"
-            className="rounded-full bg-accent px-3 py-1 font-sans text-[11px] font-semibold"
-          >
-            {words.concept}
-          </span>
-        )}
+        {isConcept && <ConceptBadge>{words.concept}</ConceptBadge>}
         <p className="font-sans text-[13px] text-ink-muted sm:ml-auto">{say(brand.kind, lang)}</p>
       </header>
 

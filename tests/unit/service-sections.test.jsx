@@ -46,6 +46,11 @@ describe.each(['en', 'fr'])('clinic websites section (%s)', (lang) => {
       '/#pricing',
     )
   })
+
+  it('marks the featured site as a concept', () => {
+    wrap(<ClinicWebsites lang={lang} />)
+    expect(screen.getByTestId('concept-badge')).toHaveTextContent('Concept')
+  })
 })
 
 describe('language', () => {

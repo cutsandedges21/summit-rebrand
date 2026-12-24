@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowLink } from './AccentButton.jsx'
+import ConceptBadge from './ConceptBadge.jsx'
 import ImageSlot from './ImageSlot.jsx'
 import Reveal, { RevealItem } from './Reveal.jsx'
 import ServiceHeading from './ServiceHeading.jsx'
@@ -62,13 +63,18 @@ export default function ClinicWebsites({ lang }) {
             <ImageSlot
               src={feature.image}
               alt={feature.alt}
-              ratio={16 / 10}
+              ratio={16 / 9}
               className="w-full object-top"
               fallback={<SiteSketch />}
             />
           </div>
 
           <div className="flex flex-1 flex-col items-start px-3 pt-7 pb-4 md:px-4">
+            {feature.concept && (
+              <div className="mb-4 flex">
+                <ConceptBadge>{feature.concept}</ConceptBadge>
+              </div>
+            )}
             <h3
               className="max-w-xl font-display leading-[1.08] tracking-tight"
               style={{ fontSize: 'var(--text-sub)' }}
