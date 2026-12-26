@@ -16,7 +16,12 @@ import { BRANDING_TERMS, PACKAGES } from './branding.js'
 import { PRIVACY_SECTIONS_FR, TERMS_SECTIONS_FR } from './legal-fr.js'
 import { PLANS } from './plans.js'
 
-const [SETUP, NO_SETUP, GROWTH] = PLANS.en
+// By id, not by position: the order of the plans is the pricing page's business.
+const plan = (id) => PLANS.en.find((p) => p.id === id)
+const SETUP = plan('setup')
+const EXPRESS = plan('express')
+const NO_SETUP = plan('no-setup')
+const GROWTH = plan('growth')
 const [REFRESH, FULL, BUNDLE] = PACKAGES.en
 const BRANDING = BRANDING_TERMS.en
 
@@ -109,14 +114,14 @@ export const TERMS_SECTIONS = [
     h: 'Our Services',
     body: [
       'Mossimo Studio designs, builds, hosts, and maintains websites for businesses, and designs brand identities. The specific scope and deliverables for your project are agreed with you before work begins.',
-      'The plans on our website are built to go live within 7 days of the day we have your payment, logo, photos, and opening hours. Late content, feedback, or approvals move that date. Projects outside those plans have their own timeline, agreed in the quote.',
+      'The plans on our website are built to go live within 14 days of the day we have your payment, logo, photos, and opening hours, or within 7 days on the Express plan. Late content, feedback, or approvals move that date. Projects outside those plans have their own timeline, agreed in the quote.',
     ],
   },
   {
     h: 'Quotes, Fees & Payment',
     body: [
       'Each plan has a monthly rate and, depending on the plan, a one-time setup fee or a minimum commitment. All of these are confirmed with you before work starts. Monthly fees cover ongoing hosting and maintenance and continue until the plan ends.',
-      `Payment comes before the build. On the ${SETUP.name} plan (${SETUP.upfront}) and the ${GROWTH.name} plan (${GROWTH.upfront}), the setup fee is paid in full before we start building. On the ${NO_SETUP.name} plan, a ${NO_SETUP.upfront} deposit is paid before we start building.`,
+      `Payment comes before the build. On the ${SETUP.name} plan (${SETUP.upfront}), the ${EXPRESS.name} plan (${EXPRESS.upfront}), and the ${GROWTH.name} plan (${GROWTH.upfront}), the setup fee is paid in full before we start building. On the ${NO_SETUP.name} plan, a ${NO_SETUP.upfront} deposit is paid before we start building.`,
       `The deposit counts toward your first month. On the ${NO_SETUP.name} plan, the first monthly fee is therefore ${NO_SETUP.firstMonth}, and each of the remaining 11 months of the commitment is ${NO_SETUP.price}.`,
       'The deposit covers the time we set aside for your project. If you cancel before your site goes live, or stop replying after we remind you in writing, we may end the project and the deposit is not refunded. The one exception is the Money-Back Guarantee: if you do not approve your site after two rounds of changes, we refund the deposit in full.',
       'The build starts once we have your payment, logo, photos, and opening hours.',
@@ -173,7 +178,7 @@ export const TERMS_SECTIONS = [
     h: 'Ownership & Intellectual Property',
     body: [
       'Your domain name is always registered in your name, on every plan, whoever sets it up. Your domain, your logo, and the text, photos, and other content you supply are yours from the first day.',
-      `The website itself, meaning its design, its code, and any content we write for it, becomes yours once it is paid for. On the ${SETUP.name} and ${GROWTH.name} plans, that is when the site is live and the setup fee is paid in full. On the ${NO_SETUP.name} plan, that is when the monthly fees for the 12-month commitment are paid in full, whether month by month or sooner.`,
+      `The website itself, meaning its design, its code, and any content we write for it, becomes yours once it is paid for. On the ${SETUP.name}, ${EXPRESS.name}, and ${GROWTH.name} plans, that is when the site is live and the setup fee is paid in full. On the ${NO_SETUP.name} plan, that is when the monthly fees for the 12-month commitment are paid in full, whether month by month or sooner.`,
       'Until then, the website remains the property of Mossimo Studio, and you may use it as long as your plan is active and your account is up to date.',
       'We may display non-confidential aspects of completed work in our portfolio and marketing unless you request otherwise in writing.',
     ],
@@ -253,10 +258,10 @@ export const LEGAL = {
   },
   terms: {
     email: EMAIL,
-    en: { title: 'Terms of Service', effective: '23 December 2026', sections: TERMS_SECTIONS },
+    en: { title: 'Terms of Service', effective: '25 December 2026', sections: TERMS_SECTIONS },
     fr: {
       title: 'Conditions de service',
-      effective: '23 décembre 2026',
+      effective: '25 décembre 2026',
       sections: TERMS_SECTIONS_FR,
     },
   },

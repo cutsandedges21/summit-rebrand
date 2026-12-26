@@ -295,10 +295,12 @@ const cardShells = (hook, lang, f, qr) => {
     // Services stacked, then the one number a card has to carry. The full
     // three-column sheet does not reduce to 3.5×2 and is not attempted.
     const from = lang === 'fr' ? 'Forfaits dès' : 'Plans from'
+    // Setup: the lowest monthly price, and the lower setup fee of the two that share it.
+    const entry = PLAN_ROWS[lang].find((p) => p.featured)
     points = `${infoSheet(lang, f)}
-      <p class="foot-text"><strong>${esc(from)} ${esc(PLAN_ROWS[lang][0].price)}${esc(
-        PLAN_ROWS[lang][0].per,
-      )}</strong> · ${esc(PLAN_ROWS[lang][0].setup)}</p>`
+      <p class="foot-text"><strong>${esc(from)} ${esc(entry.price)}${esc(
+        entry.per,
+      )}</strong> · ${esc(entry.setup)}</p>`
   } else {
     points = `<p class="foot-text">${esc(c.sub)}</p>`
   }

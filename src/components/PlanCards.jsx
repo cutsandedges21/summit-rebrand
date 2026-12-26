@@ -3,9 +3,9 @@ import AccentButton, { ArrowLink } from './AccentButton.jsx'
 import Reveal, { RevealItem } from './Reveal.jsx'
 
 /**
- * The three plans, then the guarantee, then the way out for anyone whose job is
- * bigger than a plan. Shared by both homepages and the pricing page, so the
- * three cannot drift apart. `contact` is where the buttons lead: a section on
+ * The plans, then the guarantee, then the way out for anyone whose job is bigger
+ * than a plan. Shared by both homepages and the pricing page, so the pages
+ * cannot drift apart. `contact` is where the buttons lead: a section on
  * the homepages, its own page from /pricing.
  */
 export default function PlanCards({ lang = 'en', contact, className = '' }) {
@@ -18,7 +18,7 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
         variant="fade"
         stagger={0.12}
         amount={0.2}
-        className="grid gap-14 md:grid-cols-3 md:gap-8 lg:gap-12"
+        className="grid gap-14 md:grid-cols-2 md:gap-x-8 lg:gap-x-12 xl:grid-cols-4 xl:gap-x-8"
       >
         {PLANS[lang].map((plan) => (
           <RevealItem
@@ -26,7 +26,7 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
             data-testid="plan-block"
             data-featured={String(plan.featured)}
             // The recommended plan gets the heavier hairline. Its padding gives
-            // the extra pixel back so all three prices still sit on one line.
+            // the extra pixel back so the prices in a row still sit on one line.
             className={`flex flex-col items-start ${
               plan.featured ? 'border-t-2 border-ink pt-[15px]' : 'border-t border-ink pt-4'
             }`}
@@ -47,9 +47,9 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
             </p>
             {/* The other half of the price, so it is set to be read rather than
                 discovered. The height is held for the plan with no term, which
-                keeps the three lists starting on one line. What is paid before
+                keeps the lists in a row starting on one line. What is paid before
                 the build comes right under the fee it belongs to. */}
-            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[8.25em] lg:min-h-[6.875em] xl:min-h-[5.5em]">
+            <div className="mt-4 font-sans text-[15px] leading-snug md:min-h-[5.5em]">
               <p className="font-semibold">{plan.setup}</p>
               <p>{plan.paidFirst}</p>
               {plan.term && <p className="text-ink-muted">{plan.term}</p>}
@@ -64,7 +64,9 @@ export default function PlanCards({ lang = 'en', contact, className = '' }) {
                 </li>
               ))}
             </ul>
-            <div className="mt-6">
+            {/* Pushed to the bottom, so the buttons in a row share a line however
+                long the lists are. */}
+            <div className="mt-auto pt-6">
               <AccentButton to={contact} outline={!plan.featured}>
                 {t.cta}
               </AccentButton>

@@ -5,7 +5,12 @@ import { FOUNDER } from './brand.js'
 import { BRANDING_TERMS, PACKAGES } from './branding.js'
 import { PLANS } from './plans.js'
 
-const [SETUP, NO_SETUP, GROWTH] = PLANS.fr
+// By id, not by position: the order of the plans is the pricing page's business.
+const plan = (id) => PLANS.fr.find((p) => p.id === id)
+const SETUP = plan('setup')
+const EXPRESS = plan('express')
+const NO_SETUP = plan('no-setup')
+const GROWTH = plan('growth')
 const [REFRESH, FULL, BUNDLE] = PACKAGES.fr
 const BRANDING = BRANDING_TERMS.fr
 
@@ -98,14 +103,14 @@ export const TERMS_SECTIONS_FR = [
     h: 'Nos services',
     body: [
       "Mossimo Studio conçoit, bâtit, héberge et entretient des sites web pour les entreprises, et conçoit des identités de marque. La portée et les livrables de votre projet sont convenus avec vous avant le début des travaux.",
-      "Les sites compris dans nos forfaits sont bâtis pour être en ligne dans les 7 jours suivant le jour où nous avons votre paiement, votre logo, vos photos et vos heures d'ouverture. Tout retard dans le contenu, les commentaires ou les approbations repousse cette date. Les projets hors forfait ont leur propre échéancier, convenu dans la soumission.",
+      "Les sites compris dans nos forfaits sont bâtis pour être en ligne dans les 14 jours suivant le jour où nous avons votre paiement, votre logo, vos photos et vos heures d'ouverture, ou dans les 7 jours avec le forfait Express. Tout retard dans le contenu, les commentaires ou les approbations repousse cette date. Les projets hors forfait ont leur propre échéancier, convenu dans la soumission.",
     ],
   },
   {
     h: 'Soumissions, frais et paiement',
     body: [
       "Chaque forfait comporte un tarif mensuel et, selon le forfait, des frais de démarrage uniques ou un engagement minimal. Le tout est confirmé avec vous avant le début des travaux. Les frais mensuels couvrent l'hébergement et l'entretien continus et s'appliquent jusqu'à la fin du forfait.",
-      `Le paiement précède la création. Avec le forfait ${SETUP.name} (${SETUP.upfront}) et le forfait ${GROWTH.name} (${GROWTH.upfront}), les frais de démarrage sont payés en entier avant le début de la création. Avec le forfait ${NO_SETUP.name}, un dépôt de ${NO_SETUP.upfront} est payé avant le début de la création.`,
+      `Le paiement précède la création. Avec le forfait ${SETUP.name} (${SETUP.upfront}), le forfait ${EXPRESS.name} (${EXPRESS.upfront}) et le forfait ${GROWTH.name} (${GROWTH.upfront}), les frais de démarrage sont payés en entier avant le début de la création. Avec le forfait ${NO_SETUP.name}, un dépôt de ${NO_SETUP.upfront} est payé avant le début de la création.`,
       `Le dépôt est déduit de votre premier mois. Avec le forfait ${NO_SETUP.name}, les premiers frais mensuels sont donc de ${NO_SETUP.firstMonth}, et chacun des 11 mois restants de l'engagement est de ${NO_SETUP.price}.`,
       "Le dépôt couvre le temps que nous réservons à votre projet. Si vous annulez avant la mise en ligne de votre site, ou si vous cessez de répondre après un rappel écrit de notre part, nous pouvons mettre fin au projet et le dépôt n'est pas remboursé. La seule exception est la garantie de remboursement\u00a0: si vous n'approuvez pas votre site après deux rondes de modifications, nous vous remboursons le dépôt en entier.",
       "La création commence dès que nous avons votre paiement, votre logo, vos photos et vos heures d'ouverture.",
@@ -155,7 +160,7 @@ export const TERMS_SECTIONS_FR = [
     h: 'Propriété et propriété intellectuelle',
     body: [
       "Votre nom de domaine est toujours enregistré à votre nom, avec tous les forfaits, peu importe qui le configure. Votre domaine, votre logo et les textes, photos et autres contenus que vous fournissez sont à vous dès le premier jour.",
-      `Le site lui-même, c'est-à-dire son design, son code et le contenu que nous rédigeons pour lui, vous appartient une fois qu'il est payé. Avec les forfaits ${SETUP.name} et ${GROWTH.name}, c'est lorsque le site est en ligne et que les frais de démarrage sont payés en entier. Avec le forfait ${NO_SETUP.name}, c'est lorsque les frais mensuels de l'engagement de 12 mois sont payés en entier, que ce soit mois par mois ou plus tôt.`,
+      `Le site lui-même, c'est-à-dire son design, son code et le contenu que nous rédigeons pour lui, vous appartient une fois qu'il est payé. Avec les forfaits ${SETUP.name}, ${EXPRESS.name} et ${GROWTH.name}, c'est lorsque le site est en ligne et que les frais de démarrage sont payés en entier. Avec le forfait ${NO_SETUP.name}, c'est lorsque les frais mensuels de l'engagement de 12 mois sont payés en entier, que ce soit mois par mois ou plus tôt.`,
       "D'ici là, le site demeure la propriété de Mossimo Studio, et vous pouvez l'utiliser tant que votre forfait est actif et que votre compte est à jour.",
       "Nous pouvons présenter les aspects non confidentiels de nos travaux terminés dans notre portfolio et notre marketing, à moins que vous ne demandiez le contraire par écrit.",
     ],

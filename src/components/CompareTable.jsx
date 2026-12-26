@@ -3,15 +3,19 @@ import { PRICING } from '../lib/plans.js'
 /**
  * Things side by side. A real table, so a screen reader can say which column a
  * tick belongs to. The fixed layout keeps the columns equal whatever their
- * values say; the scroll wrapper around it is only a fallback for the narrowest
- * phones. `columns` are { id, name, featured }, `rows` are { label, values, strong }
+ * values say. Four columns do not fit a phone, so there the table keeps a minimum
+ * width and the wrapper around it scrolls. `columns` are { id, name, featured }, `rows` are { label, values, strong }
  * with one value per column.
  */
 export default function CompareTable({ caption, columns, rows, lang = 'en' }) {
   const words = PRICING[lang].compare
 
   return (
-    <table className="w-full table-fixed border-collapse font-sans text-[12px] md:text-[13px]">
+    <table
+      className={`w-full table-fixed border-collapse font-sans text-[12px] md:text-[13px] ${
+        columns.length > 3 ? 'min-w-[420px]' : ''
+      }`}
+    >
       <caption className="sr-only">{caption}</caption>
       <colgroup>
         <col className="w-[31%] md:w-[40%]" />

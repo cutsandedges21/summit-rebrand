@@ -36,11 +36,11 @@ export const COPY = {
     },
     where: ['Based in Montréal.', 'Websites for clinics.'],
     hero: {
-      heading: "Your clinic's website, \nlive in *7 days*.",
+      heading: "Your clinic's website, \nlive in *14 days*.",
       sub: 'We turn your brand into a digital experience people notice, remember, and want to come back to.',
       cta: { label: 'See the work', to: '/portfolio' },
     },
-    trust: ['Live in 7 days', 'French and English included', 'Love it or your money back'],
+    trust: ['Live in 14 days', 'French and English included', 'Love it or your money back'],
     work: {
       label: 'Selected work',
       preview: 'preview',
@@ -50,7 +50,7 @@ export const COPY = {
     },
     record: 'Track record',
     process: { label: 'How this works', heading: 'Four steps, \nstart to finish' },
-    pricing: { label: 'Pricing', heading: 'Three ways to work together' },
+    pricing: { label: 'Pricing', heading: 'Four ways to work together' },
     contact: {
       label: 'Contact',
       heading: 'Tell us what the site \nhas to *do*',
@@ -106,12 +106,12 @@ export const COPY = {
     },
     where: ['Basés à Montréal.', 'Des sites web pour les cliniques.'],
     hero: {
-      heading: 'Le site web de votre clinique, \nen ligne en *7 jours*.',
+      heading: 'Le site web de votre clinique, \nen ligne en *14 jours*.',
       sub: 'On transforme votre marque en une expérience numérique que les gens remarquent, retiennent et ont envie de revoir.',
       cta: { label: 'Voir nos réalisations', to: '/fr#work' },
     },
     trust: [
-      'En ligne en 7 jours',
+      'En ligne en 14 jours',
       'Français et anglais inclus',
       'Satisfaction garantie ou argent remis',
     ],
@@ -148,7 +148,7 @@ export const COPY = {
     },
     record: 'Notre expérience',
     process: { label: 'Comment ça marche', heading: 'Quatre étapes, \ndu début à la fin' },
-    pricing: { label: 'Forfaits', heading: 'Trois façons de travailler ensemble' },
+    pricing: { label: 'Forfaits', heading: 'Quatre façons de travailler ensemble' },
     contact: {
       label: 'Nous joindre',
       heading: 'Dites-nous à quoi \nvotre site doit *servir*',

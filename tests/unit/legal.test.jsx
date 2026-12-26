@@ -30,6 +30,17 @@ describe('the French Terms and Privacy Policy', () => {
     })
   }
 
+  // Express is only worth its price for the 7 days, so the contract has to say them.
+  it('give Express 7 days and the other plans 14, on the setup-fee terms', () => {
+    const text = (lang) => LEGAL.terms[lang].sections.flatMap((s) => s.body ?? []).join(' ')
+    expect(text('en')).toMatch(/within 14 days of .*, or within 7 days on the Express plan/)
+    expect(text('fr')).toMatch(/dans les 14 jours suivant .*, ou dans les 7 jours avec le forfait Express/)
+    expect(text('en')).toMatch(/Express plan \(\$799\).*setup fee is paid in full before we start building/)
+    expect(text('fr')).toMatch(/forfait Express \(799\u00a0\$\).*payés en entier avant le début/)
+    expect(text('en')).toMatch(/Setup, Express, and Growth plans, that is when the site is live/)
+    expect(text('fr')).toMatch(/Démarrage, Express et Croissance, c'est lorsque le site est en ligne/)
+  })
+
   it('name the person responsible under Law 25, with their own address', () => {
     for (const lang of ['en', 'fr']) {
       const [first] = LEGAL.privacy[lang].sections

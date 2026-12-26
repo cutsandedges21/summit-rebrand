@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { SINGULAR } from './voice.test.js'
-import { PLANS } from '../../src/lib/plans.js'
+import { FROM_PRICE, PLANS } from '../../src/lib/plans.js'
 import { EXPERIENCE, experience } from '../../src/lib/stats.js'
 import { BUILDS } from '../../src/lib/builds.js'
 import { FORMATS, SUPPORTED, pageSize } from '../../posters/formats.mjs'
@@ -61,11 +61,12 @@ describe('poster copy', () => {
 
 describe('numbers come from the site, not from the poster', () => {
   it('quotes the lead plan price rather than a literal', () => {
-    expect(HOOKS.price.en.sub).toContain(PLANS.en[0].price)
-    expect(HOOKS.price.fr.sub).toContain(PLANS.fr[0].price)
+    for (const lang of LANGS) {
+      expect(HOOKS.price[lang].sub).toContain(FROM_PRICE[lang])
+    }
   })
 
-  it('prints all three plans at the prices PLANS defines', () => {
+  it('prints every plan at the prices PLANS defines', () => {
     for (const lang of LANGS) {
       expect(PLAN_COLUMNS[lang].map((p) => p.price)).toEqual(PLANS[lang].map((p) => p.price))
     }
@@ -268,7 +269,7 @@ describe('the info sheet', () => {
   it('derives the facts from the same sources the About page uses', () => {
     const en = Object.fromEntries(FACTS.en.map((f) => [f.k, f.v]))
     expect(en['Track record']).toBe(experience('en'))
-    expect(en['Plans from']).toBe(`${PLANS.en[0].price} a month`)
+    expect(en['Plans from']).toBe(`${FROM_PRICE.en} a month`)
   })
 
   it('heads every column in both languages', () => {

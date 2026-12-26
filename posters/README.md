@@ -49,7 +49,7 @@ only ways to close that are shrinking the type or cutting the content, and
 |---|---|
 | `statement` | Logo and one line. No ask. For venues where a pitch reads badly |
 | `work` | Nine real builds. Lets the design argue |
-| `price` | The three plans, live from `src/lib/plans.js` |
+| `price` | The four plans, live from `src/lib/plans.js` |
 | `audit` | Free site review. Best response rate for cold local outreach |
 | `proof` | Seven years of web design, one person who answers |
 | `info` | The reference sheet — services, plans with setup fees, studio facts |

@@ -13,8 +13,8 @@ export const HEAD = {
     htmlLang: 'en',
     title: `${BRAND} — websites for Montréal clinics`,
     description:
-      'Bilingual websites for Montréal clinics, live in 7 days. We design, build and look after your site, in French and English.',
-    ogTitle: `Your clinic's website, live in 7 days — ${BRAND}`,
+      'Bilingual websites for Montréal clinics, live in 14 days. We design, build and look after your site, in French and English.',
+    ogTitle: `Your clinic's website, live in 14 days — ${BRAND}`,
     ogDescription:
       'Bilingual websites for Montréal clinics. Design, build, local SEO and upkeep. Love it or your money back.',
     ogLocale: 'en_CA',
@@ -23,8 +23,8 @@ export const HEAD = {
     htmlLang: 'fr-CA',
     title: `Sites web pour les cliniques de Montréal — ${BRAND}`,
     description:
-      'Des sites web bilingues pour les cliniques de Montréal, en ligne en 7 jours. On conçoit, on bâtit et on entretient votre site, en français et en anglais.',
-    ogTitle: `Le site web de votre clinique, en ligne en 7 jours — ${BRAND}`,
+      'Des sites web bilingues pour les cliniques de Montréal, en ligne en 14 jours. On conçoit, on bâtit et on entretient votre site, en français et en anglais.',
+    ogTitle: `Le site web de votre clinique, en ligne en 14 jours — ${BRAND}`,
     ogDescription:
       'Des sites web bilingues pour les cliniques de Montréal. Design, développement, référencement local et entretien. Satisfaction garantie ou argent remis.',
     ogLocale: 'fr_CA',

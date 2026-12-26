@@ -21,7 +21,9 @@ export default function PlanCompare({ lang = 'en' }) {
         {t.heading}
       </Textify>
 
-      <Reveal variant="up" amount={0.1} className="mt-10 overflow-x-auto">
+      {/* Relative, so the hidden words in the cells scroll with the table instead
+          of widening the page on a phone. */}
+      <Reveal variant="up" amount={0.1} className="relative mt-10 overflow-x-auto">
         <CompareTable caption={t.caption} columns={PLANS[lang]} rows={COMPARE[lang]} lang={lang} />
       </Reveal>
     </section>

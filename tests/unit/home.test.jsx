@@ -21,7 +21,7 @@ describe('home page', () => {
     renderHome()
     const strip = screen.getByTestId('trust-strip')
     expect(within(strip).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      'Live in 7 days',
+      'Live in 14 days',
       'French and English included',
       'Love it or your money back',
     ])

@@ -63,10 +63,10 @@ describe('services page', () => {
 })
 
 describe('pricing page', () => {
-  it('shows three plans with their setup, term and features', () => {
+  it('shows four plans with their setup, term and features', () => {
     wrap(<Pricing />)
     const blocks = screen.getAllByTestId('plan-block')
-    expect(blocks).toHaveLength(3)
+    expect(blocks).toHaveLength(4)
     PLANS.en.forEach((plan, i) => {
       expect(blocks[i]).toHaveTextContent(plan.price)
       expect(blocks[i]).toHaveTextContent(plan.setup)
@@ -101,7 +101,8 @@ describe('pricing page', () => {
     )
     for (const plan of PLANS.en) {
       expect(within(table).getByRole('columnheader', { name: plan.name })).toBeInTheDocument()
-      expect(within(table).getByText(plan.price)).toBeInTheDocument()
+      // Setup and Express cost the same per month, so a price can appear twice.
+      expect(within(table).getAllByText(plan.price).length).toBeGreaterThan(0)
     }
   })
 

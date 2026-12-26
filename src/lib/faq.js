@@ -15,11 +15,11 @@ export const FAQS = {
     },
     {
       q: 'How long does it take?',
-      a: 'Seven days, on every plan, from the day we have your payment, logo, photos and hours. The slow part is almost always waiting on photos, so the sooner you send them the sooner you launch.',
+      a: 'Fourteen days, or seven on the Express plan, from the day we have your payment, logo, photos and hours. The slow part is almost always waiting on photos, so the sooner you send them the sooner you launch.',
     },
     {
       q: 'What do I pay before you start?',
-      a: 'On Setup and Growth, the setup fee. On No setup, a $99 deposit that comes off your first month, so that month is $20 instead of $119. We start building once that is paid and we have your logo, photos and hours.',
+      a: 'On Setup, Express and Growth, the setup fee. On No setup, a $99 deposit that comes off your first month, so that month is $20 instead of $119. We start building once that is paid and we have your logo, photos and hours.',
     },
     {
       q: 'What happens if I want changes after launch?',
@@ -31,7 +31,7 @@ export const FAQS = {
     },
     {
       q: 'What if I want to leave?',
-      a: 'Setup and Growth are month to month: give us a month of notice and we will hand over the files and help you move. No setup comes with a 12-month commitment. If you leave sooner, the rest of the 12 months is still due. After that, it works the same way.',
+      a: 'Setup, Express and Growth are month to month: give us a month of notice and we will hand over the files and help you move. No setup comes with a 12-month commitment. If you leave sooner, the rest of the 12 months is still due. After that, it works the same way.',
     },
     {
       q: 'Do you do branding without a website?',
@@ -39,7 +39,7 @@ export const FAQS = {
     },
     {
       q: 'How long does a rebrand take?',
-      a: 'A Brand Refresh takes 2 weeks and a Full Rebrand takes 3 to 4, from the day we have your deposit. With Rebrand + Website, your site goes live 7 days after the brand is approved and we have your photos and hours. Quick feedback keeps it on schedule.',
+      a: 'A Brand Refresh takes 2 weeks and a Full Rebrand takes 3 to 4, from the day we have your deposit. With Rebrand + Website, your site goes live 14 days after the brand is approved and we have your photos and hours. Quick feedback keeps it on schedule.',
     },
     {
       q: 'Is the work on the site real client work?',
@@ -53,11 +53,11 @@ export const FAQS = {
     },
     {
       q: 'Combien de temps ça prend?',
-      a: "Sept jours, peu importe le forfait, à partir du moment où on a votre paiement, votre logo, vos photos et vos heures d'ouverture. Ce qui prend du temps, c'est presque toujours d'attendre les photos\u00a0: plus vite vous les envoyez, plus vite vous êtes en ligne.",
+      a: "Quatorze jours, ou sept avec le forfait Express, à partir du moment où on a votre paiement, votre logo, vos photos et vos heures d'ouverture. Ce qui prend du temps, c'est presque toujours d'attendre les photos\u00a0: plus vite vous les envoyez, plus vite vous êtes en ligne.",
     },
     {
       q: 'Combien faut-il payer avant de commencer?',
-      a: 'Avec les forfaits Démarrage et Croissance, les frais de démarrage. Avec le forfait Sans frais de démarrage, un dépôt de 99\u00a0$, déduit de votre premier mois, qui passe donc de 119\u00a0$ à 20\u00a0$. On commence la création dès que ce montant est payé et qu\'on a votre logo, vos photos et vos heures d\'ouverture.',
+      a: 'Avec les forfaits Démarrage, Express et Croissance, les frais de démarrage. Avec le forfait Sans frais de démarrage, un dépôt de 99\u00a0$, déduit de votre premier mois, qui passe donc de 119\u00a0$ à 20\u00a0$. On commence la création dès que ce montant est payé et qu\'on a votre logo, vos photos et vos heures d\'ouverture.',
     },
     {
       q: 'Et si je veux des changements après la mise en ligne?',
@@ -69,7 +69,7 @@ export const FAQS = {
     },
     {
       q: 'Et si je veux partir?',
-      a: "Démarrage et Croissance sont au mois\u00a0: donnez-nous un mois de préavis, on vous remet les fichiers et on vous aide à déménager. Sans frais de démarrage vient avec un engagement de 12 mois. Si vous partez avant, le reste des 12 mois est quand même dû. Ensuite, ça fonctionne de la même façon.",
+      a: "Démarrage, Express et Croissance sont au mois\u00a0: donnez-nous un mois de préavis, on vous remet les fichiers et on vous aide à déménager. Sans frais de démarrage vient avec un engagement de 12 mois. Si vous partez avant, le reste des 12 mois est quand même dû. Ensuite, ça fonctionne de la même façon.",
     },
     {
       q: 'Offrez-vous une image de marque sans site web?',
@@ -77,7 +77,7 @@ export const FAQS = {
     },
     {
       q: 'Combien de temps prend une refonte de marque?',
-      a: "Une Refonte légère prend 2 semaines et une Refonte complète en prend 3 à 4, à partir du jour où on a votre dépôt. Avec Refonte + site web, votre site est en ligne 7 jours après l'approbation de la marque, une fois qu'on a vos photos et vos heures d'ouverture. Des commentaires rapides aident à respecter l'échéancier.",
+      a: "Une Refonte légère prend 2 semaines et une Refonte complète en prend 3 à 4, à partir du jour où on a votre dépôt. Avec Refonte + site web, votre site est en ligne 14 jours après l'approbation de la marque, une fois qu'on a vos photos et vos heures d'ouverture. Des commentaires rapides aident à respecter l'échéancier.",
     },
     {
       q: 'Les réalisations affichées sont-elles de vrais mandats?',

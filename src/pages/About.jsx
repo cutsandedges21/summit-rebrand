@@ -1,4 +1,4 @@
-import { PLANS } from '../lib/plans.js'
+import { FROM_PRICE } from '../lib/plans.js'
 import { experience } from '../lib/stats.js'
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal, { RevealItem } from '../components/Reveal.jsx'
@@ -9,13 +9,13 @@ import { useBackdrop } from '../components/Backdrop.jsx'
 // draft carried "Building since 2024", which was invented — the old repo's
 // first commit is May 2026 and the real founding date is not something this
 // codebase knows. The cheapest way to keep a facts table honest is to let it
-// read from data: prices from PLANS, track record from lib/stats.js, which the
+// read from data: prices from lib/plans.js, track record from lib/stats.js, which the
 // home page quotes from the same source.
 const FACTS = [
   { k: 'Based in', v: 'Montréal' },
   { k: 'Websites for', v: 'Montréal clinics' },
   { k: 'Track record', v: experience('en') },
-  { k: 'Plans from', v: `${PLANS.en[0].price} a month` },
+  { k: 'Plans from', v: `${FROM_PRICE.en} a month` },
   { k: 'Reply time', v: 'Within 24 hours' },
 ]
 

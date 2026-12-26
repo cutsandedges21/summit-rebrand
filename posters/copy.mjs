@@ -16,7 +16,7 @@
  * posters.test.js imports and points at the English copy below. It is NOT
  * pointed at the French, where "me" and "mine" are ordinary words.
  */
-import { PLANS } from '../src/lib/plans.js'
+import { FROM_PRICE, PLANS } from '../src/lib/plans.js'
 import { EXPERIENCE, experience } from '../src/lib/stats.js'
 import { EMAIL } from '../src/lib/brand.js'
 import { BUILDS } from '../src/lib/builds.js'
@@ -28,7 +28,7 @@ export { EMAIL }
 
 // Already in each language's own form: "$69" in English, "69 $" in French with
 // the non-breaking space Quebec puts before the sign. See lib/plans.js.
-const LEAD = { en: PLANS.en[0].price, fr: PLANS.fr[0].price }
+const LEAD = FROM_PRICE
 const BUILD_COUNT = BUILDS.length
 
 /**
@@ -204,15 +204,19 @@ export const HOOKS = {
 
 /**
  * The line under a plan: how long you sign up for. Growth states no term, so it
- * says what it is instead.
+ * says what it is instead. Express differs from Setup only in how fast it is, so
+ * it says that.
  */
-const GROWTH_NOTE = {
-  en: 'Up to 10 pages, booking included',
-  fr: "Jusqu'à 10 pages, réservation incluse",
+const NOTES = {
+  growth: {
+    en: 'Up to 10 pages, booking included',
+    fr: "Jusqu'à 10 pages, réservation incluse",
+  },
+  express: { en: 'Live in 7 days', fr: 'En ligne en 7 jours' },
 }
-const note = (plan, lang) => plan.term ?? GROWTH_NOTE[lang]
+const note = (plan, lang) => NOTES[plan.id]?.[lang] ?? plan.term
 
-/** What the `price` hook prints as its visual: the three plans, live from PLANS. */
+/** What the `price` hook prints as its visual: the plans, live from PLANS. */
 const planColumns = (lang) =>
   PLANS[lang].map((p) => ({
     name: p.name,

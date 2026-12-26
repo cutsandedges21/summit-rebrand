@@ -241,10 +241,12 @@ body {
 .shots-2 { grid-template-columns: repeat(2, 1fr); }
 .shots-1 { grid-template-columns: 1fr; }
 
-/* price: the three plans, borrowing the site's pricing anatomy — hairline over
+/* price: the four plans, borrowing the site's pricing anatomy — hairline over
    each column, display numeral, small caption. Same instrument, on paper. */
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-md); width: 100%; }
-.plan { border-top: 0.75pt solid var(--ink); padding-top: var(--gap-sm); }
+/* Names share a row across the four columns, so the French "Sans frais de
+   démarrage" wrapping to two lines does not push its price below the others. */
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gap-md); width: 100%; }
+.plan { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; align-items: start; border-top: 0.75pt solid var(--ink); padding-top: var(--gap-sm); }
 .plan-name { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-label); display: inline-block; padding-block: 0.03in; }
 .plan-name.is-featured { background: var(--accent); padding-inline: 0.08in; margin-left: -0.08in; }
 /* In the first column that would hang the tag over the print-safe margin. */
@@ -352,13 +354,13 @@ body {
 
 /* The rows spread down the column rather than stacking at the top. Without
    this the whole sheet clustered into its top third and left a third of a
-   tabloid blank under it — four services, three plans and six facts are not
+   tabloid blank under it — four services, four plans and six facts are not
    the same number of rows, so only distributing them makes three columns of
    different lengths read as one table.
 
    Each row takes an equal SHARE of the column rather than the column merely
    space-between-ing them. With space-between, a row's bottom rule hugged its
-   own text instead of falling on the division between rows, so the three-row
+   own text instead of falling on the division between rows, so the four-row
    plans column and the six-row facts column had rules at unrelated heights and
    stopped scanning as one table. Equal shares put every rule where the eye
    expects it. */
@@ -381,6 +383,12 @@ body {
    roughly half the vertical padding. Measured, not guessed: at full padding the
    last service and the last plan overran the footer rule by about 0.2in. */
 .info-dense .info-item { padding: calc(var(--gap-sm) * 0.3) 0; }
+/* Four plans in that column: the longest French name has to stay on one line, or
+   the last plan is cut off at the bottom of the sheet. */
+.info-dense.info-full { grid-template-columns: 0.85fr 1.25fr 0.9fr; }
+.info-dense .info-h { margin-bottom: calc(var(--gap-sm) * 0.25); }
+.info-dense .info-plan-name { white-space: nowrap; font-size: var(--t-foot); }
+.info-dense .info-plan-price { font-size: calc(var(--t-info-price) * 0.8); }
 .info-item:last-child { border-bottom: none; }
 .info-t { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-info); line-height: 1.25; }
 .info-b { font-family: var(--font-sans); font-size: var(--t-foot); line-height: 1.45; color: var(--ink-muted); margin-top: 0.03in; }

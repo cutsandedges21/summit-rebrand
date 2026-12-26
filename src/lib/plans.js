@@ -23,33 +23,19 @@ export const money = {
 }
 
 const IN_EVERY_PLAN = {
-  en: ['French and English included', 'Live in 7 days'],
-  fr: ['Français et anglais inclus', 'En ligne en 7 jours'],
+  en: (days) => ['French and English included', `Live in ${days} days`],
+  fr: (days) => ['Français et anglais inclus', `En ligne en ${days} jours`],
 }
 
+// Listed in the order the pages show them, most expensive first. Look a plan up
+// by its id, never by its position.
 const PLAN_DATA = [
-  {
-    id: 'setup',
-    setup: 399,
-    upfront: 399,
-    monthly: 69,
-    featured: true,
-    en: { name: 'Setup', term: 'Month to month' },
-    fr: { name: 'Démarrage', term: 'Au mois, sans engagement' },
-  },
-  {
-    id: 'no-setup',
-    setup: 0,
-    upfront: 99,
-    monthly: 119,
-    en: { name: 'No setup', term: '12-month commitment' },
-    fr: { name: 'Sans frais de démarrage', term: 'Engagement de 12 mois' },
-  },
   {
     id: 'growth',
     setup: 999,
     upfront: 999,
     monthly: 149,
+    days: 14,
     en: {
       name: 'Growth',
       adds: [
@@ -69,6 +55,43 @@ const PLAN_DATA = [
       ],
     },
   },
+  {
+    id: 'express',
+    setup: 799,
+    upfront: 799,
+    monthly: 69,
+    days: 7,
+    en: {
+      name: 'Express',
+      term: 'Month to month',
+      adds: ['Same as Setup, delivered in half the time'],
+    },
+    fr: {
+      name: 'Express',
+      term: 'Au mois, sans engagement',
+      adds: ['Identique à Démarrage, livré en deux fois moins de temps'],
+    },
+  },
+  {
+    id: 'setup',
+    setup: 399,
+    upfront: 399,
+    monthly: 69,
+    days: 14,
+    featured: true,
+    en: { name: 'Setup', term: 'Month to month' },
+    fr: { name: 'Démarrage', term: 'Au mois, sans engagement' },
+  },
+  {
+    id: 'no-setup',
+    setup: 0,
+    upfront: 99,
+    monthly: 119,
+    days: 14,
+    committed: true,
+    en: { name: 'No setup', term: '12-month commitment' },
+    fr: { name: 'Sans frais de démarrage', term: 'Engagement de 12 mois' },
+  },
 ]
 
 /** Growth's own figures. lib/branding.js sells it as part of a package. */
@@ -86,7 +109,7 @@ const PAID_FIRST = {
 }
 
 const plansIn = (lang) =>
-  PLAN_DATA.map(({ id, setup, upfront, monthly, featured = false, [lang]: words }) => ({
+  PLAN_DATA.map(({ id, setup, upfront, monthly, days, featured = false, [lang]: words }) => ({
     id,
     featured,
     name: words.name,
@@ -100,10 +123,14 @@ const plansIn = (lang) =>
     firstMonth: money[lang](upfront === setup ? monthly : monthly - upfront),
     term: words.term,
     adds: words.adds ?? [],
-    features: [...IN_EVERY_PLAN[lang], ...(words.adds ?? [])],
+    features: [...IN_EVERY_PLAN[lang](days), ...(words.adds ?? [])],
   }))
 
 export const PLANS = { en: plansIn('en'), fr: plansIn('fr') }
+
+/** The lowest monthly price, for every "plans from" line. */
+const lowest = Math.min(...PLAN_DATA.map((p) => p.monthly))
+export const FROM_PRICE = { en: money.en(lowest), fr: money.fr(lowest) }
 
 const PER = {
   once: { en: ' one-time', fr: ' paiement unique' },
@@ -172,8 +199,9 @@ const COMPARE_WORDS = {
     monthly: 'Monthly',
     upfront: 'Paid before we build',
     deposit: (price) => `${price} deposit`,
-    commitment: ['Commitment', 'None', '12 months', 'None'],
-    everyPlan: ['Custom design', 'Hosting and maintenance', 'French and English', 'Live in 7 days'],
+    commitment: ['Commitment', 'None', '12 months'],
+    live: ['Live in', (days) => `${days} days`],
+    everyPlan: ['Custom design', 'Hosting and maintenance', 'French and English'],
     rounds: 'Rounds of changes',
     guarantee: 'Money-back guarantee',
     addOn: ({ price }, per) => `${price}${per} add-on`,
@@ -183,13 +211,9 @@ const COMPARE_WORDS = {
     monthly: 'Par mois',
     upfront: 'Payable avant la création',
     deposit: (price) => `Dépôt de ${price}`,
-    commitment: ['Engagement', 'Aucun', '12 mois', 'Aucun'],
-    everyPlan: [
-      'Design sur mesure',
-      'Hébergement et entretien',
-      'Français et anglais',
-      'En ligne en 7 jours',
-    ],
+    commitment: ['Engagement', 'Aucun', '12 mois'],
+    live: ['En ligne en', (days) => `${days} jours`],
+    everyPlan: ['Design sur mesure', 'Hébergement et entretien', 'Français et anglais'],
     rounds: 'Rondes de modifications',
     guarantee: 'Garantie de remboursement',
     addOn: ({ price }, per) => `Option à ${price.replace('+', '')}${per}`,
@@ -205,7 +229,9 @@ const COMPARE_WORDS = {
 const compareIn = (lang) => {
   const words = COMPARE_WORDS[lang]
   const price = money[lang]
-  const [commitment, ...terms] = words.commitment
+  const [commitment, none, twelveMonths] = words.commitment
+  const [live, inDays] = words.live
+  const all = (value) => PLAN_DATA.map(() => value)
   // An extra that comes with Growth: its add-on price on the other plans, or a
   // dash when it is not sold separately. They are listed as on the Growth card.
   const extras = PLANS[lang].find((p) => p.id === GROWTH.id).adds.map((label) => {
@@ -213,7 +239,7 @@ const compareIn = (lang) => {
     const other = addOn
       ? words.addOn(addOn, addOn.per === PER.month[lang] ? addOn.per : '')
       : false
-    return { label, values: [other, other, true] }
+    return { label, values: PLAN_DATA.map((p) => p.id === GROWTH.id || other) }
   })
 
   return [
@@ -225,10 +251,11 @@ const compareIn = (lang) => {
         p.upfront === p.setup ? price(p.upfront) : words.deposit(price(p.upfront)),
       ),
     },
-    { label: commitment, values: terms },
-    ...words.everyPlan.map((label) => ({ label, values: [true, true, true] })),
-    { label: words.rounds, values: ['2', '2', '2'] },
-    { label: words.guarantee, values: [true, true, true] },
+    { label: commitment, values: PLAN_DATA.map((p) => (p.committed ? twelveMonths : none)) },
+    { label: live, values: PLAN_DATA.map((p) => inDays(p.days)) },
+    ...words.everyPlan.map((label) => ({ label, values: all(true) })),
+    { label: words.rounds, values: all('2') },
+    { label: words.guarantee, values: all(true) },
     ...extras,
   ]
 }
@@ -241,7 +268,7 @@ export const PRICING = {
       label: 'What it costs',
       heading: 'Simple, honest pricing',
       intro:
-        "Three website plans, one flat monthly rate each. No hidden fees. If something falls outside your plan, we'll quote it before any work is done.",
+        "Four website plans, one flat monthly rate each. No hidden fees. If something falls outside your plan, we'll quote it before any work is done.",
       toBranding: 'Looking for a logo or a rebrand?',
     },
     compare: {
@@ -255,7 +282,7 @@ export const PRICING = {
     perMonth: '/month',
     recommended: 'recommended',
     cta: 'Get in touch',
-    start: 'We start building once we have your payment, logo, photos and hours. Your 7 days start then.',
+    start: 'We start building once we have your payment, logo, photos and hours. Your 14 days, or 7 with Express, start then.',
     guarantee: [
       'Love it or your money back.',
       "If you don't approve your site after 2 rounds of changes, you get a full refund.",
@@ -273,7 +300,7 @@ export const PRICING = {
       label: 'Combien ça coûte',
       heading: 'Des prix simples et honnêtes',
       intro:
-        "Trois forfaits web, un tarif mensuel fixe pour chacun. Pas de frais cachés. Si quelque chose sort de votre forfait, on vous donne un prix avant de commencer.",
+        "Quatre forfaits web, un tarif mensuel fixe pour chacun. Pas de frais cachés. Si quelque chose sort de votre forfait, on vous donne un prix avant de commencer.",
       toBranding: "Besoin d'un logo ou d'une refonte de marque?",
     },
     compare: {
@@ -287,7 +314,7 @@ export const PRICING = {
     perMonth: '/mois',
     recommended: 'recommandé',
     cta: 'Écrivez-nous',
-    start: "On commence la création dès qu'on a votre paiement, votre logo, vos photos et vos heures d'ouverture. Vos 7\u00a0jours commencent à ce moment-là.",
+    start: "On commence la création dès qu'on a votre paiement, votre logo, vos photos et vos heures d'ouverture. Vos 14\u00a0jours, ou 7 avec Express, commencent à ce moment-là.",
     guarantee: [
       'Satisfaction garantie ou argent remis.',
       "Si vous n'approuvez pas votre site après 2 rondes de modifications, on vous rembourse au complet.",

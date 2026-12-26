@@ -26,7 +26,7 @@ export const SERVICE_SECTIONS = {
         to: '#pricing',
       },
       services: [
-        { title: 'Website design', body: 'Custom, bilingual sites, live in 7 days.', to: '#pricing' },
+        { title: 'Website design', body: 'Custom, bilingual sites, live in 14 days.', to: '#pricing' },
         { title: 'Online booking', body: 'Let clients book treatments in a few taps.', to: '#add-ons' },
         { title: 'Google Business Profile', body: 'Show up when people search nearby.', to: '#add-ons' },
         { title: 'Instagram feed', body: 'Keep your site fresh with your latest work.', to: '#add-ons' },
@@ -86,7 +86,7 @@ export const SERVICE_SECTIONS = {
         to: '#pricing',
       },
       services: [
-        { title: 'Conception de site web', body: 'Un site bilingue, sur mesure, en ligne en 7 jours.', to: '#pricing' },
+        { title: 'Conception de site web', body: 'Un site bilingue, sur mesure, en ligne en 14 jours.', to: '#pricing' },
         { title: 'Réservation en ligne', body: 'Vos clients réservent leurs soins en quelques clics.', to: '#add-ons' },
         { title: "Profil d'entreprise Google", body: 'Soyez visible quand on cherche une clinique dans le coin.', to: '#add-ons' },
         { title: 'Fil Instagram', body: 'Un site toujours à jour, avec vos plus récentes réalisations.', to: '#add-ons' },

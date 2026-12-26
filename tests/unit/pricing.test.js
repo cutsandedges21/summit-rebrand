@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ADD_ONS, COMPARE, PLANS, PRICING } from '../../src/lib/plans.js'
+import { ADD_ONS, COMPARE, FROM_PRICE, PLANS, PRICING } from '../../src/lib/plans.js'
 import { COPY } from '../../src/lib/copy.js'
 import { SERVICES } from '../../src/lib/services.js'
 import { BRANDING, COMPARE_PACKAGES, PACKAGES } from '../../src/lib/branding.js'
@@ -8,23 +8,31 @@ import { TERMS_SECTIONS } from '../../src/lib/legal.js'
 import { TERMS_SECTIONS_FR } from '../../src/lib/legal-fr.js'
 
 const NBSP = '\u00a0'
+const plan = (id, lang = 'en') => PLANS[lang].find((p) => p.id === id)
 
 describe('the plans', () => {
   // Typed out rather than derived, so a change to a price has to be made twice
   // and on purpose.
-  it('are exactly these three', () => {
+  it('are exactly these four, most expensive first', () => {
     expect(PLANS.en.map((p) => [p.name, p.setup, p.price, p.term])).toEqual([
+      ['Growth', '$999 setup', '$149', undefined],
+      ['Express', '$799 setup', '$69', 'Month to month'],
       ['Setup', '$399 setup', '$69', 'Month to month'],
       ['No setup', '$0 setup', '$119', '12-month commitment'],
-      ['Growth', '$999 setup', '$149', undefined],
     ])
+    expect(PLANS.fr.map((p) => p.id)).toEqual(PLANS.en.map((p) => p.id))
+  })
+
+  // The first plan is the dearest, so "from" cannot be read off the top.
+  it('start from the lowest monthly price', () => {
+    expect(FROM_PRICE).toEqual({ en: '$69', fr: `69${NBSP}$` })
   })
 
   it('say on the card that the deposit comes off the first month', () => {
-    expect(PLANS.en[1].paidFirst).toBe(
+    expect(plan('no-setup').paidFirst).toBe(
       '$99 deposit, paid before we build, comes off your first month',
     )
-    expect(PLANS.fr[1].paidFirst).toBe(
+    expect(plan('no-setup', 'fr').paidFirst).toBe(
       `Dépôt de 99${NBSP}$, payable avant la création, déduit de votre premier mois`,
     )
   })
@@ -35,17 +43,25 @@ describe('the plans', () => {
     }
   })
 
-  it('all include both languages and going live in 7 days', () => {
+  it('all include both languages, and go live in 14 days, or 7 with Express', () => {
     for (const p of PLANS.en) {
-      expect(p.features).toEqual(expect.arrayContaining(['French and English included', 'Live in 7 days']))
+      const days = p.id === 'express' ? 7 : 14
+      expect(p.features.slice(0, 2)).toEqual(['French and English included', `Live in ${days} days`])
     }
     for (const p of PLANS.fr) {
-      expect(p.features).toEqual(expect.arrayContaining(['Français et anglais inclus', 'En ligne en 7 jours']))
+      const days = p.id === 'express' ? 7 : 14
+      expect(p.features.slice(0, 2)).toEqual(['Français et anglais inclus', `En ligne en ${days} jours`])
     }
   })
 
+  it('say Express is Setup in half the time', () => {
+    expect(plan('express').adds).toEqual(['Same as Setup, delivered in half the time'])
+    expect(plan('express').price).toBe(plan('setup').price)
+    expect(plan('express').term).toBe(plan('setup').term)
+  })
+
   it('give Growth its four extras', () => {
-    expect(PLANS.en[2].features.slice(2)).toEqual([
+    expect(plan('growth').features.slice(2)).toEqual([
       'Online booking',
       'Google Business Profile setup',
       'Up to 10 pages',
@@ -86,21 +102,21 @@ describe('the comparison table', () => {
   })
 
   it('quotes the same prices as the cards', () => {
-    expect(row('Setup fee')).toEqual(['$399', '$0', '$999'])
-    expect(row('Monthly')).toEqual(['$69', '$119', '$149'])
-    expect(row('Paid before we build')).toEqual(['$399', '$99 deposit', '$999'])
+    expect(row('Setup fee')).toEqual(['$999', '$799', '$399', '$0'])
+    expect(row('Monthly')).toEqual(['$149', '$69', '$69', '$119'])
+    expect(row('Paid before we build')).toEqual(['$999', '$799', '$399', '$99 deposit'])
+    expect(row('Commitment')).toEqual(['None', 'None', 'None', '12 months'])
+    expect(row('Live in')).toEqual(['14 days', '7 days', '14 days', '14 days'])
   })
 
   // A tick that no card backs up is a promise nobody made.
   it('ticks a Growth extra for Growth only, and prices the ones sold separately', () => {
-    for (const extra of PLANS.en[2].features.slice(2)) {
-      expect(row(extra)[2]).toBe(true)
-      expect(row(extra)[0]).not.toBe(true)
-      expect(row(extra)[1]).not.toBe(true)
+    for (const extra of plan('growth').adds) {
+      expect(row(extra).map((v) => v === true)).toEqual([true, false, false, false])
     }
-    expect(row('Online booking')[0]).toBe('$149 add-on')
-    expect(row('Google Business Profile setup')[0]).toBe('$99 add-on')
-    expect(row('Monthly analytics report')[0]).toBe('+$29/month add-on')
+    expect(row('Online booking')[1]).toBe('$149 add-on')
+    expect(row('Google Business Profile setup')[1]).toBe('$99 add-on')
+    expect(row('Monthly analytics report')[1]).toBe('+$29/month add-on')
   })
 })
 
@@ -113,7 +129,7 @@ describe('the branding packages', () => {
       [
         'Rebrand + Website',
         '$2,999',
-        '3–4 weeks, then your site in 7 days',
+        '3–4 weeks, then your site in 14 days',
         '+ $149/month',
         '12-month commitment',
         'Save $499',
@@ -131,7 +147,7 @@ describe('the branding packages', () => {
   it('save what the two would cost apart', () => {
     const n = (price) => Number(price.replace(/\D/g, ''))
     const [, full, bundle] = PACKAGES.en
-    expect(n(full.price) + n(PLANS.en[2].setup) - n(bundle.price)).toBe(n(bundle.save))
+    expect(n(full.price) + n(plan('growth').setup) - n(bundle.price)).toBe(n(bundle.save))
   })
 
   it('state the payment terms under the cards', () => {
