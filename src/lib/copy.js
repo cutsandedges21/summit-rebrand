@@ -36,8 +36,8 @@ export const COPY = {
     },
     where: ['Based in Montréal.', 'Websites for clinics.'],
     hero: {
-      heading: "Your clinic's website, \nlive in *14 days*.",
-      sub: 'We turn your brand into a digital experience people notice, remember, and want to come back to.',
+      heading: "Your clinic's website \nlive in *14 days*",
+      sub: 'A clinic website that answers price questions and points clients to booking, so you can stay with your patients',
       cta: { label: 'See the work', to: '/portfolio' },
     },
     trust: ['Live in 14 days', 'French and English included', 'Love it or your money back'],
@@ -106,8 +106,8 @@ export const COPY = {
     },
     where: ['Basés à Montréal.', 'Des sites web pour les cliniques.'],
     hero: {
-      heading: 'Le site web de votre clinique, \nen ligne en *14 jours*.',
-      sub: 'On transforme votre marque en une expérience numérique que les gens remarquent, retiennent et ont envie de revoir.',
+      heading: 'Le site web de votre clinique \nen ligne en *14 jours*',
+      sub: 'Un site de clinique qui répond aux questions de prix et dirige vos clients vers la réservation, pour que vous restiez auprès de vos patients',
       cta: { label: 'Voir nos réalisations', to: '/fr#work' },
     },
     trust: [
